@@ -1,0 +1,148 @@
+{
+  "branch_count": 20,
+  "decision_summary": {
+    "merge": 20,
+    "unmerge": 0,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "classify_packet",
+      "branch_count": 15,
+      "branches": [
+        {
+          "branch_id": "classify_packet::entry::land.lhs.true::if.else::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:1",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify_packet::land.lhs.true::if.then::if.else::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:2",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify_packet::if.else::land.lhs.true9::if.else15::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:3",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify_packet::land.lhs.true9::if.then14::if.else15::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:4",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify_packet::if.else15::land.lhs.true20::if.else26::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:5",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify_packet::land.lhs.true20::if.then25::if.else26::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:6",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify_packet::if.else26::if.then29::if.else30::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:7",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify_packet::if.else30::if.then34::if.else35::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:8",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify_packet::if.else35::if.then40::if.else41::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:9",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify_packet::if.else41::if.then47::if.else48::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:10",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify_packet::if.else48::if.then52::if.else53::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:11",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify_packet::if.else53::if.then57::if.else58::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:12",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify_packet::if.else58::if.then63::if.else64::if.end",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:13",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify_packet::if.end73::if.then77::if.else78::if.end80",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:14",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify_packet::if.end80::if.then88::if.else90::if.end92",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:15",
+          "decision_source": "naive_all_merge"
+        }
+      ]
+    },
+    {
+      "name": "main",
+      "branch_count": 1,
+      "branches": [
+        {
+          "branch_id": "main::for.cond::for.body::for.end::",
+          "merge": "merge",
+          "original_site_id": "15822663052811949562:1",
+          "decision_source": "naive_all_merge"
+        }
+      ]
+    },
+    {
+      "name": "read_packet_count",
+      "branch_count": 4,
+      "branches": [
+        {
+          "branch_id": "read_packet_count::entry::if.then::lor.lhs.false::",
+          "merge": "merge",
+          "original_site_id": "2962492835188646873:1",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "read_packet_count::lor.lhs.false::if.then::if.end::",
+          "merge": "merge",
+          "original_site_id": "2962492835188646873:2",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "read_packet_count::if.end::if.then9::lor.lhs.false6::",
+          "merge": "merge",
+          "original_site_id": "2962492835188646873:3",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "read_packet_count::lor.lhs.false6::if.then9::if.end10::return",
+          "merge": "merge",
+          "original_site_id": "2962492835188646873:4",
+          "decision_source": "naive_all_merge"
+        }
+      ]
+    }
+  ]
+}

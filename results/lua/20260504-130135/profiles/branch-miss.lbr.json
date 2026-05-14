@@ -1,0 +1,100 @@
+{
+  "edge_count": 19,
+  "edges": [
+    {
+      "source_address": "0x401390",
+      "target_address": "0x4013b7",
+      "samples": 3
+    },
+    {
+      "source_address": "0x40143a",
+      "target_address": "0x40145e",
+      "samples": 2
+    },
+    {
+      "source_address": "0x401489",
+      "target_address": "0x4014e4",
+      "samples": 91
+    },
+    {
+      "source_address": "0x40149f",
+      "target_address": "0x4014c3",
+      "samples": 1
+    },
+    {
+      "source_address": "0x4014ee",
+      "target_address": "0x401515",
+      "samples": 252
+    },
+    {
+      "source_address": "0x40151f",
+      "target_address": "0x401546",
+      "samples": 344
+    },
+    {
+      "source_address": "0x401550",
+      "target_address": "0x401577",
+      "samples": 149
+    },
+    {
+      "source_address": "0x401581",
+      "target_address": "0x4015b3",
+      "samples": 17
+    },
+    {
+      "source_address": "0x4015bd",
+      "target_address": "0x4015ef",
+      "samples": 21
+    },
+    {
+      "source_address": "0x4015f9",
+      "target_address": "0x40162c",
+      "samples": 15
+    },
+    {
+      "source_address": "0x401636",
+      "target_address": "0x401669",
+      "samples": 18
+    },
+    {
+      "source_address": "0x4016b0",
+      "target_address": "0x4016e3",
+      "samples": 22
+    },
+    {
+      "source_address": "0x4016ed",
+      "target_address": "0x40171c",
+      "samples": 15
+    },
+    {
+      "source_address": "0x401726",
+      "target_address": "0x401749",
+      "samples": 8
+    },
+    {
+      "source_address": "0x401753",
+      "target_address": "0x4017b2",
+      "samples": 6
+    },
+    {
+      "source_address": "0x4017bc",
+      "target_address": "0x40181e",
+      "samples": 5
+    },
+    {
+      "source_address": "0x4017d9",
+      "target_address": "0x4017f1",
+      "samples": 1
+    },
+    {
+      "source_address": "0x401828",
+      "target_address": "0x401887",
+      "samples": 2
+    },
+    {
+      "source_address": "0x4018bb",
+      "target_address": "0x401917",
+      "samples": 1
+    }
+  ]
+}

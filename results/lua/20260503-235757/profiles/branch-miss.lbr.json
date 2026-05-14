@@ -1,0 +1,90 @@
+{
+  "edge_count": 17,
+  "edges": [
+    {
+      "source_address": "0x401342",
+      "target_address": "0x40135d",
+      "samples": 1
+    },
+    {
+      "source_address": "0x401390",
+      "target_address": "0x4013b7",
+      "samples": 1
+    },
+    {
+      "source_address": "0x4013f2",
+      "target_address": "0x40141a",
+      "samples": 25
+    },
+    {
+      "source_address": "0x40143a",
+      "target_address": "0x40145e",
+      "samples": 1
+    },
+    {
+      "source_address": "0x40149f",
+      "target_address": "0x4014c3",
+      "samples": 2
+    },
+    {
+      "source_address": "0x401550",
+      "target_address": "0x401577",
+      "samples": 420
+    },
+    {
+      "source_address": "0x401581",
+      "target_address": "0x4015b3",
+      "samples": 317
+    },
+    {
+      "source_address": "0x4015bd",
+      "target_address": "0x4015ef",
+      "samples": 19
+    },
+    {
+      "source_address": "0x4015f9",
+      "target_address": "0x40162c",
+      "samples": 14
+    },
+    {
+      "source_address": "0x401673",
+      "target_address": "0x4016a6",
+      "samples": 20
+    },
+    {
+      "source_address": "0x4016b0",
+      "target_address": "0x4016e3",
+      "samples": 20
+    },
+    {
+      "source_address": "0x4016ed",
+      "target_address": "0x40171c",
+      "samples": 13
+    },
+    {
+      "source_address": "0x401726",
+      "target_address": "0x401749",
+      "samples": 11
+    },
+    {
+      "source_address": "0x401753",
+      "target_address": "0x4017b2",
+      "samples": 7
+    },
+    {
+      "source_address": "0x401828",
+      "target_address": "0x401887",
+      "samples": 4
+    },
+    {
+      "source_address": "0x401891",
+      "target_address": "0x4018b1",
+      "samples": 2
+    },
+    {
+      "source_address": "0x4018bb",
+      "target_address": "0x401917",
+      "samples": 1
+    }
+  ]
+}

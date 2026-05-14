@@ -1,0 +1,141 @@
+{
+  "branch_count": 1,
+  "functions": [
+    {
+      "branch_count": 1,
+      "branches": [
+        {
+          "block": "if.then4",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "iris_tree.c",
+                  "line": 54
+                },
+                "opcode": "fcmp",
+                "text": "  %cmp5 = fcmp ole double %petal_width, 1.650000e+00, !dbg !55"
+              },
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "iris_tree.c",
+                  "line": 54
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp5, label %if.then6, label %if.end7, !dbg !58"
+              }
+            ],
+            "name": "if.then4"
+          },
+          "branch_id": "predict_iris::if.then4::if.then6::if.end7::return",
+          "column": 17,
+          "condition": "  %cmp5 = fcmp ole double %petal_width, 1.650000e+00, !dbg !55",
+          "control_branch_depth": 3,
+          "debug_loc": {
+            "column": 17,
+            "file": "iris_tree.c",
+            "line": 54
+          },
+          "file": "iris_tree.c",
+          "function": "predict_iris",
+          "function_file": "iris_tree.c",
+          "function_guid": 9521253366190436221,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp5, label %if.then6, label %if.end7, !dbg !58",
+          "is_diamond": true,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "iris_tree.c",
+                  "line": 55
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !59"
+              }
+            ],
+            "name": "if.then6"
+          },
+          "line": 54,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "return",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "iris_tree.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %retval.0 = phi i32 [ 0, %if.then ], [ 1, %if.then6 ], [ 2, %if.end7 ], [ 2, %if.end8 ], [ 2, %if.end9 ], !dbg !39"
+              },
+              {
+                "debug_loc": {
+                  "column": 1,
+                  "file": "iris_tree.c",
+                  "line": 63
+                },
+                "opcode": "ret",
+                "text": "  ret i32 %retval.0, !dbg !64"
+              }
+            ],
+            "name": "return"
+          },
+          "parent_control_block": null,
+          "parent_control_site_id": null,
+          "probe_index": 1,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 13,
+                  "file": "iris_tree.c",
+                  "line": 57
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !61"
+              }
+            ],
+            "name": "if.end7"
+          },
+          "site_id": "9521253366190436221:1",
+          "successors": [
+            "if.then6",
+            "if.end7"
+          ]
+        }
+      ],
+      "name": "predict_iris"
+    }
+  ],
+  "module": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/static/iris_tree.linked.bc",
+  "options": {
+    "mark_all_loads_symbolic": false,
+    "only_in_loops": false,
+    "only_merge_diamond": true,
+    "only_symbolic_branches": false
+  }
+}

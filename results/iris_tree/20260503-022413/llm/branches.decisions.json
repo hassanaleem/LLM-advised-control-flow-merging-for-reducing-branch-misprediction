@@ -1,0 +1,132 @@
+{
+  "branch_count": 13,
+  "decision_summary": {
+    "merge": 13,
+    "unmerge": 0,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "parse_repeat_count",
+      "branch_count": 6,
+      "branches": [
+        {
+          "site_id": "15136592738946558935:1",
+          "branch_id": "parse_repeat_count::entry::if.then::lor.lhs.false::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "The branch has no execution samples, so we have no dynamic evidence. By default we merge unmapped/simple branches, and the static IR shows only a tiny constant\u2011return body, making a branchless select cheap.",
+          "llm_confidence": 0.7
+        },
+        {
+          "site_id": "15136592738946558935:2",
+          "branch_id": "parse_repeat_count::lor.lhs.false::if.then::if.end::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Zero samples again; the branch is simple (return or increment) and merging avoids any future misprediction cost. No profiling data to suggest otherwise.",
+          "llm_confidence": 0.7
+        },
+        {
+          "site_id": "15136592738946558935:3",
+          "branch_id": "parse_repeat_count::if.end::if.then18::lor.lhs.false8::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Unmapped and cold; the IR shows a trivial conditional. Merging is the safe default.",
+          "llm_confidence": 0.7
+        },
+        {
+          "site_id": "15136592738946558935:4",
+          "branch_id": "parse_repeat_count::lor.lhs.false8::if.then18::lor.lhs.false11::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "No dynamic samples; the branch body is a single store/return, so a branchless form is inexpensive and preferred by default.",
+          "llm_confidence": 0.7
+        },
+        {
+          "site_id": "15136592738946558935:5",
+          "branch_id": "parse_repeat_count::lor.lhs.false11::if.then18::lor.lhs.false15::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Cold/unmapped; the static code is a tiny conditional. Default MERGE applies.",
+          "llm_confidence": 0.7
+        },
+        {
+          "site_id": "15136592738946558935:6",
+          "branch_id": "parse_repeat_count::lor.lhs.false15::if.then18::if.end20::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "No profiling data; the branch is simple. MERGE is the default action.",
+          "llm_confidence": 0.7
+        }
+      ]
+    },
+    {
+      "name": "run_iris_dataset",
+      "branch_count": 3,
+      "branches": [
+        {
+          "site_id": "6266753254776033877:1",
+          "branch_id": "run_iris_dataset::for.cond::for.body::for.end16::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Zero samples; the branch is a trivial check in parse_repeat_count. With no evidence of misprediction we merge.",
+          "llm_confidence": 0.7
+        },
+        {
+          "site_id": "6266753254776033877:2",
+          "branch_id": "run_iris_dataset::for.cond1::for.body3::for.end::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "The branch was executed 22 times and was taken 100\u202f% of the time with a miss rate of 0\u202f%. Although it is strongly biased, the branch body is a simple return of a constant, not a heavy computation. Since both strong bias *and* a complex body are required for UNMERGE, we keep MERGE.",
+          "llm_confidence": 0.8
+        },
+        {
+          "site_id": "6266753254776033877:3",
+          "branch_id": "run_iris_dataset::for.body3::if.then::if.end::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "No samples; the conditional is a cheap check. Default MERGE.",
+          "llm_confidence": 0.7
+        }
+      ]
+    },
+    {
+      "name": "predict_iris",
+      "branch_count": 4,
+      "branches": [
+        {
+          "site_id": "9521253366190436221:1",
+          "branch_id": "predict_iris::entry::if.then::if.end::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Executed 344 times, always taken, miss rate 0\u202f%. The branch body is a single increment of a counter (very cheap). Because the body is not complex, we still merge rather than keep a predictable branch.",
+          "llm_confidence": 0.8
+        },
+        {
+          "site_id": "9521253366190436221:2",
+          "branch_id": "predict_iris::if.end::if.then2::if.end9::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Executed 170 times, always taken, miss rate 0\u202f%. Like the previous branch, the body is a tiny increment. No complex work, so MERGE remains the preferred choice.",
+          "llm_confidence": 0.8
+        },
+        {
+          "site_id": "9521253366190436221:3",
+          "branch_id": "predict_iris::if.then2::if.then4::if.end8::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Zero samples; the conditional is simple. Default MERGE.",
+          "llm_confidence": 0.7
+        },
+        {
+          "site_id": "9521253366190436221:4",
+          "branch_id": "predict_iris::if.then4::if.then6::if.end7::return",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "No dynamic data; the branch is a trivial comparison. MERGE by default.",
+          "llm_confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

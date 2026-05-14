@@ -1,0 +1,69 @@
+{
+  "benchmark": "branch",
+  "baseline_binary": "/home/hassan/Desktop/systems-proj/artifacts/branch/static/branch",
+  "merged_binary": "/home/hassan/Desktop/systems-proj/artifacts/branch/merged/branch.merged",
+  "baseline_perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/branch/eval/baseline.perf-stat.csv",
+  "merged_perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/branch/eval/merged.perf-stat.csv",
+  "comparison": {
+    "runtime": {
+      "baseline": {
+        "repetitions": 5,
+        "warmup_runs": 1,
+        "durations_sec": [
+          1.5160212769405916,
+          1.5077925680670887,
+          1.5146447900915518,
+          1.5183308790437877,
+          1.513989499071613
+        ],
+        "min_sec": 1.5077925680670887,
+        "max_sec": 1.5183308790437877,
+        "mean_sec": 1.5141558026429265,
+        "median_sec": 1.5146447900915518
+      },
+      "merged": {
+        "repetitions": 5,
+        "warmup_runs": 1,
+        "durations_sec": [
+          1.5102523049572483,
+          1.5165961080929264,
+          1.4878935540327802,
+          1.5157778990687802,
+          1.4858017570804805
+        ],
+        "min_sec": 1.4858017570804805,
+        "max_sec": 1.5165961080929264,
+        "mean_sec": 1.5032643246464432,
+        "median_sec": 1.5102523049572483
+      },
+      "median_speedup": 1.0029084445823295,
+      "median_runtime_delta_sec": -0.00439248513430357,
+      "median_runtime_delta_pct": -0.0029000100637708386,
+      "median_runtime_improvement_pct": 0.0029000100637708386
+    },
+    "perf_stat": {
+      "baseline": {
+        "cycles": 14683417843,
+        "instructions": 20108412928,
+        "branches": 4754639010,
+        "branch-misses": 205628198
+      },
+      "merged": {
+        "cycles": 14661263631,
+        "instructions": 19656677793,
+        "branches": 4647872794,
+        "branch-misses": 200329027
+      }
+    },
+    "branch_prediction": {
+      "baseline_miss_rate": 0.04324790958209885,
+      "merged_miss_rate": 0.04310122842832691,
+      "branch_misses_delta": -5299171,
+      "branch_misses_delta_pct": -0.025770643576811386,
+      "branch_misses_reduction_pct": 0.025770643576811386,
+      "miss_rate_delta": -0.0001466811537719423,
+      "miss_rate_delta_pct": -0.003391635692668403,
+      "miss_rate_reduction_pct": 0.003391635692668403
+    }
+  }
+}

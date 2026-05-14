@@ -1,0 +1,15 @@
+{
+  "mapped_branch_count": 1,
+  "branches": [
+    {
+      "site_id": "11685191779640699317:1",
+      "function": "classify",
+      "file": "branch.c",
+      "line": 14,
+      "column": 14,
+      "source_address": "0x401199",
+      "branch_target_address": "0x4011a5",
+      "fallthrough_address": "0x40119b"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "mapped_branch_count": 20,
+  "branches": [
+    {
+      "site_id": "15822663052811949562:1",
+      "function": "main",
+      "file": "packet_classifier.c",
+      "line": 103,
+      "column": 5,
+      "source_address": "0x40136c",
+      "branch_target_address": "0x4013c1",
+      "fallthrough_address": "0x40136e"
+    },
+    {
+      "site_id": "2962492835188646873:1",
+      "function": "read_packet_count",
+      "file": "packet_classifier.c",
+      "line": 28,
+      "column": 21,
+      "source_address": "0x40140b",
+      "branch_target_address": "0x401418",
+      "fallthrough_address": "0x40140d"
+    },
+    {
+      "site_id": "2962492835188646873:2",
+      "function": "read_packet_count",
+      "file": "packet_classifier.c",
+      "line": 28,
+      "column": 9,
+      "source_address": "0x4013ff",
+      "branch_target_address": "0x40140d",
+      "fallthrough_address": "0x401401"
+    },
+    {
+      "site_id": "2962492835188646873:3",
+      "function": "read_packet_count",
+      "file": "packet_classifier.c",
+      "line": 34,
+      "column": 20,
+      "source_address": "0x40144b",
+      "branch_target_address": "0x401458",
+      "fallthrough_address": "0x40144d"
+    },
+    {
+      "site_id": "2962492835188646873:4",
+      "function": "read_packet_count",
+      "file": "packet_classifier.c",
+      "line": 34,
+      "column": 9,
+      "source_address": "0x401441",
+      "branch_target_address": "0x40144d",
+      "fallthrough_address": "0x401443"
+    },
+    {
+      "site_id": "3686822062696123399:1",
+      "function": "classify_packet",
+      "file": "packet_classifier.c",
+      "line": 59,
+      "column": 28,
+      "source_address": "0x40116c",
+      "branch_target_address": "0x40117b",
+      "fallthrough_address": "0x40116e"
+    },
+    {
+      "site_id": "3686822062696123399:10",
+      "function": "classify_packet",
+      "file": "packet_classifier.c",
+      "line": 71,
+      "column": 16,
+      "source_address": "0x401235",
+      "branch_target_address": "0x401241",
+      "fallthrough_address": "0x401237"
+    },
+    {
+      "site_id": "3686822062696123399:11",
+      "function": "classify_packet",
+      "file": "packet_classifier.c",
+      "line": 73,
+      "column": 16,
+      "source_address": "0x40124e",
+      "branch_target_address": "0x40125a",
+      "fallthrough_address": "0x401250"
+    },
+    {
+      "site_id": "3686822062696123399:12",
+      "function": "classify_packet",
+      "file": "packet_classifier.c",
+      "line": 75,
+      "column": 16,
+      "source_address": "0x401267",
+      "branch_target_address": "0x401273",
+      "fallthrough_address": "0x401269"
+    },
+    {
+      "site_id": "3686822062696123399:13",
+      "function": "classify_packet",
+      "file": "packet_classifier.c",
+      "line": 77,
+      "column": 16,
+      "source_address": "0x401280",
+      "branch_target_address": "0x40128c",
+      "fallthrough_address": "0x401282"
+    },
+    {
+      "site_id": "3686822062696123399:14",
+      "function": "classify_packet",
+      "file": "packet_classifier.c",
+      "line": 83,
+      "column": 9,
+      "source_address": "0x4012e3",
+      "branch_target_address": "0x4012f0",
+      "fallthrough_address": "0x4012e5"
+    },
+    {
+      "site_id": "3686822062696123399:15",
+      "function": "classify_packet",
+      "file": "packet_classifier.c",
+      "line": 89,
+      "column": 9,
+      "source_address": "0x401313",
+      "branch_target_address": "0x401320",
+      "fallthrough_address": "0x401315"
+    },
+    {
+      "site_id": "3686822062696123399:2",
+      "function": "classify_packet",
+      "file": "packet_classifier.c",
+      "line": 59,
+      "column": 9,
+      "source_address": "0x40115f",
+      "branch_target_address": "0x40117b",
+      "fallthrough_address": "0x401161"
+    },
+    {
+      "site_id": "3686822062696123399:3",
+      "function": "classify_packet",
+      "file": "packet_classifier.c",
+      "line": 61,
+      "column": 35,
+      "source_address": "0x401195",
+      "branch_target_address": "0x4011a4",
+      "fallthrough_address": "0x401197"
+    },
+    {
+      "site_id": "3686822062696123399:4",
+      "function": "classify_packet",
+      "file": "packet_classifier.c",
+      "line": 61,
+      "column": 16,
+      "source_address": "0x401186",
+      "branch_target_address": "0x4011a4",
+      "fallthrough_address": "0x401188"
+    },
+    {
+      "site_id": "3686822062696123399:5",
+      "function": "classify_packet",
+      "file": "packet_classifier.c",
+      "line": 63,
+      "column": 35,
+      "source_address": "0x4011bc",
+      "branch_target_address": "0x4011cb",
+      "fallthrough_address": "0x4011be"
+    },
+    {
+      "site_id": "3686822062696123399:6",
+      "function": "classify_packet",
+      "file": "packet_classifier.c",
+      "line": 63,
+      "column": 16,
+      "source_address": "0x4011af",
+      "branch_target_address": "0x4011cb",
+      "fallthrough_address": "0x4011b1"
+    },
+    {
+      "site_id": "3686822062696123399:7",
+      "function": "classify_packet",
+      "file": "packet_classifier.c",
+      "line": 65,
+      "column": 16,
+      "source_address": "0x4011db",
+      "branch_target_address": "0x4011ea",
+      "fallthrough_address": "0x4011dd"
+    },
+    {
+      "site_id": "3686822062696123399:8",
+      "function": "classify_packet",
+      "file": "packet_classifier.c",
+      "line": 67,
+      "column": 16,
+      "source_address": "0x4011fb",
+      "branch_target_address": "0x40120a",
+      "fallthrough_address": "0x4011fd"
+    },
+    {
+      "site_id": "3686822062696123399:9",
+      "function": "classify_packet",
+      "file": "packet_classifier.c",
+      "line": 69,
+      "column": 16,
+      "source_address": "0x401218",
+      "branch_target_address": "0x401227",
+      "fallthrough_address": "0x40121a"
+    }
+  ]
+}

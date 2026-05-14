@@ -1,0 +1,52 @@
+{
+  "branch_count": 5,
+  "decision_summary": {
+    "merge": 5,
+    "unmerge": 0,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "classify",
+      "branch_count": 4,
+      "branches": [
+        {
+          "site_id": "11685191779640699317:1",
+          "branch_id": "classify::entry::if.then::if.else::",
+          "merge": "merge",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "site_id": "11685191779640699317:2",
+          "branch_id": "classify::if.else::if.then2::if.else3::",
+          "merge": "merge",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "site_id": "11685191779640699317:3",
+          "branch_id": "classify::if.else3::if.then5::if.else6::",
+          "merge": "merge",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "site_id": "11685191779640699317:4",
+          "branch_id": "classify::if.else6::if.then8::if.else9::return",
+          "merge": "merge",
+          "decision_source": "naive_all_merge"
+        }
+      ]
+    },
+    {
+      "name": "main",
+      "branch_count": 1,
+      "branches": [
+        {
+          "site_id": "15822663052811949562:1",
+          "branch_id": "main::for.cond::for.body::for.end::",
+          "merge": "merge",
+          "decision_source": "naive_all_merge"
+        }
+      ]
+    }
+  ]
+}

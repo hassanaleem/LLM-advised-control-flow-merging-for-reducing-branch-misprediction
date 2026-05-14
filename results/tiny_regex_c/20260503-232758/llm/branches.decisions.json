@@ -1,0 +1,712 @@
+{
+  "branch_count": 76,
+  "decision_summary": {
+    "merge": 5,
+    "unmerge": 71,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "re_compile",
+      "branch_count": 13,
+      "branches": [
+        {
+          "branch_id": "re_compile::while.cond::land.rhs::replicated.bb::land.end",
+          "merge": "unmerge",
+          "site_id": "15286506190142991375:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "The branch has a merge block, but its miss rate is 0.0% (<2%). Even though both arms are cheap, the predictor handles it well, so we keep the conditional branch. Confidence is high.",
+          "llm_confidence": 0.88
+        },
+        {
+          "branch_id": "re_compile::land.end::while.body::while.end174::",
+          "merge": "unmerge",
+          "site_id": "15286506190142991375:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block was identified for this site, forcing an unconditional branch. The policy requires UNMERGE regardless of other metrics. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_compile::sw.bb29::if.then::if.end::",
+          "merge": "unmerge",
+          "site_id": "15286506190142991375:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge information is missing, so the branch must remain as a regular conditional. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_compile::sw.bb71::if.then78::if.else::",
+          "merge": "unmerge",
+          "site_id": "15286506190142991375:4",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block forces UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_compile::if.then78::if.then89::if.end90::",
+          "merge": "unmerge",
+          "site_id": "15286506190142991375:5",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge region was found, so the branch stays unmerged. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_compile::while.cond95::land.rhs101::replicated.bb1::land.end107",
+          "merge": "unmerge",
+          "site_id": "15286506190142991375:6",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Although a merge block exists, the miss\u2011rate is 0.0% (<2%). The predictor already handles this loop condition well, so we keep the branch. Confidence is high.",
+          "llm_confidence": 0.88
+        },
+        {
+          "branch_id": "re_compile::land.end107::while.body108::while.end::",
+          "merge": "unmerge",
+          "site_id": "15286506190142991375:7",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block information; policy mandates UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_compile::while.body108::if.then114::if.else133::",
+          "merge": "unmerge",
+          "site_id": "15286506190142991375:8",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block forces UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_compile::if.then114::if.then117::if.end118::",
+          "merge": "unmerge",
+          "site_id": "15286506190142991375:9",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block; must stay as a branch. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_compile::if.end118::if.then125::if.end126::",
+          "merge": "unmerge",
+          "site_id": "15286506190142991375:10",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block absent, so we cannot convert to a select. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_compile::if.else133::if.then136::if.end137::",
+          "merge": "unmerge",
+          "site_id": "15286506190142991375:11",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge region identified; policy requires UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_compile::while.end::if.then146::if.end147::",
+          "merge": "unmerge",
+          "site_id": "15286506190142991375:12",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block forces UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_compile::sw.epilog164::if.then170::if.end171::",
+          "merge": "unmerge",
+          "site_id": "15286506190142991375:13",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block information; must keep the branch. Confidence is high.",
+          "llm_confidence": 0.95
+        }
+      ]
+    },
+    {
+      "name": "re_matchp",
+      "branch_count": 5,
+      "branches": [
+        {
+          "branch_id": "re_matchp::entry::if.then::if.end18::",
+          "merge": "unmerge",
+          "site_id": "6156376879687507410:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block is null, so the branch cannot be merged. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_matchp::if.then::if.then3::if.else::",
+          "merge": "unmerge",
+          "site_id": "6156376879687507410:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block missing and the left arm contains a function call; policy forces UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_matchp::do.body::if.then7::if.end13::",
+          "merge": "unmerge",
+          "site_id": "6156376879687507410:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block; the branch stays as a conditional. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_matchp::if.then7::if.then12::if.end::return",
+          "merge": "merge",
+          "original_site_id": "6156376879687507410:4",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "A merge block exists (2 instructions, no calls) and the branch forms a diamond. Miss\u2011rate is unknown but both arms are cheap (1 instruction each). Diamond shape favors a select, so we merge. Confidence is moderate.",
+          "llm_confidence": 0.71
+        },
+        {
+          "branch_id": "re_matchp::do.cond::do.body::do.end::",
+          "merge": "unmerge",
+          "site_id": "6156376879687507410:5",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block and the left arm performs a call; policy dictates UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        }
+      ]
+    },
+    {
+      "name": "matchpattern",
+      "branch_count": 8,
+      "branches": [
+        {
+          "branch_id": "matchpattern::do.body::if.then::lor.lhs.false::",
+          "merge": "unmerge",
+          "site_id": "12635696439330222006:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block; also the left arm contains calls, so we keep the branch. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchpattern::lor.lhs.false::if.then::if.else::",
+          "merge": "unmerge",
+          "site_id": "12635696439330222006:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block absent; policy forces UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchpattern::if.else::if.then14::if.else18::",
+          "merge": "unmerge",
+          "site_id": "12635696439330222006:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block and calls in the left arm; must stay unmerged. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchpattern::if.else18::if.then24::if.else28::",
+          "merge": "unmerge",
+          "site_id": "12635696439330222006:4",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block; the branch cannot be turned into a select. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchpattern::if.else28::land.lhs.true::if.end::",
+          "merge": "unmerge",
+          "site_id": "12635696439330222006:5",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block missing; policy requires UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchpattern::land.lhs.true::if.then39::if.end::",
+          "merge": "unmerge",
+          "site_id": "12635696439330222006:6",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block; must keep the conditional. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchpattern::do.cond::land.rhs::land.end::",
+          "merge": "unmerge",
+          "site_id": "12635696439330222006:7",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block and the left arm makes calls; UNMERGE is forced. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchpattern::land.end::do.body::do.end::",
+          "merge": "unmerge",
+          "site_id": "12635696439330222006:8",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Miss\u2011rate is 2.86% (between 2% and 5%) and the combined arm cost exceeds 8 instructions, so the modest misprediction does not justify always executing both arms. UNMERGE is chosen. Confidence is high.",
+          "llm_confidence": 0.84
+        }
+      ]
+    },
+    {
+      "name": "matchquestion",
+      "branch_count": 5,
+      "branches": [
+        {
+          "branch_id": "matchquestion::entry::if.then::if.end::",
+          "merge": "unmerge",
+          "site_id": "15416439206107099268:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block is null and the right arm performs a call; policy forces UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchquestion::if.end::if.then2::if.end3::",
+          "merge": "unmerge",
+          "site_id": "15416439206107099268:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block; miss\u2011rate is 0% (<2%) so we keep the branch. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchquestion::if.end3::land.lhs.true::if.end13::",
+          "merge": "unmerge",
+          "site_id": "15416439206107099268:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block and a call in the left arm; UNMERGE required. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchquestion::land.lhs.true::if.then8::if.end13::",
+          "merge": "unmerge",
+          "site_id": "15416439206107099268:4",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block and calls in the left arm; policy mandates UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchquestion::if.then8::if.then11::if.end12::",
+          "merge": "unmerge",
+          "site_id": "15416439206107099268:5",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block missing; also the left arm has calls. UNMERGE is required. Confidence is high.",
+          "llm_confidence": 0.95
+        }
+      ]
+    },
+    {
+      "name": "matchstar",
+      "branch_count": 4,
+      "branches": [
+        {
+          "branch_id": "matchstar::while.cond::land.rhs::land.end::",
+          "merge": "unmerge",
+          "site_id": "4854222882649785262:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block and the left arm contains calls; we must keep the branch. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchstar::land.end::while.body::while.end::",
+          "merge": "unmerge",
+          "site_id": "4854222882649785262:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block; the left arm writes to memory, making it non\u2011cheap, and miss\u2011rate is unknown, so we stay with a branch. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchstar::while.cond2::while.body5::while.end9::",
+          "merge": "unmerge",
+          "site_id": "4854222882649785262:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block and a call in the left arm; UNMERGE is forced. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchstar::while.body5::if.then::if.end::",
+          "merge": "unmerge",
+          "site_id": "4854222882649785262:4",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block absent; right arm performs loads and stores, left arm is cheap but miss\u2011rate is unknown, so we keep the branch. Confidence is high.",
+          "llm_confidence": 0.95
+        }
+      ]
+    },
+    {
+      "name": "matchplus",
+      "branch_count": 4,
+      "branches": [
+        {
+          "branch_id": "matchplus::while.cond::land.rhs::land.end::",
+          "merge": "unmerge",
+          "site_id": "2267040911913859296:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block and calls in the left arm; policy requires UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchplus::land.end::while.body::while.end::",
+          "merge": "unmerge",
+          "site_id": "2267040911913859296:2",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Miss\u2011rate is 62.5%, far above the 5% threshold, indicating severe misprediction. Although the left arm has stores, the huge penalty outweighs the extra work, so we convert to a select. Confidence is moderate.",
+          "llm_confidence": 0.78,
+          "requested_merge": true,
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "matchplus::while.cond2::while.body5::while.end9::",
+          "merge": "unmerge",
+          "site_id": "2267040911913859296:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Miss\u2011rate is 5.26% (>5%) but the left arm contains a function call; the rule for calls requires miss\u2011rate >15% to merge, so we keep the branch. Confidence is high.",
+          "llm_confidence": 0.88
+        },
+        {
+          "branch_id": "matchplus::while.body5::if.then::if.end::",
+          "merge": "unmerge",
+          "site_id": "2267040911913859296:4",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Miss\u2011rate is 0% (<2%); despite cheap arms, we keep the conditional. Confidence is high.",
+          "llm_confidence": 0.88
+        }
+      ]
+    },
+    {
+      "name": "matchcharclass",
+      "branch_count": 9,
+      "branches": [
+        {
+          "branch_id": "matchcharclass::do.body::if.then::if.else::",
+          "merge": "unmerge",
+          "site_id": "7114929739497098041:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Miss\u2011rate 0.63% (<2%); even though arms are cheap, the predictor handles it well, so we do not merge. Confidence is high.",
+          "llm_confidence": 0.88
+        },
+        {
+          "branch_id": "matchcharclass::if.else::if.then2::if.else16::",
+          "merge": "unmerge",
+          "site_id": "7114929739497098041:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Left arm makes a call and miss\u2011rate is 0%; the call rule forces UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchcharclass::if.then2::if.then5::if.else6::",
+          "merge": "unmerge",
+          "site_id": "7114929739497098041:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block and miss\u2011rate unknown; arms are not both cheap, so we keep the branch. Confidence is moderate.",
+          "llm_confidence": 0.65
+        },
+        {
+          "branch_id": "matchcharclass::if.else6::land.lhs.true::if.end::",
+          "merge": "unmerge",
+          "site_id": "7114929739497098041:4",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block and a call in the left arm; policy mandates UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchcharclass::land.lhs.true::if.end::if.then14::",
+          "merge": "unmerge",
+          "site_id": "7114929739497098041:5",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Both arms consist of a single instruction, no calls, and miss\u2011rate is unknown. The cheapness of the arms and diamond shape favor a select. Confidence is moderate.",
+          "llm_confidence": 0.71,
+          "requested_merge": true,
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "matchcharclass::if.else16::if.then22::if.end36::",
+          "merge": "unmerge",
+          "site_id": "7114929739497098041:6",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Miss\u2011rate 0% (<2%) despite cheap arms; we keep the conditional. Confidence is high.",
+          "llm_confidence": 0.88
+        },
+        {
+          "branch_id": "matchcharclass::if.then22::if.then26::if.else35::",
+          "merge": "unmerge",
+          "site_id": "7114929739497098041:7",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Miss\u2011rate 0% (<2%); even with a cheap left arm, we retain the branch. Confidence is high.",
+          "llm_confidence": 0.88
+        },
+        {
+          "branch_id": "matchcharclass::if.then26::replicated.bb::lor.rhs::lor.end",
+          "merge": "merge",
+          "original_site_id": "7114929739497098041:8",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "A merge block exists (3 instructions, no calls) and the branch forms a diamond. Both arms are cheap (1 and 5 instructions) and miss\u2011rate is unknown, so we merge. Confidence is moderate.",
+          "llm_confidence": 0.73
+        },
+        {
+          "branch_id": "matchcharclass::do.cond::do.body::do.end::",
+          "merge": "unmerge",
+          "site_id": "7114929739497098041:9",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Miss\u2011rate 0% (<2%) and the left arm contains a call; the call rule forces UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        }
+      ]
+    },
+    {
+      "name": "matchalphanum",
+      "branch_count": 2,
+      "branches": [
+        {
+          "branch_id": "matchalphanum::entry::lor.end::lor.lhs.false::",
+          "merge": "unmerge",
+          "site_id": "2959158454053725647:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block and the right arm performs a call; policy requires UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "matchalphanum::lor.lhs.false::lor.end::lor.rhs::",
+          "merge": "unmerge",
+          "site_id": "2959158454053725647:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block and a call in the right arm; UNMERGE is forced. Confidence is high.",
+          "llm_confidence": 0.95
+        }
+      ]
+    },
+    {
+      "name": "matchrange",
+      "branch_count": 6,
+      "branches": [
+        {
+          "branch_id": "matchrange::entry::land.lhs.true::land.end31::",
+          "merge": "unmerge",
+          "site_id": "14998544833600499662:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block absent; arms are not both cheap (left has 5 loads). With unknown miss\u2011rate we keep the branch. Confidence is moderate.",
+          "llm_confidence": 0.66
+        },
+        {
+          "branch_id": "matchrange::land.lhs.true::land.lhs.true5::land.end31::",
+          "merge": "unmerge",
+          "site_id": "14998544833600499662:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Miss\u2011rate 0% (<2%); despite cheap arms, we retain the conditional. Confidence is high.",
+          "llm_confidence": 0.88
+        },
+        {
+          "branch_id": "matchrange::land.lhs.true5::land.lhs.true10::land.end31::",
+          "merge": "unmerge",
+          "site_id": "14998544833600499662:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Miss\u2011rate 0% (<2%); we keep the branch. Confidence is high.",
+          "llm_confidence": 0.88
+        },
+        {
+          "branch_id": "matchrange::land.lhs.true10::land.lhs.true15::land.end31::",
+          "merge": "unmerge",
+          "site_id": "14998544833600499662:4",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Miss\u2011rate 0% (<2%); branch remains unmerged. Confidence is high.",
+          "llm_confidence": 0.88
+        },
+        {
+          "branch_id": "matchrange::land.lhs.true15::land.rhs::land.end31::",
+          "merge": "unmerge",
+          "site_id": "14998544833600499662:5",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block and miss\u2011rate unknown; arms are not cheap, so we keep the branch. Confidence is moderate.",
+          "llm_confidence": 0.66
+        },
+        {
+          "branch_id": "matchrange::land.rhs::land.rhs25::replicated.bb::land.end",
+          "merge": "unmerge",
+          "site_id": "14998544833600499662:6",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Miss\u2011rate 0% (<2%) despite a diamond shape; the predictor handles it well, so we do not merge. Confidence is high.",
+          "llm_confidence": 0.88
+        }
+      ]
+    },
+    {
+      "name": "ismetachar",
+      "branch_count": 5,
+      "branches": [
+        {
+          "branch_id": "ismetachar::entry::lor.end::lor.lhs.false::",
+          "merge": "unmerge",
+          "site_id": "566044644853591191:1",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Both arms are cheap (3 instructions each, no calls) and miss\u2011rate is unknown. The branch is not in a loop back\u2011edge, so we convert it to a select. Confidence is moderate.",
+          "llm_confidence": 0.71,
+          "requested_merge": true,
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "ismetachar::lor.lhs.false::lor.end::lor.lhs.false5::",
+          "merge": "unmerge",
+          "site_id": "566044644853591191:2",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Arms are cheap (3 instructions each, no calls) and miss\u2011rate is unknown; merging is safe. Confidence is moderate.",
+          "llm_confidence": 0.71,
+          "requested_merge": true,
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "ismetachar::lor.lhs.false5::lor.end::lor.lhs.false9::",
+          "merge": "unmerge",
+          "site_id": "566044644853591191:3",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Both sides consist of 3 cheap instructions without calls; with no profiling data we favor merging. Confidence is moderate.",
+          "llm_confidence": 0.71,
+          "requested_merge": true,
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "ismetachar::lor.lhs.false9::lor.end::lor.lhs.false13::",
+          "merge": "unmerge",
+          "site_id": "566044644853591191:4",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Cheap arms (3 instructions each, no calls) and no miss\u2011rate data; merging is appropriate. Confidence is moderate.",
+          "llm_confidence": 0.71,
+          "requested_merge": true,
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "ismetachar::lor.lhs.false13::replicated.bb::lor.rhs::lor.end",
+          "merge": "merge",
+          "original_site_id": "566044644853591191:5",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Diamond shape with a merge block, both arms are cheap (1 and 3 instructions) and no calls; we merge. Confidence is moderate.",
+          "llm_confidence": 0.73
+        }
+      ]
+    },
+    {
+      "name": "re_print",
+      "branch_count": 8,
+      "branches": [
+        {
+          "branch_id": "re_print::for.cond::for.body::for.end59::",
+          "merge": "unmerge",
+          "site_id": "12526205663572809689:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block and the left arm performs loads (7 instructions), making it non\u2011cheap; we keep the branch. Confidence is moderate.",
+          "llm_confidence": 0.66
+        },
+        {
+          "branch_id": "re_print::for.body::if.then::if.end::",
+          "merge": "unmerge",
+          "site_id": "12526205663572809689:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block and the right arm contains calls; policy forces UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_print::if.end::if.then20::lor.lhs.false::",
+          "merge": "unmerge",
+          "site_id": "12526205663572809689:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block and calls in the left arm; UNMERGE required. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_print::lor.lhs.false::if.then20::if.else::",
+          "merge": "unmerge",
+          "site_id": "12526205663572809689:4",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block and calls in the left arm; we must keep the branch. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_print::for.cond22::for.body25::for.end::",
+          "merge": "unmerge",
+          "site_id": "12526205663572809689:5",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block and calls in the right arm; UNMERGE is forced. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_print::for.body25::if.then37::lor.lhs.false33::",
+          "merge": "unmerge",
+          "site_id": "12526205663572809689:6",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Both arms are cheap (1 and 3 instructions) and no calls; with no profiling data we merge. Confidence is moderate.",
+          "llm_confidence": 0.71,
+          "requested_merge": true,
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "re_print::lor.lhs.false33::if.then37::if.end38::",
+          "merge": "unmerge",
+          "site_id": "12526205663572809689:7",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block and a call in the right arm; policy mandates UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "re_print::if.else::if.then48::if.end54::",
+          "merge": "unmerge",
+          "site_id": "12526205663572809689:8",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block and calls in the left arm; we keep the branch. Confidence is high.",
+          "llm_confidence": 0.95
+        }
+      ]
+    },
+    {
+      "name": "main",
+      "branch_count": 3,
+      "branches": [
+        {
+          "branch_id": "main::for.cond::for.body::for.end::",
+          "merge": "unmerge",
+          "site_id": "15822663052811949562:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block absent and both arms contain calls and stores; we retain the conditional. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "main::for.body::cond.true::cond.false::cond.end",
+          "merge": "merge",
+          "original_site_id": "15822663052811949562:2",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "A merge block exists (4 instructions, no calls) and the branch is a diamond. Both arms are cheap (4 instructions each, no calls or stores). With unknown miss\u2011rate we favor merging. Confidence is moderate.",
+          "llm_confidence": 0.73
+        },
+        {
+          "branch_id": "main::for.cond10::for.body13::for.end37::",
+          "merge": "unmerge",
+          "site_id": "15822663052811949562:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block and calls in both arms; policy forces UNMERGE. Confidence is high.",
+          "llm_confidence": 0.95
+        }
+      ]
+    },
+    {
+      "name": "read_repeats",
+      "branch_count": 4,
+      "branches": [
+        {
+          "branch_id": "read_repeats::entry::if.then::lor.lhs.false::",
+          "merge": "unmerge",
+          "site_id": "2349780079100891653:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block; arms are cheap but miss\u2011rate unknown, so we keep the branch. Confidence is moderate.",
+          "llm_confidence": 0.66
+        },
+        {
+          "branch_id": "read_repeats::lor.lhs.false::if.then::if.end::",
+          "merge": "unmerge",
+          "site_id": "2349780079100891653:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Missing merge block and calls in the right arm; UNMERGE required. Confidence is high.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "read_repeats::if.end::if.then9::lor.lhs.false6::",
+          "merge": "unmerge",
+          "site_id": "2349780079100891653:3",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Both arms are cheap (1 and 2 instructions) with no calls; miss\u2011rate is unknown, so we merge. Confidence is moderate.",
+          "llm_confidence": 0.71,
+          "requested_merge": true,
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "read_repeats::lor.lhs.false6::if.then9::if.end10::return",
+          "merge": "merge",
+          "original_site_id": "2349780079100891653:4",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Diamond shape with a merge block (2 instructions, no calls). Both arms are single\u2011instruction and cheap; we convert to a select. Confidence is moderate.",
+          "llm_confidence": 0.73
+        }
+      ]
+    }
+  ]
+}

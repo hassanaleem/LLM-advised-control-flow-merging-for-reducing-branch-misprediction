@@ -1,0 +1,9 @@
+{
+  "name": "lua",
+  "sources": [
+    "lua.c"
+  ],
+  "compile_flags": [],
+  "run_args": [],
+  "env": {}
+}

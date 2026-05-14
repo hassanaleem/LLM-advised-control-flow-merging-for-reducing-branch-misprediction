@@ -1,0 +1,185 @@
+{
+  "branch_count": 1,
+  "functions": [
+    {
+      "branch_count": 1,
+      "branches": [
+        {
+          "block": "if.else6",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "branch.c",
+                  "line": 14
+                },
+                "opcode": "icmp",
+                "text": "  %cmp7 = icmp slt i32 %x, 800, !dbg !29"
+              },
+              {
+                "debug_loc": {
+                  "column": 14,
+                  "file": "branch.c",
+                  "line": 14
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp7, label %if.then8, label %if.else9, !dbg !31"
+              }
+            ],
+            "name": "if.else6"
+          },
+          "branch_id": "classify::if.else6::if.then8::if.else9::return",
+          "column": 14,
+          "condition": "  %cmp7 = icmp slt i32 %x, 800, !dbg !29",
+          "control_branch_depth": 3,
+          "debug_loc": {
+            "column": 14,
+            "file": "branch.c",
+            "line": 14
+          },
+          "file": "branch.c",
+          "function": "classify",
+          "function_file": "branch.c",
+          "function_guid": 11685191779640699317,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp7, label %if.then8, label %if.else9, !dbg !31",
+          "is_diamond": true,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 15
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !32"
+              }
+            ],
+            "name": "if.then8"
+          },
+          "line": 14,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "return",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %retval.0 = phi i32 [ 1, %if.then ], [ 2, %if.then2 ], [ 3, %if.then5 ], [ 4, %if.then8 ], [ 5, %if.else9 ], !dbg !34"
+              },
+              {
+                "debug_loc": {
+                  "column": 1,
+                  "file": "branch.c",
+                  "line": 18
+                },
+                "opcode": "ret",
+                "text": "  ret i32 %retval.0, !dbg !35"
+              }
+            ],
+            "name": "return"
+          },
+          "parent_control_block": null,
+          "parent_control_site_id": null,
+          "probe_index": 1,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 17
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !33"
+              }
+            ],
+            "name": "if.else9"
+          },
+          "site_id": "11685191779640699317:1",
+          "successors": [
+            "if.then8",
+            "if.else9"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x401199",
+          "lbr_branch_target_address": "0x4011a5",
+          "lbr_fallthrough_address": "0x40119b",
+          "execution_samples": 689,
+          "execution_sample_share": 0.1029587567244471,
+          "branch_miss_samples": 98,
+          "miss_rate_estimate": 0.14223512336719885,
+          "taken_samples": 689,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x4011a5",
+              "execution_samples": 689,
+              "branch_miss_samples": 98
+            }
+          ]
+        }
+      ],
+      "name": "classify"
+    }
+  ],
+  "module": "/home/hassan/Desktop/systems-proj/artifacts/branch/static/branch.linked.bc",
+  "options": {
+    "mark_all_loads_symbolic": false,
+    "only_in_loops": false,
+    "only_merge_diamond": true,
+    "only_symbolic_branches": false
+  },
+  "benchmark": {
+    "name": "branch",
+    "binary_path": "/home/hassan/Desktop/systems-proj/artifacts/branch/static/branch",
+    "toolchain_bin": "/home/hassan/Desktop/LLVM/safe-cfmse/build_cfmse/bin"
+  },
+  "perf_artifacts": {
+    "perf_stat": "/home/hassan/Desktop/systems-proj/artifacts/branch/perf/perf-stat.csv",
+    "execution_perf_data": "/home/hassan/Desktop/systems-proj/artifacts/branch/perf/execution.perf.data",
+    "execution_perf_script": "/home/hassan/Desktop/systems-proj/artifacts/branch/perf/execution.perf.script",
+    "branch_miss_perf_data": "/home/hassan/Desktop/systems-proj/artifacts/branch/perf/branch-miss.perf.data",
+    "branch_miss_perf_script": "/home/hassan/Desktop/systems-proj/artifacts/branch/perf/branch-miss.perf.script",
+    "branch_address_map": "/home/hassan/Desktop/systems-proj/artifacts/branch/profiles/branch-address-map.json",
+    "execution_edge_counts": "/home/hassan/Desktop/systems-proj/artifacts/branch/profiles/execution.lbr.json",
+    "branch_miss_edge_counts": "/home/hassan/Desktop/systems-proj/artifacts/branch/profiles/branch-miss.lbr.json"
+  },
+  "aggregate_perf_stat_counters": {
+    "cycles": 14683148972,
+    "instructions": 19390295308,
+    "branches": 4583845226,
+    "branch-misses": 198344437
+  },
+  "dynamic_summary": {
+    "mapped_branch_count": 1,
+    "execution_sample_total": 6692,
+    "branch_miss_sample_total": 447
+  }
+}

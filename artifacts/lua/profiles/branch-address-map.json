@@ -1,0 +1,315 @@
+{
+  "mapped_branch_count": 31,
+  "branches": [
+    {
+      "site_id": "10684185348653899165:1",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 59,
+      "column": 9,
+      "source_address": "0x401342",
+      "branch_target_address": "0x40135d",
+      "fallthrough_address": "0x401344"
+    },
+    {
+      "site_id": "10684185348653899165:10",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 73,
+      "column": 16,
+      "source_address": "0x4014ee",
+      "branch_target_address": "0x401515",
+      "fallthrough_address": "0x4014f0"
+    },
+    {
+      "site_id": "10684185348653899165:11",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 75,
+      "column": 16,
+      "source_address": "0x40151f",
+      "branch_target_address": "0x401546",
+      "fallthrough_address": "0x401521"
+    },
+    {
+      "site_id": "10684185348653899165:12",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 77,
+      "column": 16,
+      "source_address": "0x401550",
+      "branch_target_address": "0x401577",
+      "fallthrough_address": "0x401552"
+    },
+    {
+      "site_id": "10684185348653899165:13",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 79,
+      "column": 16,
+      "source_address": "0x401581",
+      "branch_target_address": "0x4015b3",
+      "fallthrough_address": "0x401583"
+    },
+    {
+      "site_id": "10684185348653899165:14",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 81,
+      "column": 16,
+      "source_address": "0x4015bd",
+      "branch_target_address": "0x4015ef",
+      "fallthrough_address": "0x4015bf"
+    },
+    {
+      "site_id": "10684185348653899165:15",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 83,
+      "column": 16,
+      "source_address": "0x4015f9",
+      "branch_target_address": "0x40162c",
+      "fallthrough_address": "0x4015fb"
+    },
+    {
+      "site_id": "10684185348653899165:16",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 85,
+      "column": 16,
+      "source_address": "0x401636",
+      "branch_target_address": "0x401669",
+      "fallthrough_address": "0x401638"
+    },
+    {
+      "site_id": "10684185348653899165:17",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 87,
+      "column": 16,
+      "source_address": "0x401673",
+      "branch_target_address": "0x4016a6",
+      "fallthrough_address": "0x401675"
+    },
+    {
+      "site_id": "10684185348653899165:18",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 89,
+      "column": 16,
+      "source_address": "0x4016b0",
+      "branch_target_address": "0x4016e3",
+      "fallthrough_address": "0x4016b2"
+    },
+    {
+      "site_id": "10684185348653899165:19",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 91,
+      "column": 16,
+      "source_address": "0x4016ed",
+      "branch_target_address": "0x40171c",
+      "fallthrough_address": "0x4016ef"
+    },
+    {
+      "site_id": "10684185348653899165:2",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 61,
+      "column": 16,
+      "source_address": "0x401367",
+      "branch_target_address": "0x401386",
+      "fallthrough_address": "0x401369"
+    },
+    {
+      "site_id": "10684185348653899165:20",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 93,
+      "column": 16,
+      "source_address": "0x401726",
+      "branch_target_address": "0x401749",
+      "fallthrough_address": "0x401728"
+    },
+    {
+      "site_id": "10684185348653899165:21",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 95,
+      "column": 16,
+      "source_address": "0x401753",
+      "branch_target_address": "0x4017b2",
+      "fallthrough_address": "0x401755"
+    },
+    {
+      "site_id": "10684185348653899165:22",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 96,
+      "column": 26,
+      "source_address": "0x401769",
+      "branch_target_address": "0x401785",
+      "fallthrough_address": "0x40176b"
+    },
+    {
+      "site_id": "10684185348653899165:23",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 97,
+      "column": 16,
+      "source_address": "0x4017bc",
+      "branch_target_address": "0x40181e",
+      "fallthrough_address": "0x4017be"
+    },
+    {
+      "site_id": "10684185348653899165:24",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 98,
+      "column": 26,
+      "source_address": "0x4017d9",
+      "branch_target_address": "0x4017f1",
+      "fallthrough_address": "0x4017db"
+    },
+    {
+      "site_id": "10684185348653899165:25",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 99,
+      "column": 16,
+      "source_address": "0x401828",
+      "branch_target_address": "0x401887",
+      "fallthrough_address": "0x40182a"
+    },
+    {
+      "site_id": "10684185348653899165:26",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 100,
+      "column": 26,
+      "source_address": "0x401845",
+      "branch_target_address": "0x40185d",
+      "fallthrough_address": "0x401847"
+    },
+    {
+      "site_id": "10684185348653899165:27",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 101,
+      "column": 16,
+      "source_address": "0x401891",
+      "branch_target_address": "0x4018b1",
+      "fallthrough_address": "0x401893"
+    },
+    {
+      "site_id": "10684185348653899165:28",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 103,
+      "column": 16,
+      "source_address": "0x4018bb",
+      "branch_target_address": "0x401917",
+      "fallthrough_address": "0x4018bd"
+    },
+    {
+      "site_id": "10684185348653899165:3",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 63,
+      "column": 16,
+      "source_address": "0x401390",
+      "branch_target_address": "0x4013b7",
+      "fallthrough_address": "0x401392"
+    },
+    {
+      "site_id": "10684185348653899165:4",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 65,
+      "column": 16,
+      "source_address": "0x4013c1",
+      "branch_target_address": "0x4013e8",
+      "fallthrough_address": "0x4013c3"
+    },
+    {
+      "site_id": "10684185348653899165:5",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 67,
+      "column": 16,
+      "source_address": "0x4013f2",
+      "branch_target_address": "0x40141a",
+      "fallthrough_address": "0x4013f4"
+    },
+    {
+      "site_id": "10684185348653899165:6",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 69,
+      "column": 16,
+      "source_address": "0x401424",
+      "branch_target_address": "0x40147f",
+      "fallthrough_address": "0x401426"
+    },
+    {
+      "site_id": "10684185348653899165:7",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 70,
+      "column": 26,
+      "source_address": "0x40143a",
+      "branch_target_address": "0x40145e",
+      "fallthrough_address": "0x40143c"
+    },
+    {
+      "site_id": "10684185348653899165:8",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 71,
+      "column": 16,
+      "source_address": "0x401489",
+      "branch_target_address": "0x4014e4",
+      "fallthrough_address": "0x40148b"
+    },
+    {
+      "site_id": "10684185348653899165:9",
+      "function": "dispatch",
+      "file": "lua.c",
+      "line": 72,
+      "column": 26,
+      "source_address": "0x40149f",
+      "branch_target_address": "0x4014c3",
+      "fallthrough_address": "0x4014a1"
+    },
+    {
+      "site_id": "13569171202232665142:1",
+      "function": "build_program",
+      "file": "lua.c",
+      "line": 49,
+      "column": 5,
+      "source_address": "0x4011af",
+      "branch_target_address": "0x40124b",
+      "fallthrough_address": "0x4011b5"
+    },
+    {
+      "site_id": "6865546930027403228:1",
+      "function": "run_program",
+      "file": "lua.c",
+      "line": 113,
+      "column": 5,
+      "source_address": "0x401299",
+      "branch_target_address": "0x401317",
+      "fallthrough_address": "0x40129b"
+    },
+    {
+      "site_id": "6865546930027403228:2",
+      "function": "run_program",
+      "file": "lua.c",
+      "line": 114,
+      "column": 9,
+      "source_address": "0x4012bd",
+      "branch_target_address": "0x4012ff",
+      "fallthrough_address": "0x4012bf"
+    }
+  ]
+}

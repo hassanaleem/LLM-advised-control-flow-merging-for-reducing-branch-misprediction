@@ -1,0 +1,274 @@
+{
+  "benchmark": "lua",
+  "baseline_binary": "/home/hassan/Desktop/systems-proj/artifacts/lua/static/lua",
+  "merged_binary": "/home/hassan/Desktop/systems-proj/artifacts/lua/merged/lua.merged",
+  "naive_merged_binary": "/home/hassan/Desktop/systems-proj/artifacts/lua/naive/lua.naive-merged",
+  "baseline_perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/lua/eval/baseline.perf-stat.csv",
+  "merged_perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/lua/eval/merged.perf-stat.csv",
+  "naive_merged_perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/lua/eval/naive-merged.perf-stat.csv",
+  "variants": {
+    "baseline": {
+      "binary": "/home/hassan/Desktop/systems-proj/artifacts/lua/static/lua",
+      "perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/lua/eval/baseline.perf-stat.csv",
+      "runtime": {
+        "repetitions": 5,
+        "warmup_runs": 1,
+        "durations_sec": [
+          3.685098515008576,
+          3.6883255949942395,
+          3.6841796340886503,
+          3.684914542012848,
+          3.616473320988007
+        ],
+        "min_sec": 3.616473320988007,
+        "max_sec": 3.6883255949942395,
+        "mean_sec": 3.671798321418464,
+        "median_sec": 3.684914542012848
+      },
+      "perf_stat": {
+        "cycles": 35424628766,
+        "instructions": 87725564049,
+        "branches": 24223073311,
+        "branch-misses": 4673531
+      }
+    },
+    "llm_merged": {
+      "binary": "/home/hassan/Desktop/systems-proj/artifacts/lua/merged/lua.merged",
+      "perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/lua/eval/merged.perf-stat.csv",
+      "runtime": {
+        "repetitions": 5,
+        "warmup_runs": 1,
+        "durations_sec": [
+          3.8291166649432853,
+          3.691723971045576,
+          3.761487666051835,
+          3.689079851959832,
+          3.785826422041282
+        ],
+        "min_sec": 3.689079851959832,
+        "max_sec": 3.8291166649432853,
+        "mean_sec": 3.751446915208362,
+        "median_sec": 3.761487666051835
+      },
+      "perf_stat": {
+        "cycles": 36434370032,
+        "instructions": 106822027355,
+        "branches": 27011878724,
+        "branch-misses": 4089654
+      }
+    },
+    "naive_merged": {
+      "binary": "/home/hassan/Desktop/systems-proj/artifacts/lua/naive/lua.naive-merged",
+      "perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/lua/eval/naive-merged.perf-stat.csv",
+      "runtime": {
+        "repetitions": 5,
+        "warmup_runs": 1,
+        "durations_sec": [
+          3.7795217770617455,
+          3.7292701039696112,
+          3.780422973097302,
+          3.7847341210581362,
+          3.786210569087416
+        ],
+        "min_sec": 3.7292701039696112,
+        "max_sec": 3.786210569087416,
+        "mean_sec": 3.772031908854842,
+        "median_sec": 3.780422973097302
+      },
+      "perf_stat": {
+        "cycles": 36664728355,
+        "instructions": 193345668833,
+        "branches": 46701028674,
+        "branch-misses": 3623525
+      }
+    }
+  },
+  "comparison": {
+    "llm_vs_baseline": {
+      "runtime": {
+        "baseline": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            3.685098515008576,
+            3.6883255949942395,
+            3.6841796340886503,
+            3.684914542012848,
+            3.616473320988007
+          ],
+          "min_sec": 3.616473320988007,
+          "max_sec": 3.6883255949942395,
+          "mean_sec": 3.671798321418464,
+          "median_sec": 3.684914542012848
+        },
+        "merged": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            3.8291166649432853,
+            3.691723971045576,
+            3.761487666051835,
+            3.689079851959832,
+            3.785826422041282
+          ],
+          "min_sec": 3.689079851959832,
+          "max_sec": 3.8291166649432853,
+          "mean_sec": 3.751446915208362,
+          "median_sec": 3.761487666051835
+        },
+        "median_speedup": 0.9796428618575372,
+        "median_runtime_delta_sec": 0.07657312403898686,
+        "median_runtime_delta_pct": 0.0207801627869393,
+        "median_runtime_improvement_pct": -0.0207801627869393
+      },
+      "perf_stat": {
+        "baseline": {
+          "cycles": 35424628766,
+          "instructions": 87725564049,
+          "branches": 24223073311,
+          "branch-misses": 4673531
+        },
+        "merged": {
+          "cycles": 36434370032,
+          "instructions": 106822027355,
+          "branches": 27011878724,
+          "branch-misses": 4089654
+        }
+      },
+      "branch_prediction": {
+        "baseline_miss_rate": 0.00019293716119323683,
+        "merged_miss_rate": 0.00015140205691677235,
+        "branch_misses_delta": -583877,
+        "branch_misses_delta_pct": -0.1249327328737094,
+        "branch_misses_reduction_pct": 0.1249327328737094,
+        "miss_rate_delta": -4.1535104276464485e-05,
+        "miss_rate_delta_pct": -0.21527788643508064,
+        "miss_rate_reduction_pct": 0.21527788643508064
+      }
+    },
+    "naive_vs_baseline": {
+      "runtime": {
+        "baseline": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            3.685098515008576,
+            3.6883255949942395,
+            3.6841796340886503,
+            3.684914542012848,
+            3.616473320988007
+          ],
+          "min_sec": 3.616473320988007,
+          "max_sec": 3.6883255949942395,
+          "mean_sec": 3.671798321418464,
+          "median_sec": 3.684914542012848
+        },
+        "merged": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            3.7795217770617455,
+            3.7292701039696112,
+            3.780422973097302,
+            3.7847341210581362,
+            3.786210569087416
+          ],
+          "min_sec": 3.7292701039696112,
+          "max_sec": 3.786210569087416,
+          "mean_sec": 3.772031908854842,
+          "median_sec": 3.780422973097302
+        },
+        "median_speedup": 0.9747360462667478,
+        "median_runtime_delta_sec": 0.09550843108445406,
+        "median_runtime_delta_pct": 0.025918764192638107,
+        "median_runtime_improvement_pct": -0.025918764192638107
+      },
+      "perf_stat": {
+        "baseline": {
+          "cycles": 35424628766,
+          "instructions": 87725564049,
+          "branches": 24223073311,
+          "branch-misses": 4673531
+        },
+        "merged": {
+          "cycles": 36664728355,
+          "instructions": 193345668833,
+          "branches": 46701028674,
+          "branch-misses": 3623525
+        }
+      },
+      "branch_prediction": {
+        "baseline_miss_rate": 0.00019293716119323683,
+        "merged_miss_rate": 7.758983266287956e-05,
+        "branch_misses_delta": -1050006,
+        "branch_misses_delta_pct": -0.22467081099922093,
+        "branch_misses_reduction_pct": 0.22467081099922093,
+        "miss_rate_delta": -0.00011534732853035728,
+        "miss_rate_delta_pct": -0.5978492054976946,
+        "miss_rate_reduction_pct": 0.5978492054976946
+      }
+    },
+    "llm_vs_naive": {
+      "runtime": {
+        "baseline": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            3.7795217770617455,
+            3.7292701039696112,
+            3.780422973097302,
+            3.7847341210581362,
+            3.786210569087416
+          ],
+          "min_sec": 3.7292701039696112,
+          "max_sec": 3.786210569087416,
+          "mean_sec": 3.772031908854842,
+          "median_sec": 3.780422973097302
+        },
+        "merged": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            3.8291166649432853,
+            3.691723971045576,
+            3.761487666051835,
+            3.689079851959832,
+            3.785826422041282
+          ],
+          "min_sec": 3.689079851959832,
+          "max_sec": 3.8291166649432853,
+          "mean_sec": 3.751446915208362,
+          "median_sec": 3.761487666051835
+        },
+        "median_speedup": 1.0050339941870239,
+        "median_runtime_delta_sec": -0.018935307045467198,
+        "median_runtime_delta_pct": -0.005008780017531608,
+        "median_runtime_improvement_pct": 0.005008780017531608
+      },
+      "perf_stat": {
+        "baseline": {
+          "cycles": 36664728355,
+          "instructions": 193345668833,
+          "branches": 46701028674,
+          "branch-misses": 3623525
+        },
+        "merged": {
+          "cycles": 36434370032,
+          "instructions": 106822027355,
+          "branches": 27011878724,
+          "branch-misses": 4089654
+        }
+      },
+      "branch_prediction": {
+        "baseline_miss_rate": 7.758983266287956e-05,
+        "merged_miss_rate": 0.00015140205691677235,
+        "branch_misses_delta": 466129,
+        "branch_misses_delta_pct": 0.12863965337620134,
+        "branch_misses_reduction_pct": -0.12863965337620134,
+        "miss_rate_delta": 7.381222425389279e-05,
+        "miss_rate_delta_pct": 0.9513131001918754,
+        "miss_rate_reduction_pct": -0.9513131001918754
+      }
+    }
+  }
+}

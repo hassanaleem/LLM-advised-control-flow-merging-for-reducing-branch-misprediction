@@ -1,0 +1,76 @@
+{
+  "branch_count": 9,
+  "decision_summary": {
+    "merge": 9,
+    "unmerge": 0,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "classify",
+      "branch_count": 8,
+      "branches": [
+        {
+          "branch_id": "classify::entry::if.then::if.else::if.end",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:1",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify::if.end::if.then4::if.else6::if.end8",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:2",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify::if.end8::if.then11::if.else13::if.end15",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:3",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify::if.end15::if.then18::if.else20::if.end22",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:4",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify::if.end22::if.then25::if.else27::if.end29",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:5",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify::if.end29::if.then32::if.else34::if.end36",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:6",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify::if.end36::if.then39::if.else41::if.end43",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:7",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "classify::if.end43::if.then46::if.else48::if.end50",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:8",
+          "decision_source": "naive_all_merge"
+        }
+      ]
+    },
+    {
+      "name": "main",
+      "branch_count": 1,
+      "branches": [
+        {
+          "branch_id": "main::for.cond::for.body::for.end::",
+          "merge": "merge",
+          "original_site_id": "15822663052811949562:1",
+          "decision_source": "naive_all_merge"
+        }
+      ]
+    }
+  ]
+}

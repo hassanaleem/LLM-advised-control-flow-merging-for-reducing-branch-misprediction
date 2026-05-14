@@ -1,0 +1,11 @@
+{
+  "name": "packet_classifier",
+  "sources": [
+    "packet_classifier.c"
+  ],
+  "compile_flags": ["-std=c11", "-Wall", "-Wextra"],
+  "run_args": [],
+  "env": {
+    "PACKET_CLASSIFIER_PACKETS": "20000000"
+  }
+}

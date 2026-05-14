@@ -1,0 +1,3566 @@
+{
+  "branch_count": 20,
+  "functions": [
+    {
+      "branch_count": 15,
+      "branches": [
+        {
+          "block": "entry",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 14,
+                  "file": "packet_classifier.c",
+                  "line": 59
+                },
+                "opcode": "getelementptr",
+                "text": "  %protocol = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 4, !dbg !47"
+              },
+              {
+                "debug_loc": {
+                  "column": 14,
+                  "file": "packet_classifier.c",
+                  "line": 59
+                },
+                "opcode": "load",
+                "text": "  %0 = load i8, i8* %protocol, align 4, !dbg !47"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 59
+                },
+                "opcode": "zext",
+                "text": "  %conv = zext i8 %0 to i32, !dbg !49"
+              },
+              {
+                "debug_loc": {
+                  "column": 23,
+                  "file": "packet_classifier.c",
+                  "line": 59
+                },
+                "opcode": "icmp",
+                "text": "  %cmp = icmp eq i32 %conv, 0, !dbg !50"
+              },
+              {
+                "debug_loc": {
+                  "column": 28,
+                  "file": "packet_classifier.c",
+                  "line": 59
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp, label %land.lhs.true, label %if.else, !dbg !51"
+              }
+            ],
+            "name": "entry"
+          },
+          "branch_id": "classify_packet::entry::land.lhs.true::if.else::",
+          "column": 28,
+          "condition": "  %cmp = icmp eq i32 %conv, 0, !dbg !50",
+          "control_branch_depth": 0,
+          "debug_loc": {
+            "column": 28,
+            "file": "packet_classifier.c",
+            "line": 59
+          },
+          "file": "packet_classifier.c",
+          "function": "classify_packet",
+          "function_file": "packet_classifier.c",
+          "function_guid": 3686822062696123399,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp, label %land.lhs.true, label %if.else, !dbg !51",
+          "is_diamond": false,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 36,
+                  "file": "packet_classifier.c",
+                  "line": 59
+                },
+                "opcode": "getelementptr",
+                "text": "  %dst_port = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 3, !dbg !52"
+              },
+              {
+                "debug_loc": {
+                  "column": 36,
+                  "file": "packet_classifier.c",
+                  "line": 59
+                },
+                "opcode": "load",
+                "text": "  %1 = load i16, i16* %dst_port, align 2, !dbg !52"
+              },
+              {
+                "debug_loc": {
+                  "column": 31,
+                  "file": "packet_classifier.c",
+                  "line": 59
+                },
+                "opcode": "zext",
+                "text": "  %conv2 = zext i16 %1 to i32, !dbg !53"
+              },
+              {
+                "debug_loc": {
+                  "column": 45,
+                  "file": "packet_classifier.c",
+                  "line": 59
+                },
+                "opcode": "icmp",
+                "text": "  %cmp3 = icmp eq i32 %conv2, 80, !dbg !54"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 59
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp3, label %if.then, label %if.else, !dbg !55"
+              }
+            ],
+            "name": "land.lhs.true"
+          },
+          "line": 59,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": null,
+          "parent_control_site_id": null,
+          "probe_index": 1,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "getelementptr",
+                "text": "  %protocol5 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 4, !dbg !58"
+              },
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "load",
+                "text": "  %2 = load i8, i8* %protocol5, align 4, !dbg !58"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "zext",
+                "text": "  %conv6 = zext i8 %2 to i32, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 30,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "icmp",
+                "text": "  %cmp7 = icmp eq i32 %conv6, 0, !dbg !61"
+              },
+              {
+                "debug_loc": {
+                  "column": 35,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp7, label %land.lhs.true9, label %if.else15, !dbg !62"
+              }
+            ],
+            "name": "if.else"
+          },
+          "site_id": "3686822062696123399:1",
+          "successors": [
+            "land.lhs.true",
+            "if.else"
+          ]
+        },
+        {
+          "block": "land.lhs.true",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 36,
+                  "file": "packet_classifier.c",
+                  "line": 59
+                },
+                "opcode": "getelementptr",
+                "text": "  %dst_port = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 3, !dbg !52"
+              },
+              {
+                "debug_loc": {
+                  "column": 36,
+                  "file": "packet_classifier.c",
+                  "line": 59
+                },
+                "opcode": "load",
+                "text": "  %1 = load i16, i16* %dst_port, align 2, !dbg !52"
+              },
+              {
+                "debug_loc": {
+                  "column": 31,
+                  "file": "packet_classifier.c",
+                  "line": 59
+                },
+                "opcode": "zext",
+                "text": "  %conv2 = zext i16 %1 to i32, !dbg !53"
+              },
+              {
+                "debug_loc": {
+                  "column": 45,
+                  "file": "packet_classifier.c",
+                  "line": 59
+                },
+                "opcode": "icmp",
+                "text": "  %cmp3 = icmp eq i32 %conv2, 80, !dbg !54"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 59
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp3, label %if.then, label %if.else, !dbg !55"
+              }
+            ],
+            "name": "land.lhs.true"
+          },
+          "branch_id": "classify_packet::land.lhs.true::if.then::if.else::",
+          "column": 9,
+          "condition": "  %cmp3 = icmp eq i32 %conv2, 80, !dbg !54",
+          "control_branch_depth": 1,
+          "debug_loc": {
+            "column": 9,
+            "file": "packet_classifier.c",
+            "line": 59
+          },
+          "file": "packet_classifier.c",
+          "function": "classify_packet",
+          "function_file": "packet_classifier.c",
+          "function_guid": 3686822062696123399,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp3, label %if.then, label %if.else, !dbg !55",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "br",
+                "text": "  br label %if.end73, !dbg !56"
+              }
+            ],
+            "name": "if.then"
+          },
+          "line": 59,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "entry",
+          "parent_control_site_id": "3686822062696123399:1",
+          "probe_index": 2,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "getelementptr",
+                "text": "  %protocol5 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 4, !dbg !58"
+              },
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "load",
+                "text": "  %2 = load i8, i8* %protocol5, align 4, !dbg !58"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "zext",
+                "text": "  %conv6 = zext i8 %2 to i32, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 30,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "icmp",
+                "text": "  %cmp7 = icmp eq i32 %conv6, 0, !dbg !61"
+              },
+              {
+                "debug_loc": {
+                  "column": 35,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp7, label %land.lhs.true9, label %if.else15, !dbg !62"
+              }
+            ],
+            "name": "if.else"
+          },
+          "site_id": "3686822062696123399:2",
+          "successors": [
+            "if.then",
+            "if.else"
+          ]
+        },
+        {
+          "block": "if.else",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "getelementptr",
+                "text": "  %protocol5 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 4, !dbg !58"
+              },
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "load",
+                "text": "  %2 = load i8, i8* %protocol5, align 4, !dbg !58"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "zext",
+                "text": "  %conv6 = zext i8 %2 to i32, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 30,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "icmp",
+                "text": "  %cmp7 = icmp eq i32 %conv6, 0, !dbg !61"
+              },
+              {
+                "debug_loc": {
+                  "column": 35,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp7, label %land.lhs.true9, label %if.else15, !dbg !62"
+              }
+            ],
+            "name": "if.else"
+          },
+          "branch_id": "classify_packet::if.else::land.lhs.true9::if.else15::",
+          "column": 35,
+          "condition": "  %cmp7 = icmp eq i32 %conv6, 0, !dbg !61",
+          "control_branch_depth": 1,
+          "debug_loc": {
+            "column": 35,
+            "file": "packet_classifier.c",
+            "line": 61
+          },
+          "file": "packet_classifier.c",
+          "function": "classify_packet",
+          "function_file": "packet_classifier.c",
+          "function_guid": 3686822062696123399,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp7, label %land.lhs.true9, label %if.else15, !dbg !62",
+          "is_diamond": false,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 43,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "getelementptr",
+                "text": "  %dst_port10 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 3, !dbg !63"
+              },
+              {
+                "debug_loc": {
+                  "column": 43,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "load",
+                "text": "  %3 = load i16, i16* %dst_port10, align 2, !dbg !63"
+              },
+              {
+                "debug_loc": {
+                  "column": 38,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "zext",
+                "text": "  %conv11 = zext i16 %3 to i32, !dbg !64"
+              },
+              {
+                "debug_loc": {
+                  "column": 52,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "icmp",
+                "text": "  %cmp12 = icmp eq i32 %conv11, 443, !dbg !65"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp12, label %if.then14, label %if.else15, !dbg !66"
+              }
+            ],
+            "name": "land.lhs.true9"
+          },
+          "line": 61,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "entry",
+          "parent_control_site_id": "3686822062696123399:1",
+          "probe_index": 3,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "getelementptr",
+                "text": "  %protocol16 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 4, !dbg !69"
+              },
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "load",
+                "text": "  %4 = load i8, i8* %protocol16, align 4, !dbg !69"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "zext",
+                "text": "  %conv17 = zext i8 %4 to i32, !dbg !71"
+              },
+              {
+                "debug_loc": {
+                  "column": 30,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "icmp",
+                "text": "  %cmp18 = icmp eq i32 %conv17, 1, !dbg !72"
+              },
+              {
+                "debug_loc": {
+                  "column": 35,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp18, label %land.lhs.true20, label %if.else26, !dbg !73"
+              }
+            ],
+            "name": "if.else15"
+          },
+          "site_id": "3686822062696123399:3",
+          "successors": [
+            "land.lhs.true9",
+            "if.else15"
+          ]
+        },
+        {
+          "block": "land.lhs.true9",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 43,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "getelementptr",
+                "text": "  %dst_port10 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 3, !dbg !63"
+              },
+              {
+                "debug_loc": {
+                  "column": 43,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "load",
+                "text": "  %3 = load i16, i16* %dst_port10, align 2, !dbg !63"
+              },
+              {
+                "debug_loc": {
+                  "column": 38,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "zext",
+                "text": "  %conv11 = zext i16 %3 to i32, !dbg !64"
+              },
+              {
+                "debug_loc": {
+                  "column": 52,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "icmp",
+                "text": "  %cmp12 = icmp eq i32 %conv11, 443, !dbg !65"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 61
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp12, label %if.then14, label %if.else15, !dbg !66"
+              }
+            ],
+            "name": "land.lhs.true9"
+          },
+          "branch_id": "classify_packet::land.lhs.true9::if.then14::if.else15::",
+          "column": 16,
+          "condition": "  %cmp12 = icmp eq i32 %conv11, 443, !dbg !65",
+          "control_branch_depth": 2,
+          "debug_loc": {
+            "column": 16,
+            "file": "packet_classifier.c",
+            "line": 61
+          },
+          "file": "packet_classifier.c",
+          "function": "classify_packet",
+          "function_file": "packet_classifier.c",
+          "function_guid": 3686822062696123399,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp12, label %if.then14, label %if.else15, !dbg !66",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "br",
+                "text": "  br label %if.end72, !dbg !67"
+              }
+            ],
+            "name": "if.then14"
+          },
+          "line": 61,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "if.else",
+          "parent_control_site_id": "3686822062696123399:3",
+          "probe_index": 4,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "getelementptr",
+                "text": "  %protocol16 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 4, !dbg !69"
+              },
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "load",
+                "text": "  %4 = load i8, i8* %protocol16, align 4, !dbg !69"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "zext",
+                "text": "  %conv17 = zext i8 %4 to i32, !dbg !71"
+              },
+              {
+                "debug_loc": {
+                  "column": 30,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "icmp",
+                "text": "  %cmp18 = icmp eq i32 %conv17, 1, !dbg !72"
+              },
+              {
+                "debug_loc": {
+                  "column": 35,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp18, label %land.lhs.true20, label %if.else26, !dbg !73"
+              }
+            ],
+            "name": "if.else15"
+          },
+          "site_id": "3686822062696123399:4",
+          "successors": [
+            "if.then14",
+            "if.else15"
+          ]
+        },
+        {
+          "block": "if.else15",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "getelementptr",
+                "text": "  %protocol16 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 4, !dbg !69"
+              },
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "load",
+                "text": "  %4 = load i8, i8* %protocol16, align 4, !dbg !69"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "zext",
+                "text": "  %conv17 = zext i8 %4 to i32, !dbg !71"
+              },
+              {
+                "debug_loc": {
+                  "column": 30,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "icmp",
+                "text": "  %cmp18 = icmp eq i32 %conv17, 1, !dbg !72"
+              },
+              {
+                "debug_loc": {
+                  "column": 35,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp18, label %land.lhs.true20, label %if.else26, !dbg !73"
+              }
+            ],
+            "name": "if.else15"
+          },
+          "branch_id": "classify_packet::if.else15::land.lhs.true20::if.else26::",
+          "column": 35,
+          "condition": "  %cmp18 = icmp eq i32 %conv17, 1, !dbg !72",
+          "control_branch_depth": 2,
+          "debug_loc": {
+            "column": 35,
+            "file": "packet_classifier.c",
+            "line": 63
+          },
+          "file": "packet_classifier.c",
+          "function": "classify_packet",
+          "function_file": "packet_classifier.c",
+          "function_guid": 3686822062696123399,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp18, label %land.lhs.true20, label %if.else26, !dbg !73",
+          "is_diamond": false,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 43,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "getelementptr",
+                "text": "  %dst_port21 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 3, !dbg !74"
+              },
+              {
+                "debug_loc": {
+                  "column": 43,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "load",
+                "text": "  %5 = load i16, i16* %dst_port21, align 2, !dbg !74"
+              },
+              {
+                "debug_loc": {
+                  "column": 38,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "zext",
+                "text": "  %conv22 = zext i16 %5 to i32, !dbg !75"
+              },
+              {
+                "debug_loc": {
+                  "column": 52,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "icmp",
+                "text": "  %cmp23 = icmp eq i32 %conv22, 53, !dbg !76"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp23, label %if.then25, label %if.else26, !dbg !77"
+              }
+            ],
+            "name": "land.lhs.true20"
+          },
+          "line": 63,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "if.else",
+          "parent_control_site_id": "3686822062696123399:3",
+          "probe_index": 5,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "getelementptr",
+                "text": "  %src_ip = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 0, !dbg !80"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "load",
+                "text": "  %6 = load i32, i32* %src_ip, align 4, !dbg !80"
+              },
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "and",
+                "text": "  %and = and i32 %6, -16777216, !dbg !82"
+              },
+              {
+                "debug_loc": {
+                  "column": 44,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "icmp",
+                "text": "  %cmp27 = icmp eq i32 %and, 167772160, !dbg !83"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp27, label %if.then29, label %if.else30, !dbg !84"
+              }
+            ],
+            "name": "if.else26"
+          },
+          "site_id": "3686822062696123399:5",
+          "successors": [
+            "land.lhs.true20",
+            "if.else26"
+          ]
+        },
+        {
+          "block": "land.lhs.true20",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 43,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "getelementptr",
+                "text": "  %dst_port21 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 3, !dbg !74"
+              },
+              {
+                "debug_loc": {
+                  "column": 43,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "load",
+                "text": "  %5 = load i16, i16* %dst_port21, align 2, !dbg !74"
+              },
+              {
+                "debug_loc": {
+                  "column": 38,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "zext",
+                "text": "  %conv22 = zext i16 %5 to i32, !dbg !75"
+              },
+              {
+                "debug_loc": {
+                  "column": 52,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "icmp",
+                "text": "  %cmp23 = icmp eq i32 %conv22, 53, !dbg !76"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 63
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp23, label %if.then25, label %if.else26, !dbg !77"
+              }
+            ],
+            "name": "land.lhs.true20"
+          },
+          "branch_id": "classify_packet::land.lhs.true20::if.then25::if.else26::",
+          "column": 16,
+          "condition": "  %cmp23 = icmp eq i32 %conv22, 53, !dbg !76",
+          "control_branch_depth": 3,
+          "debug_loc": {
+            "column": 16,
+            "file": "packet_classifier.c",
+            "line": 63
+          },
+          "file": "packet_classifier.c",
+          "function": "classify_packet",
+          "function_file": "packet_classifier.c",
+          "function_guid": 3686822062696123399,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp23, label %if.then25, label %if.else26, !dbg !77",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "br",
+                "text": "  br label %if.end71, !dbg !78"
+              }
+            ],
+            "name": "if.then25"
+          },
+          "line": 63,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "if.else15",
+          "parent_control_site_id": "3686822062696123399:5",
+          "probe_index": 6,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "getelementptr",
+                "text": "  %src_ip = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 0, !dbg !80"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "load",
+                "text": "  %6 = load i32, i32* %src_ip, align 4, !dbg !80"
+              },
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "and",
+                "text": "  %and = and i32 %6, -16777216, !dbg !82"
+              },
+              {
+                "debug_loc": {
+                  "column": 44,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "icmp",
+                "text": "  %cmp27 = icmp eq i32 %and, 167772160, !dbg !83"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp27, label %if.then29, label %if.else30, !dbg !84"
+              }
+            ],
+            "name": "if.else26"
+          },
+          "site_id": "3686822062696123399:6",
+          "successors": [
+            "if.then25",
+            "if.else26"
+          ]
+        },
+        {
+          "block": "if.else26",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "getelementptr",
+                "text": "  %src_ip = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 0, !dbg !80"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "load",
+                "text": "  %6 = load i32, i32* %src_ip, align 4, !dbg !80"
+              },
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "and",
+                "text": "  %and = and i32 %6, -16777216, !dbg !82"
+              },
+              {
+                "debug_loc": {
+                  "column": 44,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "icmp",
+                "text": "  %cmp27 = icmp eq i32 %and, 167772160, !dbg !83"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 65
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp27, label %if.then29, label %if.else30, !dbg !84"
+              }
+            ],
+            "name": "if.else26"
+          },
+          "branch_id": "classify_packet::if.else26::if.then29::if.else30::",
+          "column": 16,
+          "condition": "  %cmp27 = icmp eq i32 %and, 167772160, !dbg !83",
+          "control_branch_depth": 3,
+          "debug_loc": {
+            "column": 16,
+            "file": "packet_classifier.c",
+            "line": 65
+          },
+          "file": "packet_classifier.c",
+          "function": "classify_packet",
+          "function_file": "packet_classifier.c",
+          "function_guid": 3686822062696123399,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp27, label %if.then29, label %if.else30, !dbg !84",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 67
+                },
+                "opcode": "br",
+                "text": "  br label %if.end70, !dbg !85"
+              }
+            ],
+            "name": "if.then29"
+          },
+          "line": 65,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "if.else15",
+          "parent_control_site_id": "3686822062696123399:5",
+          "probe_index": 7,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 67
+                },
+                "opcode": "getelementptr",
+                "text": "  %dst_ip = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 1, !dbg !87"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 67
+                },
+                "opcode": "load",
+                "text": "  %7 = load i32, i32* %dst_ip, align 4, !dbg !87"
+              },
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "packet_classifier.c",
+                  "line": 67
+                },
+                "opcode": "and",
+                "text": "  %and31 = and i32 %7, -65536, !dbg !89"
+              },
+              {
+                "debug_loc": {
+                  "column": 44,
+                  "file": "packet_classifier.c",
+                  "line": 67
+                },
+                "opcode": "icmp",
+                "text": "  %cmp32 = icmp eq i32 %and31, -1062731776, !dbg !90"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 67
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp32, label %if.then34, label %if.else35, !dbg !91"
+              }
+            ],
+            "name": "if.else30"
+          },
+          "site_id": "3686822062696123399:7",
+          "successors": [
+            "if.then29",
+            "if.else30"
+          ]
+        },
+        {
+          "block": "if.else30",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 67
+                },
+                "opcode": "getelementptr",
+                "text": "  %dst_ip = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 1, !dbg !87"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 67
+                },
+                "opcode": "load",
+                "text": "  %7 = load i32, i32* %dst_ip, align 4, !dbg !87"
+              },
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "packet_classifier.c",
+                  "line": 67
+                },
+                "opcode": "and",
+                "text": "  %and31 = and i32 %7, -65536, !dbg !89"
+              },
+              {
+                "debug_loc": {
+                  "column": 44,
+                  "file": "packet_classifier.c",
+                  "line": 67
+                },
+                "opcode": "icmp",
+                "text": "  %cmp32 = icmp eq i32 %and31, -1062731776, !dbg !90"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 67
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp32, label %if.then34, label %if.else35, !dbg !91"
+              }
+            ],
+            "name": "if.else30"
+          },
+          "branch_id": "classify_packet::if.else30::if.then34::if.else35::",
+          "column": 16,
+          "condition": "  %cmp32 = icmp eq i32 %and31, -1062731776, !dbg !90",
+          "control_branch_depth": 4,
+          "debug_loc": {
+            "column": 16,
+            "file": "packet_classifier.c",
+            "line": 67
+          },
+          "file": "packet_classifier.c",
+          "function": "classify_packet",
+          "function_file": "packet_classifier.c",
+          "function_guid": 3686822062696123399,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp32, label %if.then34, label %if.else35, !dbg !91",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 69
+                },
+                "opcode": "br",
+                "text": "  br label %if.end69, !dbg !92"
+              }
+            ],
+            "name": "if.then34"
+          },
+          "line": 67,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "if.else26",
+          "parent_control_site_id": "3686822062696123399:7",
+          "probe_index": 8,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 6,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 69
+                },
+                "opcode": "getelementptr",
+                "text": "  %flags = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 5, !dbg !94"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 69
+                },
+                "opcode": "load",
+                "text": "  %8 = load i8, i8* %flags, align 1, !dbg !94"
+              },
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "packet_classifier.c",
+                  "line": 69
+                },
+                "opcode": "zext",
+                "text": "  %conv36 = zext i8 %8 to i32, !dbg !96"
+              },
+              {
+                "debug_loc": {
+                  "column": 28,
+                  "file": "packet_classifier.c",
+                  "line": 69
+                },
+                "opcode": "and",
+                "text": "  %and37 = and i32 %conv36, 18, !dbg !97"
+              },
+              {
+                "debug_loc": {
+                  "column": 37,
+                  "file": "packet_classifier.c",
+                  "line": 69
+                },
+                "opcode": "icmp",
+                "text": "  %cmp38 = icmp eq i32 %and37, 18, !dbg !98"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 69
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp38, label %if.then40, label %if.else41, !dbg !99"
+              }
+            ],
+            "name": "if.else35"
+          },
+          "site_id": "3686822062696123399:8",
+          "successors": [
+            "if.then34",
+            "if.else35"
+          ]
+        },
+        {
+          "block": "if.else35",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 6,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 69
+                },
+                "opcode": "getelementptr",
+                "text": "  %flags = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 5, !dbg !94"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 69
+                },
+                "opcode": "load",
+                "text": "  %8 = load i8, i8* %flags, align 1, !dbg !94"
+              },
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "packet_classifier.c",
+                  "line": 69
+                },
+                "opcode": "zext",
+                "text": "  %conv36 = zext i8 %8 to i32, !dbg !96"
+              },
+              {
+                "debug_loc": {
+                  "column": 28,
+                  "file": "packet_classifier.c",
+                  "line": 69
+                },
+                "opcode": "and",
+                "text": "  %and37 = and i32 %conv36, 18, !dbg !97"
+              },
+              {
+                "debug_loc": {
+                  "column": 37,
+                  "file": "packet_classifier.c",
+                  "line": 69
+                },
+                "opcode": "icmp",
+                "text": "  %cmp38 = icmp eq i32 %and37, 18, !dbg !98"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 69
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp38, label %if.then40, label %if.else41, !dbg !99"
+              }
+            ],
+            "name": "if.else35"
+          },
+          "branch_id": "classify_packet::if.else35::if.then40::if.else41::",
+          "column": 16,
+          "condition": "  %cmp38 = icmp eq i32 %and37, 18, !dbg !98",
+          "control_branch_depth": 5,
+          "debug_loc": {
+            "column": 16,
+            "file": "packet_classifier.c",
+            "line": 69
+          },
+          "file": "packet_classifier.c",
+          "function": "classify_packet",
+          "function_file": "packet_classifier.c",
+          "function_guid": 3686822062696123399,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp38, label %if.then40, label %if.else41, !dbg !99",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 71
+                },
+                "opcode": "br",
+                "text": "  br label %if.end68, !dbg !100"
+              }
+            ],
+            "name": "if.then40"
+          },
+          "line": 69,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "if.else30",
+          "parent_control_site_id": "3686822062696123399:8",
+          "probe_index": 9,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 6,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 71
+                },
+                "opcode": "getelementptr",
+                "text": "  %flags42 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 5, !dbg !102"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 71
+                },
+                "opcode": "load",
+                "text": "  %9 = load i8, i8* %flags42, align 1, !dbg !102"
+              },
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "packet_classifier.c",
+                  "line": 71
+                },
+                "opcode": "zext",
+                "text": "  %conv43 = zext i8 %9 to i32, !dbg !104"
+              },
+              {
+                "debug_loc": {
+                  "column": 28,
+                  "file": "packet_classifier.c",
+                  "line": 71
+                },
+                "opcode": "and",
+                "text": "  %and44 = and i32 %conv43, 4, !dbg !105"
+              },
+              {
+                "debug_loc": {
+                  "column": 37,
+                  "file": "packet_classifier.c",
+                  "line": 71
+                },
+                "opcode": "icmp",
+                "text": "  %cmp45 = icmp ne i32 %and44, 0, !dbg !106"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 71
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp45, label %if.then47, label %if.else48, !dbg !107"
+              }
+            ],
+            "name": "if.else41"
+          },
+          "site_id": "3686822062696123399:9",
+          "successors": [
+            "if.then40",
+            "if.else41"
+          ]
+        },
+        {
+          "block": "if.else41",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 6,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 71
+                },
+                "opcode": "getelementptr",
+                "text": "  %flags42 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 5, !dbg !102"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 71
+                },
+                "opcode": "load",
+                "text": "  %9 = load i8, i8* %flags42, align 1, !dbg !102"
+              },
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "packet_classifier.c",
+                  "line": 71
+                },
+                "opcode": "zext",
+                "text": "  %conv43 = zext i8 %9 to i32, !dbg !104"
+              },
+              {
+                "debug_loc": {
+                  "column": 28,
+                  "file": "packet_classifier.c",
+                  "line": 71
+                },
+                "opcode": "and",
+                "text": "  %and44 = and i32 %conv43, 4, !dbg !105"
+              },
+              {
+                "debug_loc": {
+                  "column": 37,
+                  "file": "packet_classifier.c",
+                  "line": 71
+                },
+                "opcode": "icmp",
+                "text": "  %cmp45 = icmp ne i32 %and44, 0, !dbg !106"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 71
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp45, label %if.then47, label %if.else48, !dbg !107"
+              }
+            ],
+            "name": "if.else41"
+          },
+          "branch_id": "classify_packet::if.else41::if.then47::if.else48::",
+          "column": 16,
+          "condition": "  %cmp45 = icmp ne i32 %and44, 0, !dbg !106",
+          "control_branch_depth": 6,
+          "debug_loc": {
+            "column": 16,
+            "file": "packet_classifier.c",
+            "line": 71
+          },
+          "file": "packet_classifier.c",
+          "function": "classify_packet",
+          "function_file": "packet_classifier.c",
+          "function_guid": 3686822062696123399,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp45, label %if.then47, label %if.else48, !dbg !107",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 73
+                },
+                "opcode": "br",
+                "text": "  br label %if.end67, !dbg !108"
+              }
+            ],
+            "name": "if.then47"
+          },
+          "line": 71,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "if.else35",
+          "parent_control_site_id": "3686822062696123399:9",
+          "probe_index": 10,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 73
+                },
+                "opcode": "getelementptr",
+                "text": "  %length = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 6, !dbg !110"
+              },
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 73
+                },
+                "opcode": "load",
+                "text": "  %10 = load i16, i16* %length, align 2, !dbg !110"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 73
+                },
+                "opcode": "zext",
+                "text": "  %conv49 = zext i16 %10 to i32, !dbg !112"
+              },
+              {
+                "debug_loc": {
+                  "column": 28,
+                  "file": "packet_classifier.c",
+                  "line": 73
+                },
+                "opcode": "icmp",
+                "text": "  %cmp50 = icmp slt i32 %conv49, 128, !dbg !113"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 73
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp50, label %if.then52, label %if.else53, !dbg !114"
+              }
+            ],
+            "name": "if.else48"
+          },
+          "site_id": "3686822062696123399:10",
+          "successors": [
+            "if.then47",
+            "if.else48"
+          ]
+        },
+        {
+          "block": "if.else48",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 73
+                },
+                "opcode": "getelementptr",
+                "text": "  %length = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 6, !dbg !110"
+              },
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 73
+                },
+                "opcode": "load",
+                "text": "  %10 = load i16, i16* %length, align 2, !dbg !110"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 73
+                },
+                "opcode": "zext",
+                "text": "  %conv49 = zext i16 %10 to i32, !dbg !112"
+              },
+              {
+                "debug_loc": {
+                  "column": 28,
+                  "file": "packet_classifier.c",
+                  "line": 73
+                },
+                "opcode": "icmp",
+                "text": "  %cmp50 = icmp slt i32 %conv49, 128, !dbg !113"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 73
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp50, label %if.then52, label %if.else53, !dbg !114"
+              }
+            ],
+            "name": "if.else48"
+          },
+          "branch_id": "classify_packet::if.else48::if.then52::if.else53::",
+          "column": 16,
+          "condition": "  %cmp50 = icmp slt i32 %conv49, 128, !dbg !113",
+          "control_branch_depth": 7,
+          "debug_loc": {
+            "column": 16,
+            "file": "packet_classifier.c",
+            "line": 73
+          },
+          "file": "packet_classifier.c",
+          "function": "classify_packet",
+          "function_file": "packet_classifier.c",
+          "function_guid": 3686822062696123399,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp50, label %if.then52, label %if.else53, !dbg !114",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 75
+                },
+                "opcode": "br",
+                "text": "  br label %if.end66, !dbg !115"
+              }
+            ],
+            "name": "if.then52"
+          },
+          "line": 73,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "if.else41",
+          "parent_control_site_id": "3686822062696123399:10",
+          "probe_index": 11,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 75
+                },
+                "opcode": "getelementptr",
+                "text": "  %src_port = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 2, !dbg !117"
+              },
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 75
+                },
+                "opcode": "load",
+                "text": "  %11 = load i16, i16* %src_port, align 4, !dbg !117"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 75
+                },
+                "opcode": "zext",
+                "text": "  %conv54 = zext i16 %11 to i32, !dbg !119"
+              },
+              {
+                "debug_loc": {
+                  "column": 30,
+                  "file": "packet_classifier.c",
+                  "line": 75
+                },
+                "opcode": "icmp",
+                "text": "  %cmp55 = icmp slt i32 %conv54, 1024, !dbg !120"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 75
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp55, label %if.then57, label %if.else58, !dbg !121"
+              }
+            ],
+            "name": "if.else53"
+          },
+          "site_id": "3686822062696123399:11",
+          "successors": [
+            "if.then52",
+            "if.else53"
+          ]
+        },
+        {
+          "block": "if.else53",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 75
+                },
+                "opcode": "getelementptr",
+                "text": "  %src_port = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 2, !dbg !117"
+              },
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 75
+                },
+                "opcode": "load",
+                "text": "  %11 = load i16, i16* %src_port, align 4, !dbg !117"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 75
+                },
+                "opcode": "zext",
+                "text": "  %conv54 = zext i16 %11 to i32, !dbg !119"
+              },
+              {
+                "debug_loc": {
+                  "column": 30,
+                  "file": "packet_classifier.c",
+                  "line": 75
+                },
+                "opcode": "icmp",
+                "text": "  %cmp55 = icmp slt i32 %conv54, 1024, !dbg !120"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 75
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp55, label %if.then57, label %if.else58, !dbg !121"
+              }
+            ],
+            "name": "if.else53"
+          },
+          "branch_id": "classify_packet::if.else53::if.then57::if.else58::",
+          "column": 16,
+          "condition": "  %cmp55 = icmp slt i32 %conv54, 1024, !dbg !120",
+          "control_branch_depth": 8,
+          "debug_loc": {
+            "column": 16,
+            "file": "packet_classifier.c",
+            "line": 75
+          },
+          "file": "packet_classifier.c",
+          "function": "classify_packet",
+          "function_file": "packet_classifier.c",
+          "function_guid": 3686822062696123399,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp55, label %if.then57, label %if.else58, !dbg !121",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 77
+                },
+                "opcode": "br",
+                "text": "  br label %if.end65, !dbg !122"
+              }
+            ],
+            "name": "if.then57"
+          },
+          "line": 75,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "if.else48",
+          "parent_control_site_id": "3686822062696123399:11",
+          "probe_index": 12,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 77
+                },
+                "opcode": "getelementptr",
+                "text": "  %dst_port59 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 3, !dbg !124"
+              },
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 77
+                },
+                "opcode": "load",
+                "text": "  %12 = load i16, i16* %dst_port59, align 2, !dbg !124"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 77
+                },
+                "opcode": "zext",
+                "text": "  %conv60 = zext i16 %12 to i32, !dbg !126"
+              },
+              {
+                "debug_loc": {
+                  "column": 30,
+                  "file": "packet_classifier.c",
+                  "line": 77
+                },
+                "opcode": "icmp",
+                "text": "  %cmp61 = icmp sgt i32 %conv60, 49151, !dbg !127"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 77
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp61, label %if.then63, label %if.else64, !dbg !128"
+              }
+            ],
+            "name": "if.else58"
+          },
+          "site_id": "3686822062696123399:12",
+          "successors": [
+            "if.then57",
+            "if.else58"
+          ]
+        },
+        {
+          "block": "if.else58",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 77
+                },
+                "opcode": "getelementptr",
+                "text": "  %dst_port59 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 3, !dbg !124"
+              },
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 77
+                },
+                "opcode": "load",
+                "text": "  %12 = load i16, i16* %dst_port59, align 2, !dbg !124"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 77
+                },
+                "opcode": "zext",
+                "text": "  %conv60 = zext i16 %12 to i32, !dbg !126"
+              },
+              {
+                "debug_loc": {
+                  "column": 30,
+                  "file": "packet_classifier.c",
+                  "line": 77
+                },
+                "opcode": "icmp",
+                "text": "  %cmp61 = icmp sgt i32 %conv60, 49151, !dbg !127"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 77
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp61, label %if.then63, label %if.else64, !dbg !128"
+              }
+            ],
+            "name": "if.else58"
+          },
+          "branch_id": "classify_packet::if.else58::if.then63::if.else64::if.end",
+          "column": 16,
+          "condition": "  %cmp61 = icmp sgt i32 %conv60, 49151, !dbg !127",
+          "control_branch_depth": 9,
+          "debug_loc": {
+            "column": 16,
+            "file": "packet_classifier.c",
+            "line": 77
+          },
+          "file": "packet_classifier.c",
+          "function": "classify_packet",
+          "function_file": "packet_classifier.c",
+          "function_guid": 3686822062696123399,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp61, label %if.then63, label %if.else64, !dbg !128",
+          "is_diamond": true,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 79
+                },
+                "opcode": "br",
+                "text": "  br label %if.end, !dbg !129"
+              }
+            ],
+            "name": "if.then63"
+          },
+          "line": 77,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "if.end",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "packet_classifier.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %action.0 = phi i32 [ 100, %if.then63 ], [ 110, %if.else64 ], !dbg !131"
+              },
+              {
+                "debug_loc": null,
+                "opcode": "br",
+                "text": "  br label %if.end65"
+              }
+            ],
+            "name": "if.end"
+          },
+          "parent_control_block": "if.else53",
+          "parent_control_site_id": "3686822062696123399:12",
+          "probe_index": 13,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": null,
+                "opcode": "br",
+                "text": "  br label %if.end"
+              }
+            ],
+            "name": "if.else64"
+          },
+          "site_id": "3686822062696123399:13",
+          "successors": [
+            "if.then63",
+            "if.else64"
+          ]
+        },
+        {
+          "block": "if.end73",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 9,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "packet_classifier.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %action.9 = phi i32 [ 10, %if.then ], [ %action.8, %if.end72 ], !dbg !140"
+              },
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "packet_classifier.c",
+                  "line": 83
+                },
+                "opcode": "getelementptr",
+                "text": "  %src_ip74 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 0, !dbg !141"
+              },
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "packet_classifier.c",
+                  "line": 83
+                },
+                "opcode": "load",
+                "text": "  %13 = load i32, i32* %src_ip74, align 4, !dbg !141"
+              },
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "packet_classifier.c",
+                  "line": 83
+                },
+                "opcode": "getelementptr",
+                "text": "  %dst_ip75 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 1, !dbg !143"
+              },
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "packet_classifier.c",
+                  "line": 83
+                },
+                "opcode": "load",
+                "text": "  %14 = load i32, i32* %dst_ip75, align 4, !dbg !143"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 83
+                },
+                "opcode": "xor",
+                "text": "  %xor = xor i32 %13, %14, !dbg !144"
+              },
+              {
+                "debug_loc": {
+                  "column": 37,
+                  "file": "packet_classifier.c",
+                  "line": 83
+                },
+                "opcode": "and",
+                "text": "  %and76 = and i32 %xor, 65536, !dbg !145"
+              },
+              {
+                "debug_loc": {
+                  "column": 37,
+                  "file": "packet_classifier.c",
+                  "line": 83
+                },
+                "opcode": "icmp",
+                "text": "  %tobool = icmp ne i32 %and76, 0, !dbg !145"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 83
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool, label %if.then77, label %if.else78, !dbg !146"
+              }
+            ],
+            "name": "if.end73"
+          },
+          "branch_id": "classify_packet::if.end73::if.then77::if.else78::if.end80",
+          "column": 9,
+          "condition": "  %tobool = icmp ne i32 %and76, 0, !dbg !145",
+          "control_branch_depth": 1,
+          "debug_loc": {
+            "column": 9,
+            "file": "packet_classifier.c",
+            "line": 83
+          },
+          "file": "packet_classifier.c",
+          "function": "classify_packet",
+          "function_file": "packet_classifier.c",
+          "function_guid": 3686822062696123399,
+          "in_loop": false,
+          "instruction": "  br i1 %tobool, label %if.then77, label %if.else78, !dbg !146",
+          "is_diamond": true,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 84
+                },
+                "opcode": "add",
+                "text": "  %add = add nsw i32 %action.9, 3, !dbg !147"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 85
+                },
+                "opcode": "br",
+                "text": "  br label %if.end80, !dbg !149"
+              }
+            ],
+            "name": "if.then77"
+          },
+          "line": 83,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "if.end80",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 11,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "packet_classifier.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %action.10 = phi i32 [ %add, %if.then77 ], [ %add79, %if.else78 ], !dbg !152"
+              },
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "getelementptr",
+                "text": "  %src_port81 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 2, !dbg !153"
+              },
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "load",
+                "text": "  %15 = load i16, i16* %src_port81, align 4, !dbg !153"
+              },
+              {
+                "debug_loc": {
+                  "column": 10,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "zext",
+                "text": "  %conv82 = zext i16 %15 to i32, !dbg !155"
+              },
+              {
+                "debug_loc": {
+                  "column": 31,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "getelementptr",
+                "text": "  %dst_port83 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 3, !dbg !156"
+              },
+              {
+                "debug_loc": {
+                  "column": 31,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "load",
+                "text": "  %16 = load i16, i16* %dst_port83, align 2, !dbg !156"
+              },
+              {
+                "debug_loc": {
+                  "column": 26,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "zext",
+                "text": "  %conv84 = zext i16 %16 to i32, !dbg !157"
+              },
+              {
+                "debug_loc": {
+                  "column": 24,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "xor",
+                "text": "  %xor85 = xor i32 %conv82, %conv84, !dbg !158"
+              },
+              {
+                "debug_loc": {
+                  "column": 41,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "and",
+                "text": "  %and86 = and i32 %xor85, 32, !dbg !159"
+              },
+              {
+                "debug_loc": {
+                  "column": 41,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "icmp",
+                "text": "  %tobool87 = icmp ne i32 %and86, 0, !dbg !159"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool87, label %if.then88, label %if.else90, !dbg !160"
+              }
+            ],
+            "name": "if.end80"
+          },
+          "parent_control_block": "entry",
+          "parent_control_site_id": "3686822062696123399:1",
+          "probe_index": 14,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 86
+                },
+                "opcode": "add",
+                "text": "  %add79 = add nsw i32 %action.9, 7, !dbg !150"
+              },
+              {
+                "debug_loc": null,
+                "opcode": "br",
+                "text": "  br label %if.end80"
+              }
+            ],
+            "name": "if.else78"
+          },
+          "site_id": "3686822062696123399:14",
+          "successors": [
+            "if.then77",
+            "if.else78"
+          ]
+        },
+        {
+          "block": "if.end80",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 11,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "packet_classifier.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %action.10 = phi i32 [ %add, %if.then77 ], [ %add79, %if.else78 ], !dbg !152"
+              },
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "getelementptr",
+                "text": "  %src_port81 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 2, !dbg !153"
+              },
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "load",
+                "text": "  %15 = load i16, i16* %src_port81, align 4, !dbg !153"
+              },
+              {
+                "debug_loc": {
+                  "column": 10,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "zext",
+                "text": "  %conv82 = zext i16 %15 to i32, !dbg !155"
+              },
+              {
+                "debug_loc": {
+                  "column": 31,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "getelementptr",
+                "text": "  %dst_port83 = getelementptr inbounds %struct.Packet, %struct.Packet* %pkt, i32 0, i32 3, !dbg !156"
+              },
+              {
+                "debug_loc": {
+                  "column": 31,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "load",
+                "text": "  %16 = load i16, i16* %dst_port83, align 2, !dbg !156"
+              },
+              {
+                "debug_loc": {
+                  "column": 26,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "zext",
+                "text": "  %conv84 = zext i16 %16 to i32, !dbg !157"
+              },
+              {
+                "debug_loc": {
+                  "column": 24,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "xor",
+                "text": "  %xor85 = xor i32 %conv82, %conv84, !dbg !158"
+              },
+              {
+                "debug_loc": {
+                  "column": 41,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "and",
+                "text": "  %and86 = and i32 %xor85, 32, !dbg !159"
+              },
+              {
+                "debug_loc": {
+                  "column": 41,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "icmp",
+                "text": "  %tobool87 = icmp ne i32 %and86, 0, !dbg !159"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 89
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool87, label %if.then88, label %if.else90, !dbg !160"
+              }
+            ],
+            "name": "if.end80"
+          },
+          "branch_id": "classify_packet::if.end80::if.then88::if.else90::if.end92",
+          "column": 9,
+          "condition": "  %tobool87 = icmp ne i32 %and86, 0, !dbg !159",
+          "control_branch_depth": 2,
+          "debug_loc": {
+            "column": 9,
+            "file": "packet_classifier.c",
+            "line": 89
+          },
+          "file": "packet_classifier.c",
+          "function": "classify_packet",
+          "function_file": "packet_classifier.c",
+          "function_guid": 3686822062696123399,
+          "in_loop": false,
+          "instruction": "  br i1 %tobool87, label %if.then88, label %if.else90, !dbg !160",
+          "is_diamond": true,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 90
+                },
+                "opcode": "add",
+                "text": "  %add89 = add nsw i32 %action.10, 11, !dbg !161"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 91
+                },
+                "opcode": "br",
+                "text": "  br label %if.end92, !dbg !163"
+              }
+            ],
+            "name": "if.then88"
+          },
+          "line": 89,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "if.end92",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "packet_classifier.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %action.11 = phi i32 [ %add89, %if.then88 ], [ %add91, %if.else90 ], !dbg !166"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 95
+                },
+                "opcode": "ret",
+                "text": "  ret i32 %action.11, !dbg !167"
+              }
+            ],
+            "name": "if.end92"
+          },
+          "parent_control_block": "if.end73",
+          "parent_control_site_id": "3686822062696123399:14",
+          "probe_index": 15,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "packet_classifier.c",
+                  "line": 92
+                },
+                "opcode": "add",
+                "text": "  %add91 = add nsw i32 %action.10, 13, !dbg !164"
+              },
+              {
+                "debug_loc": null,
+                "opcode": "br",
+                "text": "  br label %if.end92"
+              }
+            ],
+            "name": "if.else90"
+          },
+          "site_id": "3686822062696123399:15",
+          "successors": [
+            "if.then88",
+            "if.else90"
+          ]
+        }
+      ],
+      "name": "classify_packet"
+    },
+    {
+      "branch_count": 1,
+      "branches": [
+        {
+          "block": "for.cond",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "packet_classifier.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %checksum.0 = phi i64 [ 0, %entry ], [ %xor, %for.inc ], !dbg !36"
+              },
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "packet_classifier.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %i.0 = phi i64 [ 0, %entry ], [ %inc, %for.inc ], !dbg !42"
+              },
+              {
+                "debug_loc": {
+                  "column": 24,
+                  "file": "packet_classifier.c",
+                  "line": 103
+                },
+                "opcode": "icmp",
+                "text": "  %cmp = icmp slt i64 %i.0, %call, !dbg !44"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 103
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp, label %for.body, label %for.end, !dbg !46"
+              }
+            ],
+            "name": "for.cond"
+          },
+          "branch_id": "main::for.cond::for.body::for.end::",
+          "column": 5,
+          "condition": "  %cmp = icmp slt i64 %i.0, %call, !dbg !44",
+          "control_branch_depth": 0,
+          "debug_loc": {
+            "column": 5,
+            "file": "packet_classifier.c",
+            "line": 103
+          },
+          "file": "packet_classifier.c",
+          "function": "main",
+          "function_file": "packet_classifier.c",
+          "function_guid": 15822663052811949562,
+          "in_loop": true,
+          "instruction": "  br i1 %cmp, label %for.body, label %for.end, !dbg !46",
+          "is_diamond": false,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": true,
+            "has_loads": true,
+            "has_stores": true,
+            "instruction_count": 17,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 104
+                },
+                "opcode": "call",
+                "text": "  %call1 = call { i64, i64 } @make_packet(i32* %state), !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 104
+                },
+                "opcode": "bitcast",
+                "text": "  %0 = bitcast %struct.Packet* %pkt to { i64, i64 }*, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 104
+                },
+                "opcode": "getelementptr",
+                "text": "  %1 = getelementptr inbounds { i64, i64 }, { i64, i64 }* %0, i32 0, i32 0, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 104
+                },
+                "opcode": "extractvalue",
+                "text": "  %2 = extractvalue { i64, i64 } %call1, 0, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 104
+                },
+                "opcode": "store",
+                "text": "  store i64 %2, i64* %1, align 4, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 104
+                },
+                "opcode": "getelementptr",
+                "text": "  %3 = getelementptr inbounds { i64, i64 }, { i64, i64 }* %0, i32 0, i32 1, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 104
+                },
+                "opcode": "extractvalue",
+                "text": "  %4 = extractvalue { i64, i64 } %call1, 1, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "packet_classifier.c",
+                  "line": 104
+                },
+                "opcode": "store",
+                "text": "  store i64 %4, i64* %3, align 4, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 31,
+                  "file": "packet_classifier.c",
+                  "line": 105
+                },
+                "opcode": "call",
+                "text": "  %call2 = call i32 @classify_packet(%struct.Packet* %pkt), !dbg !61"
+              },
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 105
+                },
+                "opcode": "zext",
+                "text": "  %conv = zext i32 %call2 to i64, !dbg !62"
+              },
+              {
+                "debug_loc": {
+                  "column": 18,
+                  "file": "packet_classifier.c",
+                  "line": 105
+                },
+                "opcode": "add",
+                "text": "  %add = add i64 %checksum.0, %conv, !dbg !63"
+              },
+              {
+                "debug_loc": {
+                  "column": 31,
+                  "file": "packet_classifier.c",
+                  "line": 106
+                },
+                "opcode": "load",
+                "text": "  %5 = load i32, i32* %state, align 4, !dbg !64"
+              },
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 106
+                },
+                "opcode": "zext",
+                "text": "  %conv3 = zext i32 %5 to i64, !dbg !65"
+              },
+              {
+                "debug_loc": {
+                  "column": 43,
+                  "file": "packet_classifier.c",
+                  "line": 106
+                },
+                "opcode": "and",
+                "text": "  %and = and i64 %i.0, 7, !dbg !66"
+              },
+              {
+                "debug_loc": {
+                  "column": 37,
+                  "file": "packet_classifier.c",
+                  "line": 106
+                },
+                "opcode": "shl",
+                "text": "  %shl = shl i64 %conv3, %and, !dbg !67"
+              },
+              {
+                "debug_loc": {
+                  "column": 18,
+                  "file": "packet_classifier.c",
+                  "line": 106
+                },
+                "opcode": "xor",
+                "text": "  %xor = xor i64 %add, %shl, !dbg !68"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 107
+                },
+                "opcode": "br",
+                "text": "  br label %for.inc, !dbg !69"
+              }
+            ],
+            "name": "for.body"
+          },
+          "line": 103,
+          "loop_depth": 1,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": null,
+          "parent_control_site_id": null,
+          "probe_index": 1,
+          "right_block": {
+            "has_calls": true,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 109
+                },
+                "opcode": "call",
+                "text": "  %call4 = call i32 (i8*, ...) @printf(i8* getelementptr inbounds ([6 x i8], [6 x i8]* @.str, i64 0, i64 0), i64 %checksum.0), !dbg !75"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 110
+                },
+                "opcode": "ret",
+                "text": "  ret i32 0, !dbg !76"
+              }
+            ],
+            "name": "for.end"
+          },
+          "site_id": "15822663052811949562:1",
+          "successors": [
+            "for.body",
+            "for.end"
+          ]
+        }
+      ],
+      "name": "main"
+    },
+    {
+      "branch_count": 4,
+      "branches": [
+        {
+          "block": "entry",
+          "branch_block": {
+            "has_calls": true,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": null,
+                "opcode": "alloca",
+                "text": "  %end = alloca i8*, align 8"
+              },
+              {
+                "debug_loc": {
+                  "column": 23,
+                  "file": "packet_classifier.c",
+                  "line": 27
+                },
+                "opcode": "call",
+                "text": "  %call = call i8* @getenv(i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.1, i64 0, i64 0)) #5, !dbg !34"
+              },
+              {
+                "debug_loc": {
+                  "column": 13,
+                  "file": "packet_classifier.c",
+                  "line": 28
+                },
+                "opcode": "icmp",
+                "text": "  %cmp = icmp eq i8* %call, null, !dbg !40"
+              },
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "packet_classifier.c",
+                  "line": 28
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp, label %if.then, label %lor.lhs.false, !dbg !42"
+              }
+            ],
+            "name": "entry"
+          },
+          "branch_id": "read_packet_count::entry::if.then::lor.lhs.false::",
+          "column": 21,
+          "condition": "  %cmp = icmp eq i8* %call, null, !dbg !40",
+          "control_branch_depth": 0,
+          "debug_loc": {
+            "column": 21,
+            "file": "packet_classifier.c",
+            "line": 28
+          },
+          "file": "packet_classifier.c",
+          "function": "read_packet_count",
+          "function_file": "packet_classifier.c",
+          "function_guid": 2962492835188646873,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp, label %if.then, label %lor.lhs.false, !dbg !42",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 29
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !46"
+              }
+            ],
+            "name": "if.then"
+          },
+          "line": 28,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": null,
+          "parent_control_site_id": null,
+          "probe_index": 1,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 24,
+                  "file": "packet_classifier.c",
+                  "line": 28
+                },
+                "opcode": "getelementptr",
+                "text": "  %arrayidx = getelementptr inbounds i8, i8* %call, i64 0, !dbg !43"
+              },
+              {
+                "debug_loc": {
+                  "column": 24,
+                  "file": "packet_classifier.c",
+                  "line": 28
+                },
+                "opcode": "load",
+                "text": "  %0 = load i8, i8* %arrayidx, align 1, !dbg !43"
+              },
+              {
+                "debug_loc": {
+                  "column": 24,
+                  "file": "packet_classifier.c",
+                  "line": 28
+                },
+                "opcode": "sext",
+                "text": "  %conv = sext i8 %0 to i32, !dbg !43"
+              },
+              {
+                "debug_loc": {
+                  "column": 31,
+                  "file": "packet_classifier.c",
+                  "line": 28
+                },
+                "opcode": "icmp",
+                "text": "  %cmp1 = icmp eq i32 %conv, 0, !dbg !44"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 28
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp1, label %if.then, label %if.end, !dbg !45"
+              }
+            ],
+            "name": "lor.lhs.false"
+          },
+          "site_id": "2962492835188646873:1",
+          "successors": [
+            "if.then",
+            "lor.lhs.false"
+          ]
+        },
+        {
+          "block": "lor.lhs.false",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 24,
+                  "file": "packet_classifier.c",
+                  "line": 28
+                },
+                "opcode": "getelementptr",
+                "text": "  %arrayidx = getelementptr inbounds i8, i8* %call, i64 0, !dbg !43"
+              },
+              {
+                "debug_loc": {
+                  "column": 24,
+                  "file": "packet_classifier.c",
+                  "line": 28
+                },
+                "opcode": "load",
+                "text": "  %0 = load i8, i8* %arrayidx, align 1, !dbg !43"
+              },
+              {
+                "debug_loc": {
+                  "column": 24,
+                  "file": "packet_classifier.c",
+                  "line": 28
+                },
+                "opcode": "sext",
+                "text": "  %conv = sext i8 %0 to i32, !dbg !43"
+              },
+              {
+                "debug_loc": {
+                  "column": 31,
+                  "file": "packet_classifier.c",
+                  "line": 28
+                },
+                "opcode": "icmp",
+                "text": "  %cmp1 = icmp eq i32 %conv, 0, !dbg !44"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 28
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp1, label %if.then, label %if.end, !dbg !45"
+              }
+            ],
+            "name": "lor.lhs.false"
+          },
+          "branch_id": "read_packet_count::lor.lhs.false::if.then::if.end::",
+          "column": 9,
+          "condition": "  %cmp1 = icmp eq i32 %conv, 0, !dbg !44",
+          "control_branch_depth": 1,
+          "debug_loc": {
+            "column": 9,
+            "file": "packet_classifier.c",
+            "line": 28
+          },
+          "file": "packet_classifier.c",
+          "function": "read_packet_count",
+          "function_file": "packet_classifier.c",
+          "function_guid": 2962492835188646873,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp1, label %if.then, label %if.end, !dbg !45",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 29
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !46"
+              }
+            ],
+            "name": "if.then"
+          },
+          "line": 28,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "entry",
+          "parent_control_site_id": "2962492835188646873:1",
+          "probe_index": 2,
+          "right_block": {
+            "has_calls": true,
+            "has_loads": true,
+            "has_stores": true,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "packet_classifier.c",
+                  "line": 32
+                },
+                "opcode": "store",
+                "text": "  store i8* null, i8** %end, align 8, !dbg !50"
+              },
+              {
+                "debug_loc": {
+                  "column": 18,
+                  "file": "packet_classifier.c",
+                  "line": 33
+                },
+                "opcode": "call",
+                "text": "  %call3 = call i64 @strtol(i8* %call, i8** %end, i32 10) #5, !dbg !51"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 34
+                },
+                "opcode": "load",
+                "text": "  %1 = load i8*, i8** %end, align 8, !dbg !53"
+              },
+              {
+                "debug_loc": {
+                  "column": 13,
+                  "file": "packet_classifier.c",
+                  "line": 34
+                },
+                "opcode": "icmp",
+                "text": "  %cmp4 = icmp eq i8* %1, %call, !dbg !55"
+              },
+              {
+                "debug_loc": {
+                  "column": 20,
+                  "file": "packet_classifier.c",
+                  "line": 34
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp4, label %if.then9, label %lor.lhs.false6, !dbg !56"
+              }
+            ],
+            "name": "if.end"
+          },
+          "site_id": "2962492835188646873:2",
+          "successors": [
+            "if.then",
+            "if.end"
+          ]
+        },
+        {
+          "block": "if.end",
+          "branch_block": {
+            "has_calls": true,
+            "has_loads": true,
+            "has_stores": true,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "packet_classifier.c",
+                  "line": 32
+                },
+                "opcode": "store",
+                "text": "  store i8* null, i8** %end, align 8, !dbg !50"
+              },
+              {
+                "debug_loc": {
+                  "column": 18,
+                  "file": "packet_classifier.c",
+                  "line": 33
+                },
+                "opcode": "call",
+                "text": "  %call3 = call i64 @strtol(i8* %call, i8** %end, i32 10) #5, !dbg !51"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 34
+                },
+                "opcode": "load",
+                "text": "  %1 = load i8*, i8** %end, align 8, !dbg !53"
+              },
+              {
+                "debug_loc": {
+                  "column": 13,
+                  "file": "packet_classifier.c",
+                  "line": 34
+                },
+                "opcode": "icmp",
+                "text": "  %cmp4 = icmp eq i8* %1, %call, !dbg !55"
+              },
+              {
+                "debug_loc": {
+                  "column": 20,
+                  "file": "packet_classifier.c",
+                  "line": 34
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp4, label %if.then9, label %lor.lhs.false6, !dbg !56"
+              }
+            ],
+            "name": "if.end"
+          },
+          "branch_id": "read_packet_count::if.end::if.then9::lor.lhs.false6::",
+          "column": 20,
+          "condition": "  %cmp4 = icmp eq i8* %1, %call, !dbg !55",
+          "control_branch_depth": 2,
+          "debug_loc": {
+            "column": 20,
+            "file": "packet_classifier.c",
+            "line": 34
+          },
+          "file": "packet_classifier.c",
+          "function": "read_packet_count",
+          "function_file": "packet_classifier.c",
+          "function_guid": 2962492835188646873,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp4, label %if.then9, label %lor.lhs.false6, !dbg !56",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 35
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !59"
+              }
+            ],
+            "name": "if.then9"
+          },
+          "line": 34,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "lor.lhs.false",
+          "parent_control_site_id": "2962492835188646873:2",
+          "probe_index": 3,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "packet_classifier.c",
+                  "line": 34
+                },
+                "opcode": "icmp",
+                "text": "  %cmp7 = icmp sle i64 %call3, 0, !dbg !57"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 34
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp7, label %if.then9, label %if.end10, !dbg !58"
+              }
+            ],
+            "name": "lor.lhs.false6"
+          },
+          "site_id": "2962492835188646873:3",
+          "successors": [
+            "if.then9",
+            "lor.lhs.false6"
+          ]
+        },
+        {
+          "block": "lor.lhs.false6",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "packet_classifier.c",
+                  "line": 34
+                },
+                "opcode": "icmp",
+                "text": "  %cmp7 = icmp sle i64 %call3, 0, !dbg !57"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 34
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp7, label %if.then9, label %if.end10, !dbg !58"
+              }
+            ],
+            "name": "lor.lhs.false6"
+          },
+          "branch_id": "read_packet_count::lor.lhs.false6::if.then9::if.end10::return",
+          "column": 9,
+          "condition": "  %cmp7 = icmp sle i64 %call3, 0, !dbg !57",
+          "control_branch_depth": 3,
+          "debug_loc": {
+            "column": 9,
+            "file": "packet_classifier.c",
+            "line": 34
+          },
+          "file": "packet_classifier.c",
+          "function": "read_packet_count",
+          "function_file": "packet_classifier.c",
+          "function_guid": 2962492835188646873,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp7, label %if.then9, label %if.end10, !dbg !58",
+          "is_diamond": true,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "packet_classifier.c",
+                  "line": 35
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !59"
+              }
+            ],
+            "name": "if.then9"
+          },
+          "line": 34,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "return",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "packet_classifier.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %retval.0 = phi i64 [ 20000000, %if.then ], [ 20000000, %if.then9 ], [ %call3, %if.end10 ], !dbg !39"
+              },
+              {
+                "debug_loc": {
+                  "column": 1,
+                  "file": "packet_classifier.c",
+                  "line": 38
+                },
+                "opcode": "ret",
+                "text": "  ret i64 %retval.0, !dbg !62"
+              }
+            ],
+            "name": "return"
+          },
+          "parent_control_block": "if.end",
+          "parent_control_site_id": "2962492835188646873:3",
+          "probe_index": 4,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "packet_classifier.c",
+                  "line": 37
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !61"
+              }
+            ],
+            "name": "if.end10"
+          },
+          "site_id": "2962492835188646873:4",
+          "successors": [
+            "if.then9",
+            "if.end10"
+          ]
+        }
+      ],
+      "name": "read_packet_count"
+    }
+  ],
+  "module": "/home/hassan/Desktop/systems-proj/artifacts/packet_classifier/static/packet_classifier.linked.bc",
+  "options": {
+    "mark_all_loads_symbolic": false,
+    "only_in_loops": false,
+    "only_merge_diamond": false,
+    "only_symbolic_branches": false
+  }
+}

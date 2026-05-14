@@ -1,0 +1,94 @@
+{
+  "branch_count": 9,
+  "decision_summary": {
+    "merge": 8,
+    "unmerge": 1,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "classify",
+      "branch_count": 8,
+      "branches": [
+        {
+          "branch_id": "classify::entry::if.then::if.else::if.end",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:1",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.1038 (>5%) with 3314 execution_samples and 344 branch_miss_samples, indicating a hot branch with strong misprediction cost.",
+          "llm_confidence": 0.94
+        },
+        {
+          "branch_id": "classify::if.end::if.then4::if.else6::if.end8",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:2",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.1010 (>5%) and the branch has 3336 execution_samples plus 337 branch_miss_samples, a clear high\u2011miss, hot candidate.",
+          "llm_confidence": 0.94
+        },
+        {
+          "branch_id": "classify::if.end8::if.then11::if.else13::if.end15",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:3",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.1093 (>5%) with 3284 execution_samples and 359 branch_miss_samples, showing strong misprediction evidence.",
+          "llm_confidence": 0.94
+        },
+        {
+          "branch_id": "classify::if.end15::if.then18::if.else20::if.end22",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:4",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.1078 (>5%) and the branch records 3266 execution_samples and 352 branch_miss_samples, a hot mispredicted branch.",
+          "llm_confidence": 0.94
+        },
+        {
+          "branch_id": "classify::if.end22::if.then25::if.else27::if.end29",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:5",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.0943 (>5%) with 3118 execution_samples and 294 branch_miss_samples, indicating significant misprediction cost.",
+          "llm_confidence": 0.94
+        },
+        {
+          "branch_id": "classify::if.end29::if.then32::if.else34::if.end36",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:6",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.1015 (>5%) and the branch has 3004 execution_samples and 305 branch_miss_samples, a hot branch with strong misprediction signal.",
+          "llm_confidence": 0.94
+        },
+        {
+          "branch_id": "classify::if.end36::if.then39::if.else41::if.end43",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:7",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.0982 (>5%) with 2934 execution_samples and 288 branch_miss_samples, providing clear evidence for merging.",
+          "llm_confidence": 0.94
+        },
+        {
+          "branch_id": "classify::if.end43::if.then46::if.else48::if.end50",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:8",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.1006 (>5%) and the branch shows 2842 execution_samples and 286 branch_miss_samples, a hot mispredicted branch.",
+          "llm_confidence": 0.94
+        }
+      ]
+    },
+    {
+      "name": "main",
+      "branch_count": 1,
+      "branches": [
+        {
+          "branch_id": "main::for.cond::for.body::for.end::",
+          "merge": "unmerge",
+          "site_id": "15822663052811949562:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "execution_samples are zero and both miss_rate_estimate and branch_miss_samples are null/zero, giving no evidence to justify a merge.",
+          "llm_confidence": 0.92
+        }
+      ]
+    }
+  ]
+}

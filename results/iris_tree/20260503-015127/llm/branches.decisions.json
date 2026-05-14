@@ -1,0 +1,24 @@
+{
+  "branch_count": 1,
+  "decision_summary": {
+    "merge": 0,
+    "unmerge": 1,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "predict_iris",
+      "branch_count": 1,
+      "branches": [
+        {
+          "site_id": "9521253366190436221:1",
+          "branch_id": "predict_iris::if.then4::if.then6::if.end7::return",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "The branch is mapped but has zero execution samples and a share of 0.0, indicating it is cold and never exercised in the profiling run. With no dynamic data to suggest misprediction cost and no evidence of frequent execution, converting it to a branchless form would add unnecessary instruction overhead. Therefore, keeping it as a regular conditional branch is the safe choice.",
+          "llm_confidence": 0.88
+        }
+      ]
+    }
+  ]
+}

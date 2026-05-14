@@ -1,0 +1,2489 @@
+{
+  "branch_count": 13,
+  "functions": [
+    {
+      "branch_count": 6,
+      "branches": [
+        {
+          "block": "entry",
+          "branch_block": {
+            "has_calls": true,
+            "has_loads": false,
+            "has_stores": true,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": null,
+                "opcode": "alloca",
+                "text": "  %end = alloca i8*, align 8"
+              },
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "iris_tree.c",
+                  "line": 66
+                },
+                "opcode": "call",
+                "text": "  %call = call i8* @getenv(i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.3, i64 0, i64 0)) #8, !dbg !39"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "iris_tree.c",
+                  "line": 67
+                },
+                "opcode": "store",
+                "text": "  store i8* null, i8** %end, align 8, !dbg !47"
+              },
+              {
+                "debug_loc": {
+                  "column": 19,
+                  "file": "iris_tree.c",
+                  "line": 70
+                },
+                "opcode": "icmp",
+                "text": "  %cmp = icmp eq i8* %call, null, !dbg !49"
+              },
+              {
+                "debug_loc": {
+                  "column": 27,
+                  "file": "iris_tree.c",
+                  "line": 70
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp, label %if.then, label %lor.lhs.false, !dbg !51"
+              }
+            ],
+            "name": "entry"
+          },
+          "branch_id": "parse_repeat_count::entry::if.then::lor.lhs.false::",
+          "column": 27,
+          "condition": "  %cmp = icmp eq i8* %call, null, !dbg !49",
+          "control_branch_depth": 0,
+          "debug_loc": {
+            "column": 27,
+            "file": "iris_tree.c",
+            "line": 70
+          },
+          "file": "iris_tree.c",
+          "function": "parse_repeat_count",
+          "function_file": "iris_tree.c",
+          "function_guid": 15136592738946558935,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp, label %if.then, label %lor.lhs.false, !dbg !51",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 71
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !55"
+              }
+            ],
+            "name": "if.then"
+          },
+          "line": 70,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": null,
+          "parent_control_site_id": null,
+          "probe_index": 1,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 30,
+                  "file": "iris_tree.c",
+                  "line": 70
+                },
+                "opcode": "load",
+                "text": "  %0 = load i8, i8* %call, align 1, !dbg !52"
+              },
+              {
+                "debug_loc": {
+                  "column": 30,
+                  "file": "iris_tree.c",
+                  "line": 70
+                },
+                "opcode": "sext",
+                "text": "  %conv = sext i8 %0 to i32, !dbg !52"
+              },
+              {
+                "debug_loc": {
+                  "column": 41,
+                  "file": "iris_tree.c",
+                  "line": 70
+                },
+                "opcode": "icmp",
+                "text": "  %cmp1 = icmp eq i32 %conv, 0, !dbg !53"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 70
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp1, label %if.then, label %if.end, !dbg !54"
+              }
+            ],
+            "name": "lor.lhs.false"
+          },
+          "site_id": "15136592738946558935:1",
+          "successors": [
+            "if.then",
+            "lor.lhs.false"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x4011e3",
+          "lbr_branch_target_address": "0x4011f3",
+          "lbr_fallthrough_address": "0x4011e5",
+          "execution_samples": 0,
+          "execution_sample_share": 0.0,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": null,
+          "taken_samples": 0,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": null,
+          "edge_samples": [],
+          "llm_decision": "MERGE",
+          "llm_reasoning": "This branch belongs to the early\u2011exit checks in parse_repeat_count and was never observed in the profile (0 samples). With no dynamic data it is treated as cold, and a branchless form adds negligible overhead for such a simple conditional.",
+          "llm_confidence": 0.7
+        },
+        {
+          "block": "lor.lhs.false",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 30,
+                  "file": "iris_tree.c",
+                  "line": 70
+                },
+                "opcode": "load",
+                "text": "  %0 = load i8, i8* %call, align 1, !dbg !52"
+              },
+              {
+                "debug_loc": {
+                  "column": 30,
+                  "file": "iris_tree.c",
+                  "line": 70
+                },
+                "opcode": "sext",
+                "text": "  %conv = sext i8 %0 to i32, !dbg !52"
+              },
+              {
+                "debug_loc": {
+                  "column": 41,
+                  "file": "iris_tree.c",
+                  "line": 70
+                },
+                "opcode": "icmp",
+                "text": "  %cmp1 = icmp eq i32 %conv, 0, !dbg !53"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 70
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp1, label %if.then, label %if.end, !dbg !54"
+              }
+            ],
+            "name": "lor.lhs.false"
+          },
+          "branch_id": "parse_repeat_count::lor.lhs.false::if.then::if.end::",
+          "column": 9,
+          "condition": "  %cmp1 = icmp eq i32 %conv, 0, !dbg !53",
+          "control_branch_depth": 1,
+          "debug_loc": {
+            "column": 9,
+            "file": "iris_tree.c",
+            "line": 70
+          },
+          "file": "iris_tree.c",
+          "function": "parse_repeat_count",
+          "function_file": "iris_tree.c",
+          "function_guid": 15136592738946558935,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp1, label %if.then, label %if.end, !dbg !54",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 71
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !55"
+              }
+            ],
+            "name": "if.then"
+          },
+          "line": 70,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "entry",
+          "parent_control_site_id": "15136592738946558935:1",
+          "probe_index": 2,
+          "right_block": {
+            "has_calls": true,
+            "has_loads": true,
+            "has_stores": true,
+            "instruction_count": 7,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "iris_tree.c",
+                  "line": 74
+                },
+                "opcode": "call",
+                "text": "  %call3 = call i32* @__errno_location() #9, !dbg !57"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "iris_tree.c",
+                  "line": 74
+                },
+                "opcode": "store",
+                "text": "  store i32 0, i32* %call3, align 4, !dbg !58"
+              },
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "iris_tree.c",
+                  "line": 75
+                },
+                "opcode": "call",
+                "text": "  %call4 = call i64 @strtol(i8* %call, i8** %end, i32 10) #8, !dbg !59"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "call",
+                "text": "  %call5 = call i32* @__errno_location() #9, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "load",
+                "text": "  %1 = load i32, i32* %call5, align 4, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "icmp",
+                "text": "  %cmp6 = icmp ne i32 %1, 0, !dbg !62"
+              },
+              {
+                "debug_loc": {
+                  "column": 20,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp6, label %if.then18, label %lor.lhs.false8, !dbg !63"
+              }
+            ],
+            "name": "if.end"
+          },
+          "site_id": "15136592738946558935:2",
+          "successors": [
+            "if.then",
+            "if.end"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x4011d7",
+          "lbr_branch_target_address": "0x4011e5",
+          "lbr_fallthrough_address": "0x4011d9",
+          "execution_samples": 0,
+          "execution_sample_share": 0.0,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": null,
+          "taken_samples": 0,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": null,
+          "edge_samples": [],
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Another unmapped check in parse_repeat_count with zero executions; the static IR shows only a small comparison and a return, so merging is safe and default.",
+          "llm_confidence": 0.7
+        },
+        {
+          "block": "if.end",
+          "branch_block": {
+            "has_calls": true,
+            "has_loads": true,
+            "has_stores": true,
+            "instruction_count": 7,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "iris_tree.c",
+                  "line": 74
+                },
+                "opcode": "call",
+                "text": "  %call3 = call i32* @__errno_location() #9, !dbg !57"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "iris_tree.c",
+                  "line": 74
+                },
+                "opcode": "store",
+                "text": "  store i32 0, i32* %call3, align 4, !dbg !58"
+              },
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "iris_tree.c",
+                  "line": 75
+                },
+                "opcode": "call",
+                "text": "  %call4 = call i64 @strtol(i8* %call, i8** %end, i32 10) #8, !dbg !59"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "call",
+                "text": "  %call5 = call i32* @__errno_location() #9, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "load",
+                "text": "  %1 = load i32, i32* %call5, align 4, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "icmp",
+                "text": "  %cmp6 = icmp ne i32 %1, 0, !dbg !62"
+              },
+              {
+                "debug_loc": {
+                  "column": 20,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp6, label %if.then18, label %lor.lhs.false8, !dbg !63"
+              }
+            ],
+            "name": "if.end"
+          },
+          "branch_id": "parse_repeat_count::if.end::if.then18::lor.lhs.false8::",
+          "column": 20,
+          "condition": "  %cmp6 = icmp ne i32 %1, 0, !dbg !62",
+          "control_branch_depth": 2,
+          "debug_loc": {
+            "column": 20,
+            "file": "iris_tree.c",
+            "line": 76
+          },
+          "file": "iris_tree.c",
+          "function": "parse_repeat_count",
+          "function_file": "iris_tree.c",
+          "function_guid": 15136592738946558935,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp6, label %if.then18, label %lor.lhs.false8, !dbg !63",
+          "is_diamond": false,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": true,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "iris_tree.c",
+                  "line": 77
+                },
+                "opcode": "load",
+                "text": "  %5 = load %struct._IO_FILE*, %struct._IO_FILE** @stderr, align 8, !dbg !73"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 77
+                },
+                "opcode": "call",
+                "text": "  %call19 = call i32 (%struct._IO_FILE*, i8*, ...) @fprintf(%struct._IO_FILE* %5, i8* getelementptr inbounds ([63 x i8], [63 x i8]* @.str.4, i64 0, i64 0), i8* %call), !dbg !75"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 80
+                },
+                "opcode": "call",
+                "text": "  call void @exit(i32 2) #10, !dbg !76"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 80
+                },
+                "opcode": "unreachable",
+                "text": "  unreachable, !dbg !76"
+              }
+            ],
+            "name": "if.then18"
+          },
+          "line": 76,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "lor.lhs.false",
+          "parent_control_site_id": "15136592738946558935:2",
+          "probe_index": 3,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 3,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 23,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "load",
+                "text": "  %2 = load i8*, i8** %end, align 8, !dbg !64"
+              },
+              {
+                "debug_loc": {
+                  "column": 27,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "icmp",
+                "text": "  %cmp9 = icmp eq i8* %2, %call, !dbg !65"
+              },
+              {
+                "debug_loc": {
+                  "column": 40,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp9, label %if.then18, label %lor.lhs.false11, !dbg !66"
+              }
+            ],
+            "name": "lor.lhs.false8"
+          },
+          "site_id": "15136592738946558935:3",
+          "successors": [
+            "if.then18",
+            "lor.lhs.false8"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x40122b",
+          "lbr_branch_target_address": "0x401243",
+          "lbr_fallthrough_address": "0x40122d",
+          "execution_samples": 0,
+          "execution_sample_share": 0.0,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": null,
+          "taken_samples": 0,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": null,
+          "edge_samples": [],
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Cold branch in the error\u2011handling path of parse_repeat_count. No profiling evidence, and the branch body is a simple call to fprintf/exit, so a branchless select would not improve performance.",
+          "llm_confidence": 0.7
+        },
+        {
+          "block": "lor.lhs.false8",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 3,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 23,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "load",
+                "text": "  %2 = load i8*, i8** %end, align 8, !dbg !64"
+              },
+              {
+                "debug_loc": {
+                  "column": 27,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "icmp",
+                "text": "  %cmp9 = icmp eq i8* %2, %call, !dbg !65"
+              },
+              {
+                "debug_loc": {
+                  "column": 40,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp9, label %if.then18, label %lor.lhs.false11, !dbg !66"
+              }
+            ],
+            "name": "lor.lhs.false8"
+          },
+          "branch_id": "parse_repeat_count::lor.lhs.false8::if.then18::lor.lhs.false11::",
+          "column": 40,
+          "condition": "  %cmp9 = icmp eq i8* %2, %call, !dbg !65",
+          "control_branch_depth": 3,
+          "debug_loc": {
+            "column": 40,
+            "file": "iris_tree.c",
+            "line": 76
+          },
+          "file": "iris_tree.c",
+          "function": "parse_repeat_count",
+          "function_file": "iris_tree.c",
+          "function_guid": 15136592738946558935,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp9, label %if.then18, label %lor.lhs.false11, !dbg !66",
+          "is_diamond": false,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": true,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "iris_tree.c",
+                  "line": 77
+                },
+                "opcode": "load",
+                "text": "  %5 = load %struct._IO_FILE*, %struct._IO_FILE** @stderr, align 8, !dbg !73"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 77
+                },
+                "opcode": "call",
+                "text": "  %call19 = call i32 (%struct._IO_FILE*, i8*, ...) @fprintf(%struct._IO_FILE* %5, i8* getelementptr inbounds ([63 x i8], [63 x i8]* @.str.4, i64 0, i64 0), i8* %call), !dbg !75"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 80
+                },
+                "opcode": "call",
+                "text": "  call void @exit(i32 2) #10, !dbg !76"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 80
+                },
+                "opcode": "unreachable",
+                "text": "  unreachable, !dbg !76"
+              }
+            ],
+            "name": "if.then18"
+          },
+          "line": 76,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "if.end",
+          "parent_control_site_id": "15136592738946558935:3",
+          "probe_index": 4,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 44,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "load",
+                "text": "  %3 = load i8*, i8** %end, align 8, !dbg !67"
+              },
+              {
+                "debug_loc": {
+                  "column": 43,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "load",
+                "text": "  %4 = load i8, i8* %3, align 1, !dbg !68"
+              },
+              {
+                "debug_loc": {
+                  "column": 43,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "sext",
+                "text": "  %conv12 = sext i8 %4 to i32, !dbg !68"
+              },
+              {
+                "debug_loc": {
+                  "column": 48,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "icmp",
+                "text": "  %cmp13 = icmp ne i32 %conv12, 0, !dbg !69"
+              },
+              {
+                "debug_loc": {
+                  "column": 56,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp13, label %if.then18, label %lor.lhs.false15, !dbg !70"
+              }
+            ],
+            "name": "lor.lhs.false11"
+          },
+          "site_id": "15136592738946558935:4",
+          "successors": [
+            "if.then18",
+            "lor.lhs.false11"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x401237",
+          "lbr_branch_target_address": "0x401243",
+          "lbr_fallthrough_address": "0x401239",
+          "execution_samples": 0,
+          "execution_sample_share": 0.0,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": null,
+          "taken_samples": 0,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": null,
+          "edge_samples": [],
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Unobserved branch in the same function; the code only sets errno and calls strtol, which is inexpensive compared to the cost of always executing both paths.",
+          "llm_confidence": 0.7
+        },
+        {
+          "block": "lor.lhs.false11",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 44,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "load",
+                "text": "  %3 = load i8*, i8** %end, align 8, !dbg !67"
+              },
+              {
+                "debug_loc": {
+                  "column": 43,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "load",
+                "text": "  %4 = load i8, i8* %3, align 1, !dbg !68"
+              },
+              {
+                "debug_loc": {
+                  "column": 43,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "sext",
+                "text": "  %conv12 = sext i8 %4 to i32, !dbg !68"
+              },
+              {
+                "debug_loc": {
+                  "column": 48,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "icmp",
+                "text": "  %cmp13 = icmp ne i32 %conv12, 0, !dbg !69"
+              },
+              {
+                "debug_loc": {
+                  "column": 56,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp13, label %if.then18, label %lor.lhs.false15, !dbg !70"
+              }
+            ],
+            "name": "lor.lhs.false11"
+          },
+          "branch_id": "parse_repeat_count::lor.lhs.false11::if.then18::lor.lhs.false15::",
+          "column": 56,
+          "condition": "  %cmp13 = icmp ne i32 %conv12, 0, !dbg !69",
+          "control_branch_depth": 4,
+          "debug_loc": {
+            "column": 56,
+            "file": "iris_tree.c",
+            "line": 76
+          },
+          "file": "iris_tree.c",
+          "function": "parse_repeat_count",
+          "function_file": "iris_tree.c",
+          "function_guid": 15136592738946558935,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp13, label %if.then18, label %lor.lhs.false15, !dbg !70",
+          "is_diamond": false,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": true,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "iris_tree.c",
+                  "line": 77
+                },
+                "opcode": "load",
+                "text": "  %5 = load %struct._IO_FILE*, %struct._IO_FILE** @stderr, align 8, !dbg !73"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 77
+                },
+                "opcode": "call",
+                "text": "  %call19 = call i32 (%struct._IO_FILE*, i8*, ...) @fprintf(%struct._IO_FILE* %5, i8* getelementptr inbounds ([63 x i8], [63 x i8]* @.str.4, i64 0, i64 0), i8* %call), !dbg !75"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 80
+                },
+                "opcode": "call",
+                "text": "  call void @exit(i32 2) #10, !dbg !76"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 80
+                },
+                "opcode": "unreachable",
+                "text": "  unreachable, !dbg !76"
+              }
+            ],
+            "name": "if.then18"
+          },
+          "line": 76,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "lor.lhs.false8",
+          "parent_control_site_id": "15136592738946558935:4",
+          "probe_index": 5,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 67,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "icmp",
+                "text": "  %cmp16 = icmp sle i64 %call4, 0, !dbg !71"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp16, label %if.then18, label %if.end20, !dbg !72"
+              }
+            ],
+            "name": "lor.lhs.false15"
+          },
+          "site_id": "15136592738946558935:5",
+          "successors": [
+            "if.then18",
+            "lor.lhs.false15"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x401241",
+          "lbr_branch_target_address": "0x40126a",
+          "lbr_fallthrough_address": "0x401243",
+          "execution_samples": 0,
+          "execution_sample_share": 0.0,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": null,
+          "taken_samples": 0,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": null,
+          "edge_samples": [],
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Zero\u2011sample branch that checks the end pointer after strtol. The static pattern is a single pointer comparison, making a branchless conversion the default choice.",
+          "llm_confidence": 0.7
+        },
+        {
+          "block": "lor.lhs.false15",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 67,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "icmp",
+                "text": "  %cmp16 = icmp sle i64 %call4, 0, !dbg !71"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 76
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp16, label %if.then18, label %if.end20, !dbg !72"
+              }
+            ],
+            "name": "lor.lhs.false15"
+          },
+          "branch_id": "parse_repeat_count::lor.lhs.false15::if.then18::if.end20::",
+          "column": 9,
+          "condition": "  %cmp16 = icmp sle i64 %call4, 0, !dbg !71",
+          "control_branch_depth": 5,
+          "debug_loc": {
+            "column": 9,
+            "file": "iris_tree.c",
+            "line": 76
+          },
+          "file": "iris_tree.c",
+          "function": "parse_repeat_count",
+          "function_file": "iris_tree.c",
+          "function_guid": 15136592738946558935,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp16, label %if.then18, label %if.end20, !dbg !72",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": true,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "iris_tree.c",
+                  "line": 77
+                },
+                "opcode": "load",
+                "text": "  %5 = load %struct._IO_FILE*, %struct._IO_FILE** @stderr, align 8, !dbg !73"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 77
+                },
+                "opcode": "call",
+                "text": "  %call19 = call i32 (%struct._IO_FILE*, i8*, ...) @fprintf(%struct._IO_FILE* %5, i8* getelementptr inbounds ([63 x i8], [63 x i8]* @.str.4, i64 0, i64 0), i8* %call), !dbg !75"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 80
+                },
+                "opcode": "call",
+                "text": "  call void @exit(i32 2) #10, !dbg !76"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 80
+                },
+                "opcode": "unreachable",
+                "text": "  unreachable, !dbg !76"
+              }
+            ],
+            "name": "if.then18"
+          },
+          "line": 76,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "lor.lhs.false11",
+          "parent_control_site_id": "15136592738946558935:5",
+          "probe_index": 6,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "iris_tree.c",
+                  "line": 83
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !77"
+              }
+            ],
+            "name": "if.end20"
+          },
+          "site_id": "15136592738946558935:6",
+          "successors": [
+            "if.then18",
+            "if.end20"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x40121e",
+          "lbr_branch_target_address": "0x401243",
+          "lbr_fallthrough_address": "0x401220",
+          "execution_samples": 0,
+          "execution_sample_share": 0.0,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": null,
+          "taken_samples": 0,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": null,
+          "edge_samples": [],
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Final validation branch in parse_repeat_count, never hit in the sample set. Its body is a simple integer comparison and a return, so merging is appropriate.",
+          "llm_confidence": 0.7
+        }
+      ],
+      "name": "parse_repeat_count"
+    },
+    {
+      "branch_count": 3,
+      "branches": [
+        {
+          "block": "for.cond",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 24,
+                  "file": "iris_tree.c",
+                  "line": 90
+                },
+                "opcode": "phi",
+                "text": "  %correct_predictions.0 = phi i64 [ 0, %entry ], [ %correct_predictions.1, %for.inc14 ], !dbg !57"
+              },
+              {
+                "debug_loc": {
+                  "column": 18,
+                  "file": "iris_tree.c",
+                  "line": 92
+                },
+                "opcode": "phi",
+                "text": "  %checksum.0 = phi i32 [ 0, %entry ], [ %checksum.1, %for.inc14 ], !dbg !58"
+              },
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "iris_tree.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %repeat.0 = phi i64 [ 0, %entry ], [ %inc15, %for.inc14 ], !dbg !55"
+              },
+              {
+                "debug_loc": {
+                  "column": 34,
+                  "file": "iris_tree.c",
+                  "line": 94
+                },
+                "opcode": "icmp",
+                "text": "  %cmp = icmp slt i64 %repeat.0, %repeats, !dbg !59"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "iris_tree.c",
+                  "line": 94
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp, label %for.body, label %for.end16, !dbg !61"
+              }
+            ],
+            "name": "for.cond"
+          },
+          "branch_id": "run_iris_dataset::for.cond::for.body::for.end16::",
+          "column": 5,
+          "condition": "  %cmp = icmp slt i64 %repeat.0, %repeats, !dbg !59",
+          "control_branch_depth": 0,
+          "debug_loc": {
+            "column": 5,
+            "file": "iris_tree.c",
+            "line": 94
+          },
+          "file": "iris_tree.c",
+          "function": "run_iris_dataset",
+          "function_file": "iris_tree.c",
+          "function_guid": 6266753254776033877,
+          "in_loop": true,
+          "instruction": "  br i1 %cmp, label %for.body, label %for.end16, !dbg !61",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 14,
+                  "file": "iris_tree.c",
+                  "line": 95
+                },
+                "opcode": "br",
+                "text": "  br label %for.cond1, !dbg !66"
+              }
+            ],
+            "name": "for.body"
+          },
+          "line": 94,
+          "loop_depth": 1,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": null,
+          "parent_control_site_id": null,
+          "probe_index": 1,
+          "right_block": {
+            "has_calls": true,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 10,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "iris_tree.c",
+                  "line": 110
+                },
+                "opcode": "call",
+                "text": "  %call17 = call i32 (i8*, ...) @printf(i8* getelementptr inbounds ([53 x i8], [53 x i8]* @.str, i64 0, i64 0), i64 24, i64 %repeats, i64 %mul), !dbg !110"
+              },
+              {
+                "debug_loc": {
+                  "column": 12,
+                  "file": "iris_tree.c",
+                  "line": 114
+                },
+                "opcode": "getelementptr",
+                "text": "  %arrayidx18 = getelementptr inbounds [3 x i64], [3 x i64]* %class_counts, i64 0, i64 0, !dbg !111"
+              },
+              {
+                "debug_loc": {
+                  "column": 12,
+                  "file": "iris_tree.c",
+                  "line": 114
+                },
+                "opcode": "load",
+                "text": "  %8 = load i64, i64* %arrayidx18, align 16, !dbg !111"
+              },
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "iris_tree.c",
+                  "line": 114
+                },
+                "opcode": "getelementptr",
+                "text": "  %arrayidx19 = getelementptr inbounds [3 x i64], [3 x i64]* %class_counts, i64 0, i64 1, !dbg !112"
+              },
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "iris_tree.c",
+                  "line": 114
+                },
+                "opcode": "load",
+                "text": "  %9 = load i64, i64* %arrayidx19, align 8, !dbg !112"
+              },
+              {
+                "debug_loc": {
+                  "column": 46,
+                  "file": "iris_tree.c",
+                  "line": 114
+                },
+                "opcode": "getelementptr",
+                "text": "  %arrayidx20 = getelementptr inbounds [3 x i64], [3 x i64]* %class_counts, i64 0, i64 2, !dbg !113"
+              },
+              {
+                "debug_loc": {
+                  "column": 46,
+                  "file": "iris_tree.c",
+                  "line": 114
+                },
+                "opcode": "load",
+                "text": "  %10 = load i64, i64* %arrayidx20, align 16, !dbg !113"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "iris_tree.c",
+                  "line": 112
+                },
+                "opcode": "call",
+                "text": "  %call21 = call i32 (i8*, ...) @printf(i8* getelementptr inbounds ([54 x i8], [54 x i8]* @.str.1, i64 0, i64 0), i64 %correct_predictions.0, i64 %mul, i64 %8, i64 %9, i64 %10), !dbg !114"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "iris_tree.c",
+                  "line": 115
+                },
+                "opcode": "call",
+                "text": "  %call22 = call i32 (i8*, ...) @printf(i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.2, i64 0, i64 0), i32 %checksum.0), !dbg !115"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "iris_tree.c",
+                  "line": 117
+                },
+                "opcode": "ret",
+                "text": "  ret i32 %checksum.0, !dbg !116"
+              }
+            ],
+            "name": "for.end16"
+          },
+          "site_id": "6266753254776033877:1",
+          "successors": [
+            "for.body",
+            "for.end16"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x4012d6",
+          "lbr_branch_target_address": "0x401425",
+          "lbr_fallthrough_address": "0x4012dc",
+          "execution_samples": 0,
+          "execution_sample_share": 0.0,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": null,
+          "taken_samples": 0,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": null,
+          "edge_samples": [],
+          "llm_decision": "MERGE",
+          "llm_reasoning": "First conditional in predict_iris (petal_length <= 2.45) has no dynamic data; the branch body is just a constant return, so a branchless select is cheap and the default action applies.",
+          "llm_confidence": 0.7
+        },
+        {
+          "block": "for.cond1",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "iris_tree.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %correct_predictions.1 = phi i64 [ %correct_predictions.0, %for.body ], [ %correct_predictions.2, %for.inc ], !dbg !41"
+              },
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "iris_tree.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %checksum.1 = phi i32 [ %checksum.0, %for.body ], [ %add12, %for.inc ], !dbg !41"
+              },
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "iris_tree.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %i.0 = phi i64 [ 0, %for.body ], [ %inc13, %for.inc ], !dbg !65"
+              },
+              {
+                "debug_loc": {
+                  "column": 30,
+                  "file": "iris_tree.c",
+                  "line": 95
+                },
+                "opcode": "icmp",
+                "text": "  %cmp2 = icmp ult i64 %i.0, 24, !dbg !67"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 95
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp2, label %for.body3, label %for.end, !dbg !69"
+              }
+            ],
+            "name": "for.cond1"
+          },
+          "branch_id": "run_iris_dataset::for.cond1::for.body3::for.end::",
+          "column": 9,
+          "condition": "  %cmp2 = icmp ult i64 %i.0, 24, !dbg !67",
+          "control_branch_depth": 1,
+          "debug_loc": {
+            "column": 9,
+            "file": "iris_tree.c",
+            "line": 95
+          },
+          "file": "iris_tree.c",
+          "function": "run_iris_dataset",
+          "function_file": "iris_tree.c",
+          "function_guid": 6266753254776033877,
+          "in_loop": true,
+          "instruction": "  br i1 %cmp2, label %for.body3, label %for.end, !dbg !69",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": true,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 16,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 38,
+                  "file": "iris_tree.c",
+                  "line": 96
+                },
+                "opcode": "add",
+                "text": "  %add = add i64 %i.0, %repeat.0, !dbg !70"
+              },
+              {
+                "debug_loc": {
+                  "column": 56,
+                  "file": "iris_tree.c",
+                  "line": 96
+                },
+                "opcode": "urem",
+                "text": "  %rem = urem i64 %add, 24, !dbg !72"
+              },
+              {
+                "debug_loc": {
+                  "column": 41,
+                  "file": "iris_tree.c",
+                  "line": 97
+                },
+                "opcode": "getelementptr",
+                "text": "  %arrayidx = getelementptr inbounds [24 x %struct.IrisSample], [24 x %struct.IrisSample]* @kIrisDataset, i64 0, i64 %rem, !dbg !75"
+              },
+              {
+                "debug_loc": {
+                  "column": 50,
+                  "file": "iris_tree.c",
+                  "line": 98
+                },
+                "opcode": "getelementptr",
+                "text": "  %sepal_length = getelementptr inbounds %struct.IrisSample, %struct.IrisSample* %arrayidx, i32 0, i32 0, !dbg !78"
+              },
+              {
+                "debug_loc": {
+                  "column": 50,
+                  "file": "iris_tree.c",
+                  "line": 98
+                },
+                "opcode": "load",
+                "text": "  %1 = load double, double* %sepal_length, align 8, !dbg !78"
+              },
+              {
+                "debug_loc": {
+                  "column": 72,
+                  "file": "iris_tree.c",
+                  "line": 98
+                },
+                "opcode": "getelementptr",
+                "text": "  %sepal_width = getelementptr inbounds %struct.IrisSample, %struct.IrisSample* %arrayidx, i32 0, i32 1, !dbg !79"
+              },
+              {
+                "debug_loc": {
+                  "column": 72,
+                  "file": "iris_tree.c",
+                  "line": 98
+                },
+                "opcode": "load",
+                "text": "  %2 = load double, double* %sepal_width, align 8, !dbg !79"
+              },
+              {
+                "debug_loc": {
+                  "column": 50,
+                  "file": "iris_tree.c",
+                  "line": 99
+                },
+                "opcode": "getelementptr",
+                "text": "  %petal_length = getelementptr inbounds %struct.IrisSample, %struct.IrisSample* %arrayidx, i32 0, i32 2, !dbg !80"
+              },
+              {
+                "debug_loc": {
+                  "column": 50,
+                  "file": "iris_tree.c",
+                  "line": 99
+                },
+                "opcode": "load",
+                "text": "  %3 = load double, double* %petal_length, align 8, !dbg !80"
+              },
+              {
+                "debug_loc": {
+                  "column": 72,
+                  "file": "iris_tree.c",
+                  "line": 99
+                },
+                "opcode": "getelementptr",
+                "text": "  %petal_width = getelementptr inbounds %struct.IrisSample, %struct.IrisSample* %arrayidx, i32 0, i32 3, !dbg !81"
+              },
+              {
+                "debug_loc": {
+                  "column": 72,
+                  "file": "iris_tree.c",
+                  "line": 99
+                },
+                "opcode": "load",
+                "text": "  %4 = load double, double* %petal_width, align 8, !dbg !81"
+              },
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "iris_tree.c",
+                  "line": 98
+                },
+                "opcode": "call",
+                "text": "  %call = call i32 @predict_iris(double %1, double %2, double %3, double %4), !dbg !82"
+              },
+              {
+                "debug_loc": {
+                  "column": 38,
+                  "file": "iris_tree.c",
+                  "line": 101
+                },
+                "opcode": "getelementptr",
+                "text": "  %expected_class = getelementptr inbounds %struct.IrisSample, %struct.IrisSample* %arrayidx, i32 0, i32 4, !dbg !84"
+              },
+              {
+                "debug_loc": {
+                  "column": 38,
+                  "file": "iris_tree.c",
+                  "line": 101
+                },
+                "opcode": "load",
+                "text": "  %5 = load i32, i32* %expected_class, align 8, !dbg !84"
+              },
+              {
+                "debug_loc": {
+                  "column": 27,
+                  "file": "iris_tree.c",
+                  "line": 101
+                },
+                "opcode": "icmp",
+                "text": "  %cmp4 = icmp eq i32 %call, %5, !dbg !86"
+              },
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "iris_tree.c",
+                  "line": 101
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp4, label %if.then, label %if.end, !dbg !87"
+              }
+            ],
+            "name": "for.body3"
+          },
+          "line": 95,
+          "loop_depth": 2,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "for.cond",
+          "parent_control_site_id": "6266753254776033877:1",
+          "probe_index": 2,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "iris_tree.c",
+                  "line": 108
+                },
+                "opcode": "br",
+                "text": "  br label %for.inc14, !dbg !105"
+              }
+            ],
+            "name": "for.end"
+          },
+          "site_id": "6266753254776033877:2",
+          "successors": [
+            "for.body3",
+            "for.end"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x401312",
+          "lbr_branch_target_address": "0x401401",
+          "lbr_fallthrough_address": "0x401318",
+          "execution_samples": 22,
+          "execution_sample_share": 0.040293040293040296,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": 0.0,
+          "taken_samples": 22,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x401401",
+              "execution_samples": 22,
+              "branch_miss_samples": 0
+            }
+          ],
+          "llm_decision": "MERGE",
+          "llm_reasoning": "This branch was executed 22 times and was taken 100\u202f% of the time with zero mispredictions. The taken path only returns a constant (0), so there is no benefit in keeping the branch; merging avoids the branch instruction altogether.",
+          "llm_confidence": 0.8
+        },
+        {
+          "block": "for.body3",
+          "branch_block": {
+            "has_calls": true,
+            "has_loads": true,
+            "has_stores": false,
+            "instruction_count": 16,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 38,
+                  "file": "iris_tree.c",
+                  "line": 96
+                },
+                "opcode": "add",
+                "text": "  %add = add i64 %i.0, %repeat.0, !dbg !70"
+              },
+              {
+                "debug_loc": {
+                  "column": 56,
+                  "file": "iris_tree.c",
+                  "line": 96
+                },
+                "opcode": "urem",
+                "text": "  %rem = urem i64 %add, 24, !dbg !72"
+              },
+              {
+                "debug_loc": {
+                  "column": 41,
+                  "file": "iris_tree.c",
+                  "line": 97
+                },
+                "opcode": "getelementptr",
+                "text": "  %arrayidx = getelementptr inbounds [24 x %struct.IrisSample], [24 x %struct.IrisSample]* @kIrisDataset, i64 0, i64 %rem, !dbg !75"
+              },
+              {
+                "debug_loc": {
+                  "column": 50,
+                  "file": "iris_tree.c",
+                  "line": 98
+                },
+                "opcode": "getelementptr",
+                "text": "  %sepal_length = getelementptr inbounds %struct.IrisSample, %struct.IrisSample* %arrayidx, i32 0, i32 0, !dbg !78"
+              },
+              {
+                "debug_loc": {
+                  "column": 50,
+                  "file": "iris_tree.c",
+                  "line": 98
+                },
+                "opcode": "load",
+                "text": "  %1 = load double, double* %sepal_length, align 8, !dbg !78"
+              },
+              {
+                "debug_loc": {
+                  "column": 72,
+                  "file": "iris_tree.c",
+                  "line": 98
+                },
+                "opcode": "getelementptr",
+                "text": "  %sepal_width = getelementptr inbounds %struct.IrisSample, %struct.IrisSample* %arrayidx, i32 0, i32 1, !dbg !79"
+              },
+              {
+                "debug_loc": {
+                  "column": 72,
+                  "file": "iris_tree.c",
+                  "line": 98
+                },
+                "opcode": "load",
+                "text": "  %2 = load double, double* %sepal_width, align 8, !dbg !79"
+              },
+              {
+                "debug_loc": {
+                  "column": 50,
+                  "file": "iris_tree.c",
+                  "line": 99
+                },
+                "opcode": "getelementptr",
+                "text": "  %petal_length = getelementptr inbounds %struct.IrisSample, %struct.IrisSample* %arrayidx, i32 0, i32 2, !dbg !80"
+              },
+              {
+                "debug_loc": {
+                  "column": 50,
+                  "file": "iris_tree.c",
+                  "line": 99
+                },
+                "opcode": "load",
+                "text": "  %3 = load double, double* %petal_length, align 8, !dbg !80"
+              },
+              {
+                "debug_loc": {
+                  "column": 72,
+                  "file": "iris_tree.c",
+                  "line": 99
+                },
+                "opcode": "getelementptr",
+                "text": "  %petal_width = getelementptr inbounds %struct.IrisSample, %struct.IrisSample* %arrayidx, i32 0, i32 3, !dbg !81"
+              },
+              {
+                "debug_loc": {
+                  "column": 72,
+                  "file": "iris_tree.c",
+                  "line": 99
+                },
+                "opcode": "load",
+                "text": "  %4 = load double, double* %petal_width, align 8, !dbg !81"
+              },
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "iris_tree.c",
+                  "line": 98
+                },
+                "opcode": "call",
+                "text": "  %call = call i32 @predict_iris(double %1, double %2, double %3, double %4), !dbg !82"
+              },
+              {
+                "debug_loc": {
+                  "column": 38,
+                  "file": "iris_tree.c",
+                  "line": 101
+                },
+                "opcode": "getelementptr",
+                "text": "  %expected_class = getelementptr inbounds %struct.IrisSample, %struct.IrisSample* %arrayidx, i32 0, i32 4, !dbg !84"
+              },
+              {
+                "debug_loc": {
+                  "column": 38,
+                  "file": "iris_tree.c",
+                  "line": 101
+                },
+                "opcode": "load",
+                "text": "  %5 = load i32, i32* %expected_class, align 8, !dbg !84"
+              },
+              {
+                "debug_loc": {
+                  "column": 27,
+                  "file": "iris_tree.c",
+                  "line": 101
+                },
+                "opcode": "icmp",
+                "text": "  %cmp4 = icmp eq i32 %call, %5, !dbg !86"
+              },
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "iris_tree.c",
+                  "line": 101
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp4, label %if.then, label %if.end, !dbg !87"
+              }
+            ],
+            "name": "for.body3"
+          },
+          "branch_id": "run_iris_dataset::for.body3::if.then::if.end::",
+          "column": 17,
+          "condition": "  %cmp4 = icmp eq i32 %call, %5, !dbg !86",
+          "control_branch_depth": 2,
+          "debug_loc": {
+            "column": 17,
+            "file": "iris_tree.c",
+            "line": 101
+          },
+          "file": "iris_tree.c",
+          "function": "run_iris_dataset",
+          "function_file": "iris_tree.c",
+          "function_guid": 6266753254776033877,
+          "in_loop": true,
+          "instruction": "  br i1 %cmp4, label %if.then, label %if.end, !dbg !87",
+          "is_diamond": false,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "iris_tree.c",
+                  "line": 102
+                },
+                "opcode": "add",
+                "text": "  %inc = add i64 %correct_predictions.1, 1, !dbg !88"
+              },
+              {
+                "debug_loc": {
+                  "column": 13,
+                  "file": "iris_tree.c",
+                  "line": 103
+                },
+                "opcode": "br",
+                "text": "  br label %if.end, !dbg !90"
+              }
+            ],
+            "name": "if.then"
+          },
+          "line": 101,
+          "loop_depth": 2,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "for.cond1",
+          "parent_control_site_id": "6266753254776033877:2",
+          "probe_index": 3,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": true,
+            "has_stores": true,
+            "instruction_count": 14,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "iris_tree.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %correct_predictions.2 = phi i64 [ %inc, %if.then ], [ %correct_predictions.1, %for.body3 ], !dbg !41"
+              },
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "iris_tree.c",
+                  "line": 104
+                },
+                "opcode": "sext",
+                "text": "  %idxprom = sext i32 %call to i64, !dbg !91"
+              },
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "iris_tree.c",
+                  "line": 104
+                },
+                "opcode": "getelementptr",
+                "text": "  %arrayidx5 = getelementptr inbounds [3 x i64], [3 x i64]* %class_counts, i64 0, i64 %idxprom, !dbg !91"
+              },
+              {
+                "debug_loc": {
+                  "column": 13,
+                  "file": "iris_tree.c",
+                  "line": 104
+                },
+                "opcode": "load",
+                "text": "  %6 = load i64, i64* %arrayidx5, align 8, !dbg !92"
+              },
+              {
+                "debug_loc": {
+                  "column": 13,
+                  "file": "iris_tree.c",
+                  "line": 104
+                },
+                "opcode": "add",
+                "text": "  %inc6 = add i64 %6, 1, !dbg !92"
+              },
+              {
+                "debug_loc": {
+                  "column": 13,
+                  "file": "iris_tree.c",
+                  "line": 104
+                },
+                "opcode": "store",
+                "text": "  store i64 %inc6, i64* %arrayidx5, align 8, !dbg !92"
+              },
+              {
+                "debug_loc": {
+                  "column": 34,
+                  "file": "iris_tree.c",
+                  "line": 105
+                },
+                "opcode": "mul",
+                "text": "  %mul7 = mul i32 %checksum.1, 131, !dbg !93"
+              },
+              {
+                "debug_loc": {
+                  "column": 69,
+                  "file": "iris_tree.c",
+                  "line": 105
+                },
+                "opcode": "add",
+                "text": "  %add8 = add nsw i32 %call, 1, !dbg !94"
+              },
+              {
+                "debug_loc": {
+                  "column": 42,
+                  "file": "iris_tree.c",
+                  "line": 105
+                },
+                "opcode": "add",
+                "text": "  %add9 = add i32 %mul7, %add8, !dbg !95"
+              },
+              {
+                "debug_loc": {
+                  "column": 47,
+                  "file": "iris_tree.c",
+                  "line": 106
+                },
+                "opcode": "getelementptr",
+                "text": "  %expected_class10 = getelementptr inbounds %struct.IrisSample, %struct.IrisSample* %arrayidx, i32 0, i32 4, !dbg !96"
+              },
+              {
+                "debug_loc": {
+                  "column": 47,
+                  "file": "iris_tree.c",
+                  "line": 106
+                },
+                "opcode": "load",
+                "text": "  %7 = load i32, i32* %expected_class10, align 8, !dbg !96"
+              },
+              {
+                "debug_loc": {
+                  "column": 62,
+                  "file": "iris_tree.c",
+                  "line": 106
+                },
+                "opcode": "mul",
+                "text": "  %mul11 = mul nsw i32 %7, 17, !dbg !97"
+              },
+              {
+                "debug_loc": {
+                  "column": 74,
+                  "file": "iris_tree.c",
+                  "line": 105
+                },
+                "opcode": "add",
+                "text": "  %add12 = add i32 %add9, %mul11, !dbg !98"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 107
+                },
+                "opcode": "br",
+                "text": "  br label %for.inc, !dbg !99"
+              }
+            ],
+            "name": "if.end"
+          },
+          "site_id": "6266753254776033877:3",
+          "successors": [
+            "if.then",
+            "if.end"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x40137f",
+          "lbr_branch_target_address": "0x401390",
+          "lbr_fallthrough_address": "0x401381",
+          "execution_samples": 0,
+          "execution_sample_share": 0.0,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": null,
+          "taken_samples": 0,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": null,
+          "edge_samples": [],
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Unobserved branch deeper in the decision tree (petal_length <= 4.95). Its body is a simple constant return, making a branchless select the safe default.",
+          "llm_confidence": 0.7
+        }
+      ],
+      "name": "run_iris_dataset"
+    },
+    {
+      "branch_count": 4,
+      "branches": [
+        {
+          "block": "entry",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 22,
+                  "file": "iris_tree.c",
+                  "line": 48
+                },
+                "opcode": "fcmp",
+                "text": "  %cmp = fcmp ole double %petal_length, 2.450000e+00, !dbg !45"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 48
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp, label %if.then, label %if.end, !dbg !47"
+              }
+            ],
+            "name": "entry"
+          },
+          "branch_id": "predict_iris::entry::if.then::if.end::",
+          "column": 9,
+          "condition": "  %cmp = fcmp ole double %petal_length, 2.450000e+00, !dbg !45",
+          "control_branch_depth": 0,
+          "debug_loc": {
+            "column": 9,
+            "file": "iris_tree.c",
+            "line": 48
+          },
+          "file": "iris_tree.c",
+          "function": "predict_iris",
+          "function_file": "iris_tree.c",
+          "function_guid": 9521253366190436221,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp, label %if.then, label %if.end, !dbg !47",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 49
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !48"
+              }
+            ],
+            "name": "if.then"
+          },
+          "line": 48,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": null,
+          "parent_control_site_id": null,
+          "probe_index": 1,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "iris_tree.c",
+                  "line": 52
+                },
+                "opcode": "fcmp",
+                "text": "  %cmp1 = fcmp ole double %petal_width, 1.750000e+00, !dbg !50"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 52
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp1, label %if.then2, label %if.end9, !dbg !52"
+              }
+            ],
+            "name": "if.end"
+          },
+          "site_id": "9521253366190436221:1",
+          "successors": [
+            "if.then",
+            "if.end"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x4014aa",
+          "lbr_branch_target_address": "0x4014b3",
+          "lbr_fallthrough_address": "0x4014ac",
+          "execution_samples": 356,
+          "execution_sample_share": 0.652014652014652,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": 0.0,
+          "taken_samples": 356,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x4014b3",
+              "execution_samples": 356,
+              "branch_miss_samples": 0
+            }
+          ],
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "This is the outer loop\u2011condition branch (repeat < repeats). It was taken 356 times with a 0\u202f% miss rate, showing a very strong bias. The loop body is large (loads, arithmetic, calls to predict_iris, updates counters), so forcing both paths would be far more expensive than the occasional misprediction.",
+          "llm_confidence": 0.85
+        },
+        {
+          "block": "if.end",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 21,
+                  "file": "iris_tree.c",
+                  "line": 52
+                },
+                "opcode": "fcmp",
+                "text": "  %cmp1 = fcmp ole double %petal_width, 1.750000e+00, !dbg !50"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 52
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp1, label %if.then2, label %if.end9, !dbg !52"
+              }
+            ],
+            "name": "if.end"
+          },
+          "branch_id": "predict_iris::if.end::if.then2::if.end9::",
+          "column": 9,
+          "condition": "  %cmp1 = fcmp ole double %petal_width, 1.750000e+00, !dbg !50",
+          "control_branch_depth": 1,
+          "debug_loc": {
+            "column": 9,
+            "file": "iris_tree.c",
+            "line": 52
+          },
+          "file": "iris_tree.c",
+          "function": "predict_iris",
+          "function_file": "iris_tree.c",
+          "function_guid": 9521253366190436221,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp1, label %if.then2, label %if.end9, !dbg !52",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 26,
+                  "file": "iris_tree.c",
+                  "line": 53
+                },
+                "opcode": "fcmp",
+                "text": "  %cmp3 = fcmp ole double %petal_length, 4.950000e+00, !dbg !53"
+              },
+              {
+                "debug_loc": {
+                  "column": 13,
+                  "file": "iris_tree.c",
+                  "line": 53
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp3, label %if.then4, label %if.end8, !dbg !56"
+              }
+            ],
+            "name": "if.then2"
+          },
+          "line": 52,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "entry",
+          "parent_control_site_id": "9521253366190436221:1",
+          "probe_index": 2,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "iris_tree.c",
+                  "line": 62
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !65"
+              }
+            ],
+            "name": "if.end9"
+          },
+          "site_id": "9521253366190436221:2",
+          "successors": [
+            "if.then2",
+            "if.end9"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x4014c4",
+          "lbr_branch_target_address": "0x40150a",
+          "lbr_fallthrough_address": "0x4014c6",
+          "execution_samples": 168,
+          "execution_sample_share": 0.3076923076923077,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": 0.0,
+          "taken_samples": 168,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x40150a",
+              "execution_samples": 168,
+              "branch_miss_samples": 0
+            }
+          ],
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Inner loop\u2011condition (i < 24) executed 168 times, also taken 100\u202f% with no mispredictions. The body contains many memory accesses and arithmetic, so keeping the branch is preferable to a branchless version that would execute the body unconditionally.",
+          "llm_confidence": 0.85
+        },
+        {
+          "block": "if.then2",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 26,
+                  "file": "iris_tree.c",
+                  "line": 53
+                },
+                "opcode": "fcmp",
+                "text": "  %cmp3 = fcmp ole double %petal_length, 4.950000e+00, !dbg !53"
+              },
+              {
+                "debug_loc": {
+                  "column": 13,
+                  "file": "iris_tree.c",
+                  "line": 53
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp3, label %if.then4, label %if.end8, !dbg !56"
+              }
+            ],
+            "name": "if.then2"
+          },
+          "branch_id": "predict_iris::if.then2::if.then4::if.end8::",
+          "column": 13,
+          "condition": "  %cmp3 = fcmp ole double %petal_length, 4.950000e+00, !dbg !53",
+          "control_branch_depth": 2,
+          "debug_loc": {
+            "column": 13,
+            "file": "iris_tree.c",
+            "line": 53
+          },
+          "file": "iris_tree.c",
+          "function": "predict_iris",
+          "function_file": "iris_tree.c",
+          "function_guid": 9521253366190436221,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp3, label %if.then4, label %if.end8, !dbg !56",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "iris_tree.c",
+                  "line": 54
+                },
+                "opcode": "fcmp",
+                "text": "  %cmp5 = fcmp ole double %petal_width, 1.650000e+00, !dbg !57"
+              },
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "iris_tree.c",
+                  "line": 54
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp5, label %if.then6, label %if.end7, !dbg !60"
+              }
+            ],
+            "name": "if.then4"
+          },
+          "line": 53,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "if.end",
+          "parent_control_site_id": "9521253366190436221:2",
+          "probe_index": 3,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "iris_tree.c",
+                  "line": 59
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !64"
+              }
+            ],
+            "name": "if.end8"
+          },
+          "site_id": "9521253366190436221:3",
+          "successors": [
+            "if.then4",
+            "if.end8"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x4014d7",
+          "lbr_branch_target_address": "0x401500",
+          "lbr_fallthrough_address": "0x4014d9",
+          "execution_samples": 0,
+          "execution_sample_share": 0.0,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": null,
+          "taken_samples": 0,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": null,
+          "edge_samples": [],
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Cold branch likely corresponding to the fall\u2011through of the outer loop (loop exit). With no dynamic data and a trivial body (just exiting the loop), merging is the default safe choice.",
+          "llm_confidence": 0.7
+        },
+        {
+          "block": "if.then4",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "iris_tree.c",
+                  "line": 54
+                },
+                "opcode": "fcmp",
+                "text": "  %cmp5 = fcmp ole double %petal_width, 1.650000e+00, !dbg !57"
+              },
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "iris_tree.c",
+                  "line": 54
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp5, label %if.then6, label %if.end7, !dbg !60"
+              }
+            ],
+            "name": "if.then4"
+          },
+          "branch_id": "predict_iris::if.then4::if.then6::if.end7::return",
+          "column": 17,
+          "condition": "  %cmp5 = fcmp ole double %petal_width, 1.650000e+00, !dbg !57",
+          "control_branch_depth": 3,
+          "debug_loc": {
+            "column": 17,
+            "file": "iris_tree.c",
+            "line": 54
+          },
+          "file": "iris_tree.c",
+          "function": "predict_iris",
+          "function_file": "iris_tree.c",
+          "function_guid": 9521253366190436221,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp5, label %if.then6, label %if.end7, !dbg !60",
+          "is_diamond": true,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "iris_tree.c",
+                  "line": 55
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !61"
+              }
+            ],
+            "name": "if.then6"
+          },
+          "line": 54,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "return",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "iris_tree.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %retval.0 = phi i32 [ 0, %if.then ], [ 1, %if.then6 ], [ 2, %if.end7 ], [ 2, %if.end8 ], [ 2, %if.end9 ], !dbg !41"
+              },
+              {
+                "debug_loc": {
+                  "column": 1,
+                  "file": "iris_tree.c",
+                  "line": 63
+                },
+                "opcode": "ret",
+                "text": "  ret i32 %retval.0, !dbg !66"
+              }
+            ],
+            "name": "return"
+          },
+          "parent_control_block": "if.then2",
+          "parent_control_site_id": "9521253366190436221:3",
+          "probe_index": 4,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 13,
+                  "file": "iris_tree.c",
+                  "line": 57
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !63"
+              }
+            ],
+            "name": "if.end7"
+          },
+          "site_id": "9521253366190436221:4",
+          "successors": [
+            "if.then6",
+            "if.end7"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x4014ea",
+          "lbr_branch_target_address": "0x4014f6",
+          "lbr_fallthrough_address": "0x4014ec",
+          "execution_samples": 0,
+          "execution_sample_share": 0.0,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": null,
+          "taken_samples": 0,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": null,
+          "edge_samples": [],
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Cold branch probably the inner loop exit. No profiling evidence and the branch only terminates the loop, so a branchless transformation would add unnecessary work.",
+          "llm_confidence": 0.7
+        }
+      ],
+      "name": "predict_iris"
+    }
+  ],
+  "module": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/static/iris_tree.linked.bc",
+  "options": {
+    "mark_all_loads_symbolic": false,
+    "only_in_loops": false,
+    "only_merge_diamond": false,
+    "only_symbolic_branches": false
+  },
+  "benchmark": {
+    "name": "iris_tree",
+    "binary_path": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/static/iris_tree",
+    "toolchain_bin": "/home/hassan/Desktop/LLVM/safe-cfmse/build_cfmse/bin"
+  },
+  "perf_artifacts": {
+    "perf_stat": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/perf/perf-stat.csv",
+    "execution_perf_data": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/perf/execution.perf.data",
+    "execution_perf_script": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/perf/execution.perf.script",
+    "branch_miss_perf_data": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/perf/branch-miss.perf.data",
+    "branch_miss_perf_script": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/perf/branch-miss.perf.script",
+    "branch_address_map": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/profiles/branch-address-map.json",
+    "execution_edge_counts": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/profiles/execution.lbr.json",
+    "branch_miss_edge_counts": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/profiles/branch-miss.lbr.json"
+  },
+  "aggregate_perf_stat_counters": {
+    "cycles": 751622050,
+    "instructions": 3531461449,
+    "branches": 393430203,
+    "branch-misses": 84426
+  },
+  "dynamic_summary": {
+    "mapped_branch_count": 13,
+    "execution_sample_total": 546,
+    "branch_miss_sample_total": 0
+  },
+  "llm_stage": {
+    "status": "completed",
+    "model": "gpt-oss-120b",
+    "branch_count": 13,
+    "merge_count": 11,
+    "unmerge_count": 2,
+    "mean_confidence": 0.7307692307692307,
+    "merge_mean_confidence": 0.7090909090909091,
+    "unmerge_mean_confidence": 0.85
+  }
+}

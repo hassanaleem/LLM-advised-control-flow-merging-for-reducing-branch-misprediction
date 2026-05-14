@@ -1,0 +1,62 @@
+{
+  "branch_count": 5,
+  "decision_summary": {
+    "merge": 4,
+    "unmerge": 1,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "classify",
+      "branch_count": 4,
+      "branches": [
+        {
+          "site_id": "11685191779640699317:1",
+          "branch_id": "classify::entry::if.then::if.else::",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "The branch is taken 100% of the time (taken_ratio_estimate\u202f=\u202f1.0) and its miss rate is only 0.46%, well below the 2% threshold, indicating the hardware predictor already handles it efficiently. The branch body is trivial (stores a constant and returns), so keeping the conditional incurs virtually no cost. Merging would add unnecessary data\u2011flow work.",
+          "llm_confidence": 0.92
+        },
+        {
+          "site_id": "11685191779640699317:2",
+          "branch_id": "classify::if.else::if.then2::if.else3::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Although this branch is also always taken, its miss rate is 7.16%, far above the 2% low\u2011miss threshold, showing frequent mispredictions. Converting to a branchless select avoids those stalls, and the body is simple (store constant). The high miss rate outweighs the bias benefit.",
+          "llm_confidence": 0.85
+        },
+        {
+          "site_id": "11685191779640699317:3",
+          "branch_id": "classify::if.else3::if.then5::if.else6::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "The branch is taken 100% but suffers a 14.07% miss rate, indicating very poor prediction. A branchless implementation eliminates the costly misprediction, and the IR for this case is just a constant store, making the select cheap. The strong misprediction signal justifies merging.",
+          "llm_confidence": 0.9
+        },
+        {
+          "site_id": "11685191779640699317:4",
+          "branch_id": "classify::if.else6::if.then8::if.else9::return",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Even with a 100% taken ratio, the miss rate of 10.18% shows the predictor struggles. The branch body is a single constant store, so a select incurs negligible overhead while removing the misprediction penalty. Hence merging is preferred.",
+          "llm_confidence": 0.85
+        }
+      ]
+    },
+    {
+      "name": "main",
+      "branch_count": 1,
+      "branches": [
+        {
+          "site_id": "15822663052811949562:1",
+          "branch_id": "main::for.cond::for.body::for.end::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "This site has no dynamic samples, making it a cold/unmapped branch. By default we merge such branches because branchless code avoids any future misprediction cost at almost no overhead for this simple pattern. No profiling data contradicts this choice.",
+          "llm_confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

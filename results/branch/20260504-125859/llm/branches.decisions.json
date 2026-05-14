@@ -1,0 +1,94 @@
+{
+  "branch_count": 9,
+  "decision_summary": {
+    "merge": 8,
+    "unmerge": 1,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "classify",
+      "branch_count": 8,
+      "branches": [
+        {
+          "branch_id": "classify::entry::if.then::if.else::if.end",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:1",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "The branch tests the low bit of a pseudo\u2011random value; the sampled miss rate is ~10% on a hot site (\u22483300 executions). Random data makes the predictor ineffective, and a branchless add (e.g., using a mask) would eliminate a costly misprediction with negligible arithmetic overhead.",
+          "llm_confidence": 0.92
+        },
+        {
+          "branch_id": "classify::if.end::if.then4::if.else6::if.end8",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:2",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Same pattern as the first branch but on bit 2; miss rate ~10% on ~3300 executions. Unpredictable bit leads to frequent mispredictions, so converting to a conditional\u2011move or arithmetic selection will save cycles.",
+          "llm_confidence": 0.92
+        },
+        {
+          "branch_id": "classify::if.end8::if.then11::if.else13::if.end15",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:3",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Tests bit 4 of the random state; miss rate ~10% on a hot site. Branchless computation avoids the misprediction penalty while adding only a few cheap integer ops.",
+          "llm_confidence": 0.91
+        },
+        {
+          "branch_id": "classify::if.end15::if.then18::if.else20::if.end22",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:4",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Tests bit 6; miss rate ~10% on ~3200 executions. The branch is essentially random, so a branchless formulation yields a clear performance win.",
+          "llm_confidence": 0.91
+        },
+        {
+          "branch_id": "classify::if.end22::if.then25::if.else27::if.end29",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:5",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Tests bit 8; miss rate ~10% on a hot site. Randomness makes the predictor miss often; branchless arithmetic is cheaper than the misprediction cost.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "classify::if.end29::if.then32::if.else34::if.end36",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:6",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Tests bit 10; miss rate ~9.7% on ~3000 executions. The branch is unpredictable and costly; a branchless version (mask\u2011based add) will improve throughput.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "classify::if.end36::if.then39::if.else41::if.end43",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:7",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Tests bit 12; miss rate ~9.8% on ~2900 executions. High misprediction frequency on a hot branch justifies removing the branch.",
+          "llm_confidence": 0.89
+        },
+        {
+          "branch_id": "classify::if.end43::if.then46::if.else48::if.end50",
+          "merge": "merge",
+          "original_site_id": "11685191779640699317:8",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Tests bit 14; miss rate ~9.7% on ~2750 executions. Random bit pattern leads to frequent mispredictions; branchless arithmetic is cheap relative to the penalty.",
+          "llm_confidence": 0.89
+        }
+      ]
+    },
+    {
+      "name": "main",
+      "branch_count": 1,
+      "branches": [
+        {
+          "branch_id": "main::for.cond::for.body::for.end::",
+          "merge": "unmerge",
+          "site_id": "15822663052811949562:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "This is the loop\u2011exit branch of the 100\u202fM\u2011iteration for\u2011loop. It is taken 99\u202f999\u202f999 times and fall\u2011through once, so it is highly predictable; the cost of a misprediction is negligible compared to the work inside the loop, making a branchless rewrite unnecessary.",
+          "llm_confidence": 0.78
+        }
+      ]
+    }
+  ]
+}

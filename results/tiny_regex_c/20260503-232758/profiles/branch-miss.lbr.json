@@ -1,0 +1,35 @@
+{
+  "edge_count": 6,
+  "edges": [
+    {
+      "source_address": "0x40121c",
+      "target_address": "0x401681",
+      "samples": 3
+    },
+    {
+      "source_address": "0x4019d4",
+      "target_address": "0x401859",
+      "samples": 2
+    },
+    {
+      "source_address": "0x401c05",
+      "target_address": "0x401c28",
+      "samples": 5
+    },
+    {
+      "source_address": "0x401c63",
+      "target_address": "0x401ca5",
+      "samples": 1
+    },
+    {
+      "source_address": "0x401e3a",
+      "target_address": "0x401e49",
+      "samples": 1
+    },
+    {
+      "source_address": "0x401f99",
+      "target_address": "0x401fc6",
+      "samples": 1
+    }
+  ]
+}

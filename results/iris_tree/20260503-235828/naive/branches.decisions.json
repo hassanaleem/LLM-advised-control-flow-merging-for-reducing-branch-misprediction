@@ -1,0 +1,106 @@
+{
+  "branch_count": 13,
+  "decision_summary": {
+    "merge": 13,
+    "unmerge": 0,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "parse_repeat_count",
+      "branch_count": 6,
+      "branches": [
+        {
+          "branch_id": "parse_repeat_count::entry::if.then::lor.lhs.false::",
+          "merge": "merge",
+          "original_site_id": "15136592738946558935:1",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "parse_repeat_count::lor.lhs.false::if.then::if.end::",
+          "merge": "merge",
+          "original_site_id": "15136592738946558935:2",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "parse_repeat_count::if.end::if.then18::lor.lhs.false8::",
+          "merge": "merge",
+          "original_site_id": "15136592738946558935:3",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "parse_repeat_count::lor.lhs.false8::if.then18::lor.lhs.false11::",
+          "merge": "merge",
+          "original_site_id": "15136592738946558935:4",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "parse_repeat_count::lor.lhs.false11::if.then18::lor.lhs.false15::",
+          "merge": "merge",
+          "original_site_id": "15136592738946558935:5",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "parse_repeat_count::lor.lhs.false15::if.then18::if.end20::",
+          "merge": "merge",
+          "original_site_id": "15136592738946558935:6",
+          "decision_source": "naive_all_merge"
+        }
+      ]
+    },
+    {
+      "name": "run_iris_dataset",
+      "branch_count": 3,
+      "branches": [
+        {
+          "branch_id": "run_iris_dataset::for.cond::for.body::for.end16::",
+          "merge": "merge",
+          "original_site_id": "6266753254776033877:1",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "run_iris_dataset::for.cond1::for.body3::for.end::",
+          "merge": "merge",
+          "original_site_id": "6266753254776033877:2",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "run_iris_dataset::for.body3::if.then::if.end::",
+          "merge": "merge",
+          "original_site_id": "6266753254776033877:3",
+          "decision_source": "naive_all_merge"
+        }
+      ]
+    },
+    {
+      "name": "predict_iris",
+      "branch_count": 4,
+      "branches": [
+        {
+          "branch_id": "predict_iris::entry::if.then::if.end::",
+          "merge": "merge",
+          "original_site_id": "9521253366190436221:1",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "predict_iris::if.end::if.then2::if.end9::",
+          "merge": "merge",
+          "original_site_id": "9521253366190436221:2",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "predict_iris::if.then2::if.then4::if.end8::",
+          "merge": "merge",
+          "original_site_id": "9521253366190436221:3",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "predict_iris::if.then4::if.then6::if.end7::return",
+          "merge": "merge",
+          "original_site_id": "9521253366190436221:4",
+          "decision_source": "naive_all_merge"
+        }
+      ]
+    }
+  ]
+}

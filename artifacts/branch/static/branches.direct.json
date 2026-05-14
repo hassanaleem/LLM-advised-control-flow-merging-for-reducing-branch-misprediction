@@ -1,0 +1,137 @@
+{
+  "branch_count": 1,
+  "functions": [
+    {
+      "branch_count": 1,
+      "branches": [
+        {
+          "block": "entry",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 9
+                },
+                "opcode": "icmp",
+                "text": "  %cmp = icmp slt i32 %x, 200, !dbg !18"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 9
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp, label %if.then, label %if.else, !dbg !20"
+              }
+            ],
+            "name": "entry"
+          },
+          "branch_id": "classify::entry::if.then::if.else::if.end",
+          "column": 9,
+          "condition": "  %cmp = icmp slt i32 %x, 200, !dbg !18",
+          "control_branch_depth": 0,
+          "debug_loc": {
+            "column": 9,
+            "file": "branch.c",
+            "line": 9
+          },
+          "file": "branch.c",
+          "function": "classify",
+          "function_file": "branch.c",
+          "function_guid": 11685191779640699317,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp, label %if.then, label %if.else, !dbg !20",
+          "is_diamond": true,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 10
+                },
+                "opcode": "br",
+                "text": "  br label %if.end, !dbg !21"
+              }
+            ],
+            "name": "if.then"
+          },
+          "line": 9,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "if.end",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %returnVal.0 = phi i32 [ 1, %if.then ], [ 5, %if.else ], !dbg !22"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "branch.c",
+                  "line": 14
+                },
+                "opcode": "ret",
+                "text": "  ret i32 %returnVal.0, !dbg !23"
+              }
+            ],
+            "name": "if.end"
+          },
+          "parent_control_block": null,
+          "parent_control_site_id": null,
+          "probe_index": 1,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": null,
+                "opcode": "br",
+                "text": "  br label %if.end"
+              }
+            ],
+            "name": "if.else"
+          },
+          "site_id": "11685191779640699317:1",
+          "successors": [
+            "if.then",
+            "if.else"
+          ]
+        }
+      ],
+      "name": "classify"
+    }
+  ],
+  "module": "/home/hassan/Desktop/systems-proj/artifacts/branch/static/branch.linked.bc",
+  "options": {
+    "mark_all_loads_symbolic": false,
+    "only_in_loops": false,
+    "only_merge_diamond": true,
+    "only_symbolic_branches": false
+  }
+}

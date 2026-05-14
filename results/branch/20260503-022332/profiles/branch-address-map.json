@@ -1,0 +1,55 @@
+{
+  "mapped_branch_count": 5,
+  "branches": [
+    {
+      "site_id": "11685191779640699317:1",
+      "function": "classify",
+      "file": "branch.c",
+      "line": 8,
+      "column": 9,
+      "source_address": "0x40115d",
+      "branch_target_address": "0x401169",
+      "fallthrough_address": "0x40115f"
+    },
+    {
+      "site_id": "11685191779640699317:2",
+      "function": "classify",
+      "file": "branch.c",
+      "line": 10,
+      "column": 14,
+      "source_address": "0x401171",
+      "branch_target_address": "0x40117d",
+      "fallthrough_address": "0x401173"
+    },
+    {
+      "site_id": "11685191779640699317:3",
+      "function": "classify",
+      "file": "branch.c",
+      "line": 12,
+      "column": 14,
+      "source_address": "0x401185",
+      "branch_target_address": "0x401191",
+      "fallthrough_address": "0x401187"
+    },
+    {
+      "site_id": "11685191779640699317:4",
+      "function": "classify",
+      "file": "branch.c",
+      "line": 14,
+      "column": 14,
+      "source_address": "0x401199",
+      "branch_target_address": "0x4011a5",
+      "fallthrough_address": "0x40119b"
+    },
+    {
+      "site_id": "15822663052811949562:1",
+      "function": "main",
+      "file": "branch.c",
+      "line": 26,
+      "column": 5,
+      "source_address": "0x4011ee",
+      "branch_target_address": "0x401222",
+      "fallthrough_address": "0x4011f0"
+    }
+  ]
+}

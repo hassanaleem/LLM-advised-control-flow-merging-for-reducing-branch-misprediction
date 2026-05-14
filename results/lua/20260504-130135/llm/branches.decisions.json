@@ -1,0 +1,276 @@
+{
+  "branch_count": 31,
+  "decision_summary": {
+    "merge": 7,
+    "unmerge": 24,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "build_program",
+      "branch_count": 1,
+      "branches": [
+        {
+          "branch_id": "build_program::for.cond::for.body::for.end::",
+          "merge": "unmerge",
+          "site_id": "13569171202232665142:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Loop condition in build_program has zero execution samples; it is cold and provides no evidence of misprediction.",
+          "llm_confidence": 0.9
+        }
+      ]
+    },
+    {
+      "name": "run_program",
+      "branch_count": 2,
+      "branches": [
+        {
+          "branch_id": "run_program::for.cond::for.body::for.end6::",
+          "merge": "unmerge",
+          "site_id": "6865546930027403228:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Outer loop in run_program is unmapped with no samples; the branch is cold and unlikely to affect performance.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "run_program::for.cond1::for.body3::for.end::",
+          "merge": "unmerge",
+          "site_id": "6865546930027403228:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Inner loop condition is hot but sampled as always taken with miss_rate 0; the branch is highly predictable and cheap to keep.",
+          "llm_confidence": 0.85
+        }
+      ]
+    },
+    {
+      "name": "dispatch",
+      "branch_count": 28,
+      "branches": [
+        {
+          "branch_id": "dispatch::entry::if.then::if.else::",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:1",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "First opcode check (OP_LOAD) is hot (4198 samples) and part of a long if\u2011else chain that shows high misprediction elsewhere; making it branchless can reduce overall chain cost.",
+          "llm_confidence": 0.7
+        },
+        {
+          "branch_id": "dispatch::if.else::if.then7::if.else13::",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:2",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Second opcode check (OP_MOV) is similarly hot (4085 samples) and suffers from the same chain\u2011prediction issues; branchless form is likely beneficial.",
+          "llm_confidence": 0.7
+        },
+        {
+          "branch_id": "dispatch::if.else13::if.then18::if.else27::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_ADD branch has a very low miss_rate (0.08%) despite being hot; predictor already handles it well, so branchless conversion offers little gain.",
+          "llm_confidence": 0.6
+        },
+        {
+          "branch_id": "dispatch::if.else27::if.then32::if.else42::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:4",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_SUB branch shows 0% miss_rate with many samples; it is well\u2011predicted and not a strong MERGE candidate.",
+          "llm_confidence": 0.6
+        },
+        {
+          "branch_id": "dispatch::if.else42::if.then47::if.else57::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:5",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_MUL branch also has 0% miss_rate and high sample count, indicating good predictability.",
+          "llm_confidence": 0.6
+        },
+        {
+          "branch_id": "dispatch::if.else57::if.then62::if.else75::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:6",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Opcode test for OP_DIV is hot but shows 0% miss_rate; the predictor likely learns the rare\u2011taken pattern, so branchless form is not needed.",
+          "llm_confidence": 0.6
+        },
+        {
+          "branch_id": "dispatch::if.then62::cond.true::cond.false::cond.end",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:7",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Zero\u2011check inside OP_DIV has miss_rate 6.45% (>5%) on 31 samples, a strong signal that misprediction hurts; branchless handling would help.",
+          "llm_confidence": 0.85
+        },
+        {
+          "branch_id": "dispatch::if.else75::if.then80::if.else98::",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:8",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "OP_MOD opcode test is hot (3025 samples) with miss_rate 3.0% (2\u20115% range); reducing mispredictions here is worthwhile.",
+          "llm_confidence": 0.75
+        },
+        {
+          "branch_id": "dispatch::if.then80::cond.true85::cond.false92::cond.end93",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:9",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Divisor\u2011zero check for MOD has only 37 samples; despite a 2.7% miss_rate, the low execution frequency makes branchless conversion unattractive.",
+          "llm_confidence": 0.55
+        },
+        {
+          "branch_id": "dispatch::if.else98::if.then103::if.else113::",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:10",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "OP_AND branch is hot (2815 samples) with miss_rate 8.95% (>5%); strong evidence that branchless form would improve performance.",
+          "llm_confidence": 0.85
+        },
+        {
+          "branch_id": "dispatch::if.else113::if.then118::if.else128::",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:11",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "OP_OR branch shows 12.8% miss_rate on 2684 samples, a clear candidate for branchless conversion.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "dispatch::if.else128::if.then133::if.else143::",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:12",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "OP_XOR branch has 6.35% miss_rate with 2346 samples; misprediction cost is significant.",
+          "llm_confidence": 0.85
+        },
+        {
+          "branch_id": "dispatch::if.else143::if.then148::if.else159::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:13",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_SHL branch miss_rate 0.78% (<2%) despite being hot; predictor handles it well, so no need to merge.",
+          "llm_confidence": 0.7
+        },
+        {
+          "branch_id": "dispatch::if.else159::if.then164::if.else175::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:14",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_SHR branch miss_rate 1.04% (<2%); well\u2011predicted and not worth making branchless.",
+          "llm_confidence": 0.7
+        },
+        {
+          "branch_id": "dispatch::if.else175::if.then180::if.else193::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:15",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_LT branch miss_rate 0.83% (<2%); predictor accuracy is high.",
+          "llm_confidence": 0.7
+        },
+        {
+          "branch_id": "dispatch::if.else193::if.then198::if.else211::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:16",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_LE branch miss_rate 1.03% (<2%); branch is predictable.",
+          "llm_confidence": 0.7
+        },
+        {
+          "branch_id": "dispatch::if.else211::if.then216::if.else229::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:17",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_EQ branch shows 0% miss_rate on many samples; no benefit from merging.",
+          "llm_confidence": 0.8
+        },
+        {
+          "branch_id": "dispatch::if.else229::if.then234::if.else247::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:18",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_NE branch miss_rate 1.60% (<2%); predictor performs adequately.",
+          "llm_confidence": 0.7
+        },
+        {
+          "branch_id": "dispatch::if.else247::if.then252::if.else261::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:19",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_NOT branch miss_rate 1.17% (<2%); well\u2011predicted.",
+          "llm_confidence": 0.7
+        },
+        {
+          "branch_id": "dispatch::if.else261::if.then266::if.else274::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:20",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_NEG branch miss_rate 0.72% (<2%); no strong merge signal.",
+          "llm_confidence": 0.7
+        },
+        {
+          "branch_id": "dispatch::if.else274::if.then279::if.else299::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:21",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_ABS branch miss_rate 0.65% (<2%); predictor accuracy is sufficient.",
+          "llm_confidence": 0.7
+        },
+        {
+          "branch_id": "dispatch::if.then279::cond.true285::cond.false290::cond.end294",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:22",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Ternary inside OP_ABS has 0% miss_rate on 200 samples; branch is predictable and cheap.",
+          "llm_confidence": 0.8
+        },
+        {
+          "branch_id": "dispatch::if.else299::if.then304::if.else326::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:23",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_MIN branch miss_rate 0.71% (<2%); well\u2011predicted.",
+          "llm_confidence": 0.7
+        },
+        {
+          "branch_id": "dispatch::if.then304::cond.true313::cond.false317::cond.end321",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:24",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Ternary inside OP_MIN miss_rate 0.64% (<2%); low misprediction cost.",
+          "llm_confidence": 0.7
+        },
+        {
+          "branch_id": "dispatch::if.else326::if.then331::if.else353::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:25",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_MAX branch miss_rate 0.37% (<2%); predictor handles it well.",
+          "llm_confidence": 0.7
+        },
+        {
+          "branch_id": "dispatch::if.then331::cond.true340::cond.false344::cond.end348",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:26",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Ternary inside OP_MAX shows 0% miss_rate; no benefit from merging.",
+          "llm_confidence": 0.8
+        },
+        {
+          "branch_id": "dispatch::if.else353::if.then358::if.else366::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:27",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_INC branch miss_rate 0% on many samples; already predictable.",
+          "llm_confidence": 0.8
+        },
+        {
+          "branch_id": "dispatch::if.else366::if.then371::replicated.bb::if.end",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:28",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "OP_DEC branch miss_rate 0.76% (<2%); low misprediction impact.",
+          "llm_confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

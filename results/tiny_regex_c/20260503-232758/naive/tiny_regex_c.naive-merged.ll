@@ -1,0 +1,2987 @@
+; ModuleID = '/home/hassan/Desktop/systems-proj/artifacts/tiny_regex_c/naive/tiny_regex_c.naive-merged.bc'
+source_filename = "llvm-link"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-unknown-linux-gnu"
+
+%struct.regex_t = type { i8, %union.anon }
+%union.anon = type { i8* }
+%struct.RegexCase = type { i8*, i8*, i8* }
+
+@re_compile.re_compiled = internal global [30 x %struct.regex_t] zeroinitializer, align 16, !dbg !0
+@re_compile.ccl_buf = internal global [40 x i8] zeroinitializer, align 16, !dbg !63
+@.str = private unnamed_addr constant [7 x i8] c"UNUSED\00", align 1
+@.str.1 = private unnamed_addr constant [4 x i8] c"DOT\00", align 1
+@.str.2 = private unnamed_addr constant [6 x i8] c"BEGIN\00", align 1
+@.str.3 = private unnamed_addr constant [4 x i8] c"END\00", align 1
+@.str.4 = private unnamed_addr constant [13 x i8] c"QUESTIONMARK\00", align 1
+@.str.5 = private unnamed_addr constant [5 x i8] c"STAR\00", align 1
+@.str.6 = private unnamed_addr constant [5 x i8] c"PLUS\00", align 1
+@.str.7 = private unnamed_addr constant [5 x i8] c"CHAR\00", align 1
+@.str.8 = private unnamed_addr constant [11 x i8] c"CHAR_CLASS\00", align 1
+@.str.9 = private unnamed_addr constant [15 x i8] c"INV_CHAR_CLASS\00", align 1
+@.str.10 = private unnamed_addr constant [6 x i8] c"DIGIT\00", align 1
+@.str.11 = private unnamed_addr constant [10 x i8] c"NOT_DIGIT\00", align 1
+@.str.12 = private unnamed_addr constant [6 x i8] c"ALPHA\00", align 1
+@.str.13 = private unnamed_addr constant [10 x i8] c"NOT_ALPHA\00", align 1
+@.str.14 = private unnamed_addr constant [11 x i8] c"WHITESPACE\00", align 1
+@.str.15 = private unnamed_addr constant [15 x i8] c"NOT_WHITESPACE\00", align 1
+@.str.16 = private unnamed_addr constant [7 x i8] c"BRANCH\00", align 1
+@__const.re_print.types = private unnamed_addr constant [17 x i8*] [i8* getelementptr inbounds ([7 x i8], [7 x i8]* @.str, i32 0, i32 0), i8* getelementptr inbounds ([4 x i8], [4 x i8]* @.str.1, i32 0, i32 0), i8* getelementptr inbounds ([6 x i8], [6 x i8]* @.str.2, i32 0, i32 0), i8* getelementptr inbounds ([4 x i8], [4 x i8]* @.str.3, i32 0, i32 0), i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.4, i32 0, i32 0), i8* getelementptr inbounds ([5 x i8], [5 x i8]* @.str.5, i32 0, i32 0), i8* getelementptr inbounds ([5 x i8], [5 x i8]* @.str.6, i32 0, i32 0), i8* getelementptr inbounds ([5 x i8], [5 x i8]* @.str.7, i32 0, i32 0), i8* getelementptr inbounds ([11 x i8], [11 x i8]* @.str.8, i32 0, i32 0), i8* getelementptr inbounds ([15 x i8], [15 x i8]* @.str.9, i32 0, i32 0), i8* getelementptr inbounds ([6 x i8], [6 x i8]* @.str.10, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.11, i32 0, i32 0), i8* getelementptr inbounds ([6 x i8], [6 x i8]* @.str.12, i32 0, i32 0), i8* getelementptr inbounds ([10 x i8], [10 x i8]* @.str.13, i32 0, i32 0), i8* getelementptr inbounds ([11 x i8], [11 x i8]* @.str.14, i32 0, i32 0), i8* getelementptr inbounds ([15 x i8], [15 x i8]* @.str.15, i32 0, i32 0), i8* getelementptr inbounds ([7 x i8], [7 x i8]* @.str.16, i32 0, i32 0)], align 16
+@.str.17 = private unnamed_addr constant [9 x i8] c"type: %s\00", align 1
+@.str.18 = private unnamed_addr constant [3 x i8] c" [\00", align 1
+@.str.19 = private unnamed_addr constant [3 x i8] c"%c\00", align 1
+@.str.20 = private unnamed_addr constant [2 x i8] c"]\00", align 1
+@.str.21 = private unnamed_addr constant [6 x i8] c" '%c'\00", align 1
+@.str.22 = private unnamed_addr constant [2 x i8] c"\0A\00", align 1
+@k_cases = internal constant [8 x %struct.RegexCase] [%struct.RegexCase { i8* getelementptr inbounds ([19 x i8], [19 x i8]* @.str.1.24, i32 0, i32 0), i8* getelementptr inbounds ([8 x i8], [8 x i8]* @.str.2.25, i32 0, i32 0), i8* getelementptr inbounds ([8 x i8], [8 x i8]* @.str.3.26, i32 0, i32 0) }, %struct.RegexCase { i8* getelementptr inbounds ([12 x i8], [12 x i8]* @.str.4.27, i32 0, i32 0), i8* getelementptr inbounds ([8 x i8], [8 x i8]* @.str.5.28, i32 0, i32 0), i8* getelementptr inbounds ([9 x i8], [9 x i8]* @.str.6.29, i32 0, i32 0) }, %struct.RegexCase { i8* getelementptr inbounds ([27 x i8], [27 x i8]* @.str.7.30, i32 0, i32 0), i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.8.31, i32 0, i32 0), i8* getelementptr inbounds ([13 x i8], [13 x i8]* @.str.9.32, i32 0, i32 0) }, %struct.RegexCase { i8* getelementptr inbounds ([17 x i8], [17 x i8]* @.str.10.33, i32 0, i32 0), i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.11.34, i32 0, i32 0), i8* getelementptr inbounds ([12 x i8], [12 x i8]* @.str.12.35, i32 0, i32 0) }, %struct.RegexCase { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.13.36, i32 0, i32 0), i8* getelementptr inbounds ([19 x i8], [19 x i8]* @.str.14.37, i32 0, i32 0), i8* getelementptr inbounds ([17 x i8], [17 x i8]* @.str.15.38, i32 0, i32 0) }, %struct.RegexCase { i8* getelementptr inbounds ([11 x i8], [11 x i8]* @.str.16.39, i32 0, i32 0), i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.17.40, i32 0, i32 0), i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.18.41, i32 0, i32 0) }, %struct.RegexCase { i8* getelementptr inbounds ([26 x i8], [26 x i8]* @.str.19.42, i32 0, i32 0), i8* getelementptr inbounds ([9 x i8], [9 x i8]* @.str.20.43, i32 0, i32 0), i8* getelementptr inbounds ([8 x i8], [8 x i8]* @.str.21.44, i32 0, i32 0) }, %struct.RegexCase { i8* getelementptr inbounds ([21 x i8], [21 x i8]* @.str.22.45, i32 0, i32 0), i8* getelementptr inbounds ([14 x i8], [14 x i8]* @.str.23.46, i32 0, i32 0), i8* getelementptr inbounds ([17 x i8], [17 x i8]* @.str.24, i32 0, i32 0) }], align 16, !dbg !73
+@.str.23 = private unnamed_addr constant [6 x i8] c"%llu\0A\00", align 1
+@.str.1.24 = private unnamed_addr constant [19 x i8] c"^[a-z]+[0-9][0-9]$\00", align 1
+@.str.2.25 = private unnamed_addr constant [8 x i8] c"order42\00", align 1
+@.str.3.26 = private unnamed_addr constant [8 x i8] c"order4x\00", align 1
+@.str.4.27 = private unnamed_addr constant [12 x i8] c"^ERR[0-9]+$\00", align 1
+@.str.5.28 = private unnamed_addr constant [8 x i8] c"ERR4096\00", align 1
+@.str.6.29 = private unnamed_addr constant [9 x i8] c"WARN4096\00", align 1
+@.str.7.30 = private unnamed_addr constant [27 x i8] c"^[A-Z][a-z]+\\s[A-Z][a-z]+$\00", align 1
+@.str.8.31 = private unnamed_addr constant [13 x i8] c"Ada Lovelace\00", align 1
+@.str.9.32 = private unnamed_addr constant [13 x i8] c"ada Lovelace\00", align 1
+@.str.10.33 = private unnamed_addr constant [17 x i8] c"^item-[a-f0-9]+$\00", align 1
+@.str.11.34 = private unnamed_addr constant [14 x i8] c"item-deadbeef\00", align 1
+@.str.12.35 = private unnamed_addr constant [12 x i8] c"item-xyz123\00", align 1
+@.str.13.36 = private unnamed_addr constant [26 x i8] c"^https?://[a-z]+\\.[a-z]+$\00", align 1
+@.str.14.37 = private unnamed_addr constant [19 x i8] c"https://tiny.regex\00", align 1
+@.str.15.38 = private unnamed_addr constant [17 x i8] c"ftp://tiny.regex\00", align 1
+@.str.16.39 = private unnamed_addr constant [11 x i8] c"^user_\\w+$\00", align 1
+@.str.17.40 = private unnamed_addr constant [14 x i8] c"user_alpha_17\00", align 1
+@.str.18.41 = private unnamed_addr constant [14 x i8] c"user-alpha-17\00", align 1
+@.str.19.42 = private unnamed_addr constant [26 x i8] c"^v[0-9]+\\.[0-9]+\\.[0-9]+$\00", align 1
+@.str.20.43 = private unnamed_addr constant [9 x i8] c"v12.4.19\00", align 1
+@.str.21.44 = private unnamed_addr constant [8 x i8] c"v12.4.x\00", align 1
+@.str.22.45 = private unnamed_addr constant [21 x i8] c"^[^,]+,[^,]+,[0-9]+$\00", align 1
+@.str.23.46 = private unnamed_addr constant [14 x i8] c"alpha,beta,17\00", align 1
+@.str.24 = private unnamed_addr constant [17 x i8] c"alpha,beta,gamma\00", align 1
+@.str.25 = private unnamed_addr constant [19 x i8] c"TINY_REGEX_REPEATS\00", align 1
+@cfmse.dci_gv = private global [8 x i8] zeroinitializer
+
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @re_match(i8* %pattern, i8* %text, i32* %matchlength) #0 !dbg !108 {
+entry:
+  call void @llvm.dbg.value(metadata i8* %pattern, metadata !112, metadata !DIExpression()), !dbg !113, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i8* %text, metadata !116, metadata !DIExpression()), !dbg !113, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32* %matchlength, metadata !117, metadata !DIExpression()), !dbg !113, !sourceFile !114, !mergedLineNum !115
+  %call = call %struct.regex_t* @re_compile(i8* %pattern), !dbg !118, !sourceFile !114, !mergedLineNum !119
+  %call1 = call i32 @re_matchp(%struct.regex_t* %call, i8* %text, i32* %matchlength), !dbg !120, !sourceFile !114, !mergedLineNum !119
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  ret i32 %call1, !dbg !121, !sourceFile !114, !mergedLineNum !119
+}
+
+; Function Attrs: nofree nosync nounwind readnone speculatable willreturn
+declare void @llvm.dbg.declare(metadata, metadata, metadata) #1
+
+; Function Attrs: noinline nounwind uwtable
+define dso_local %struct.regex_t* @re_compile(i8* %pattern) #0 !dbg !2 {
+entry:
+  call void @llvm.dbg.value(metadata i8* %pattern, metadata !122, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 1, metadata !124, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 0, metadata !125, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 0, metadata !126, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  br label %while.cond, !dbg !127, !sourceFile !114, !mergedLineNum !128
+
+while.cond:                                       ; preds = %if.end171, %entry
+  %i.0 = phi i32 [ 0, %entry ], [ %add172, %if.end171 ], !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %ccl_bufidx.0 = phi i32 [ 1, %entry ], [ %ccl_bufidx.3, %if.end171 ], !dbg !129, !sourceFile !114, !mergedLineNum !130
+  %j.0 = phi i32 [ 0, %entry ], [ %add173, %if.end171 ], !dbg !123, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 %j.0, metadata !126, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 %ccl_bufidx.0, metadata !124, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 %i.0, metadata !125, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %idxprom = sext i32 %i.0 to i64, !dbg !131, !sourceFile !114, !mergedLineNum !128
+  %arrayidx = getelementptr inbounds i8, i8* %pattern, i64 %idxprom, !dbg !131, !sourceFile !114, !mergedLineNum !128
+  %0 = load i8, i8* %arrayidx, align 1, !dbg !131, !sourceFile !114, !mergedLineNum !128
+  %conv = sext i8 %0 to i32, !dbg !131, !sourceFile !114, !mergedLineNum !128
+  %cmp = icmp ne i32 %conv, 0, !dbg !132, !sourceFile !114, !mergedLineNum !128
+  %1 = add nsw i32 %j.0, 1, !dbg !133, !sourceFile !114, !mergedLineNum !134
+  %2 = icmp slt i32 %1, 30, !dbg !135, !sourceFile !114, !mergedLineNum !134
+  %moved.sel = select i1 %cmp, i1 %2, i1 false, !dbg !123
+  br label %land.end
+
+land.end:                                         ; preds = %while.cond
+  br i1 %moved.sel, label %while.body, label %while.end174, !dbg !127, !sourceFile !114, !mergedLineNum !128
+
+while.body:                                       ; preds = %land.end
+  %idxprom4 = sext i32 %i.0 to i64, !dbg !136, !sourceFile !114, !mergedLineNum !138
+  %arrayidx5 = getelementptr inbounds i8, i8* %pattern, i64 %idxprom4, !dbg !136, !sourceFile !114, !mergedLineNum !138
+  %3 = load i8, i8* %arrayidx5, align 1, !dbg !136, !sourceFile !114, !mergedLineNum !138
+  call void @llvm.dbg.value(metadata i8 %3, metadata !139, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %conv6 = sext i8 %3 to i32, !dbg !140, !sourceFile !114, !mergedLineNum !141
+  switch i32 %conv6, label %sw.default156 [
+    i32 94, label %sw.bb
+    i32 36, label %sw.bb9
+    i32 46, label %sw.bb13
+    i32 42, label %sw.bb17
+    i32 43, label %sw.bb21
+    i32 63, label %sw.bb25
+    i32 92, label %sw.bb29
+    i32 91, label %sw.bb71
+  ], !dbg !142, !sourceFile !114, !mergedLineNum !141
+
+sw.bb:                                            ; preds = %while.body
+  %idxprom7 = sext i32 %j.0 to i64, !dbg !143, !sourceFile !114, !mergedLineNum !146
+  %arrayidx8 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom7, !dbg !143, !sourceFile !114, !mergedLineNum !146
+  %type = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx8, i32 0, i32 0, !dbg !147, !sourceFile !114, !mergedLineNum !146
+  store i8 2, i8* %type, align 16, !dbg !148, !sourceFile !114, !mergedLineNum !146
+  br label %sw.epilog164, !dbg !149, !sourceFile !114, !mergedLineNum !146
+
+sw.bb9:                                           ; preds = %while.body
+  %idxprom10 = sext i32 %j.0 to i64, !dbg !150, !sourceFile !114, !mergedLineNum !152
+  %arrayidx11 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom10, !dbg !150, !sourceFile !114, !mergedLineNum !152
+  %type12 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx11, i32 0, i32 0, !dbg !153, !sourceFile !114, !mergedLineNum !152
+  store i8 3, i8* %type12, align 16, !dbg !154, !sourceFile !114, !mergedLineNum !152
+  br label %sw.epilog164, !dbg !155, !sourceFile !114, !mergedLineNum !152
+
+sw.bb13:                                          ; preds = %while.body
+  %idxprom14 = sext i32 %j.0 to i64, !dbg !156, !sourceFile !114, !mergedLineNum !158
+  %arrayidx15 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom14, !dbg !156, !sourceFile !114, !mergedLineNum !158
+  %type16 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx15, i32 0, i32 0, !dbg !159, !sourceFile !114, !mergedLineNum !158
+  store i8 1, i8* %type16, align 16, !dbg !160, !sourceFile !114, !mergedLineNum !158
+  br label %sw.epilog164, !dbg !161, !sourceFile !114, !mergedLineNum !158
+
+sw.bb17:                                          ; preds = %while.body
+  %idxprom18 = sext i32 %j.0 to i64, !dbg !162, !sourceFile !114, !mergedLineNum !164
+  %arrayidx19 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom18, !dbg !162, !sourceFile !114, !mergedLineNum !164
+  %type20 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx19, i32 0, i32 0, !dbg !165, !sourceFile !114, !mergedLineNum !164
+  store i8 5, i8* %type20, align 16, !dbg !166, !sourceFile !114, !mergedLineNum !164
+  br label %sw.epilog164, !dbg !167, !sourceFile !114, !mergedLineNum !164
+
+sw.bb21:                                          ; preds = %while.body
+  %idxprom22 = sext i32 %j.0 to i64, !dbg !168, !sourceFile !114, !mergedLineNum !170
+  %arrayidx23 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom22, !dbg !168, !sourceFile !114, !mergedLineNum !170
+  %type24 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx23, i32 0, i32 0, !dbg !171, !sourceFile !114, !mergedLineNum !170
+  store i8 6, i8* %type24, align 16, !dbg !172, !sourceFile !114, !mergedLineNum !170
+  br label %sw.epilog164, !dbg !173, !sourceFile !114, !mergedLineNum !170
+
+sw.bb25:                                          ; preds = %while.body
+  %idxprom26 = sext i32 %j.0 to i64, !dbg !174, !sourceFile !114, !mergedLineNum !176
+  %arrayidx27 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom26, !dbg !174, !sourceFile !114, !mergedLineNum !176
+  %type28 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx27, i32 0, i32 0, !dbg !177, !sourceFile !114, !mergedLineNum !176
+  store i8 4, i8* %type28, align 16, !dbg !178, !sourceFile !114, !mergedLineNum !176
+  br label %sw.epilog164, !dbg !179, !sourceFile !114, !mergedLineNum !176
+
+sw.bb29:                                          ; preds = %while.body
+  %add30 = add nsw i32 %i.0, 1, !dbg !180, !sourceFile !114, !mergedLineNum !183
+  %idxprom31 = sext i32 %add30 to i64, !dbg !184, !sourceFile !114, !mergedLineNum !183
+  %arrayidx32 = getelementptr inbounds i8, i8* %pattern, i64 %idxprom31, !dbg !184, !sourceFile !114, !mergedLineNum !183
+  %4 = load i8, i8* %arrayidx32, align 1, !dbg !184, !sourceFile !114, !mergedLineNum !183
+  %conv33 = sext i8 %4 to i32, !dbg !184, !sourceFile !114, !mergedLineNum !183
+  %cmp34 = icmp ne i32 %conv33, 0, !dbg !185, !sourceFile !114, !mergedLineNum !183
+  br i1 %cmp34, label %if.then, label %if.end, !dbg !186, !sourceFile !114, !mergedLineNum !183
+
+if.then:                                          ; preds = %sw.bb29
+  %add36 = add nsw i32 %i.0, 1, !dbg !187, !sourceFile !114, !mergedLineNum !189
+  call void @llvm.dbg.value(metadata i32 %add36, metadata !125, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %idxprom37 = sext i32 %add36 to i64, !dbg !190, !sourceFile !114, !mergedLineNum !191
+  %arrayidx38 = getelementptr inbounds i8, i8* %pattern, i64 %idxprom37, !dbg !190, !sourceFile !114, !mergedLineNum !191
+  %5 = load i8, i8* %arrayidx38, align 1, !dbg !190, !sourceFile !114, !mergedLineNum !191
+  %conv39 = sext i8 %5 to i32, !dbg !190, !sourceFile !114, !mergedLineNum !191
+  switch i32 %conv39, label %sw.default [
+    i32 100, label %sw.bb40
+    i32 68, label %sw.bb44
+    i32 119, label %sw.bb48
+    i32 87, label %sw.bb52
+    i32 115, label %sw.bb56
+    i32 83, label %sw.bb60
+  ], !dbg !192, !sourceFile !114, !mergedLineNum !191
+
+sw.bb40:                                          ; preds = %if.then
+  %idxprom41 = sext i32 %j.0 to i64, !dbg !193, !sourceFile !114, !mergedLineNum !196
+  %arrayidx42 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom41, !dbg !193, !sourceFile !114, !mergedLineNum !196
+  %type43 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx42, i32 0, i32 0, !dbg !197, !sourceFile !114, !mergedLineNum !196
+  store i8 10, i8* %type43, align 16, !dbg !198, !sourceFile !114, !mergedLineNum !196
+  br label %sw.epilog, !dbg !199, !sourceFile !114, !mergedLineNum !196
+
+sw.bb44:                                          ; preds = %if.then
+  %idxprom45 = sext i32 %j.0 to i64, !dbg !200, !sourceFile !114, !mergedLineNum !202
+  %arrayidx46 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom45, !dbg !200, !sourceFile !114, !mergedLineNum !202
+  %type47 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx46, i32 0, i32 0, !dbg !203, !sourceFile !114, !mergedLineNum !202
+  store i8 11, i8* %type47, align 16, !dbg !204, !sourceFile !114, !mergedLineNum !202
+  br label %sw.epilog, !dbg !205, !sourceFile !114, !mergedLineNum !202
+
+sw.bb48:                                          ; preds = %if.then
+  %idxprom49 = sext i32 %j.0 to i64, !dbg !206, !sourceFile !114, !mergedLineNum !208
+  %arrayidx50 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom49, !dbg !206, !sourceFile !114, !mergedLineNum !208
+  %type51 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx50, i32 0, i32 0, !dbg !209, !sourceFile !114, !mergedLineNum !208
+  store i8 12, i8* %type51, align 16, !dbg !210, !sourceFile !114, !mergedLineNum !208
+  br label %sw.epilog, !dbg !211, !sourceFile !114, !mergedLineNum !208
+
+sw.bb52:                                          ; preds = %if.then
+  %idxprom53 = sext i32 %j.0 to i64, !dbg !212, !sourceFile !114, !mergedLineNum !214
+  %arrayidx54 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom53, !dbg !212, !sourceFile !114, !mergedLineNum !214
+  %type55 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx54, i32 0, i32 0, !dbg !215, !sourceFile !114, !mergedLineNum !214
+  store i8 13, i8* %type55, align 16, !dbg !216, !sourceFile !114, !mergedLineNum !214
+  br label %sw.epilog, !dbg !217, !sourceFile !114, !mergedLineNum !214
+
+sw.bb56:                                          ; preds = %if.then
+  %idxprom57 = sext i32 %j.0 to i64, !dbg !218, !sourceFile !114, !mergedLineNum !220
+  %arrayidx58 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom57, !dbg !218, !sourceFile !114, !mergedLineNum !220
+  %type59 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx58, i32 0, i32 0, !dbg !221, !sourceFile !114, !mergedLineNum !220
+  store i8 14, i8* %type59, align 16, !dbg !222, !sourceFile !114, !mergedLineNum !220
+  br label %sw.epilog, !dbg !223, !sourceFile !114, !mergedLineNum !220
+
+sw.bb60:                                          ; preds = %if.then
+  %idxprom61 = sext i32 %j.0 to i64, !dbg !224, !sourceFile !114, !mergedLineNum !226
+  %arrayidx62 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom61, !dbg !224, !sourceFile !114, !mergedLineNum !226
+  %type63 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx62, i32 0, i32 0, !dbg !227, !sourceFile !114, !mergedLineNum !226
+  store i8 15, i8* %type63, align 16, !dbg !228, !sourceFile !114, !mergedLineNum !226
+  br label %sw.epilog, !dbg !229, !sourceFile !114, !mergedLineNum !226
+
+sw.default:                                       ; preds = %if.then
+  %idxprom64 = sext i32 %j.0 to i64, !dbg !230, !sourceFile !114, !mergedLineNum !232
+  %arrayidx65 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom64, !dbg !230, !sourceFile !114, !mergedLineNum !232
+  %type66 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx65, i32 0, i32 0, !dbg !233, !sourceFile !114, !mergedLineNum !232
+  store i8 7, i8* %type66, align 16, !dbg !234, !sourceFile !114, !mergedLineNum !232
+  %idxprom67 = sext i32 %add36 to i64, !dbg !235, !sourceFile !114, !mergedLineNum !236
+  %arrayidx68 = getelementptr inbounds i8, i8* %pattern, i64 %idxprom67, !dbg !235, !sourceFile !114, !mergedLineNum !236
+  %6 = load i8, i8* %arrayidx68, align 1, !dbg !235, !sourceFile !114, !mergedLineNum !236
+  %idxprom69 = sext i32 %j.0 to i64, !dbg !237, !sourceFile !114, !mergedLineNum !236
+  %arrayidx70 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom69, !dbg !237, !sourceFile !114, !mergedLineNum !236
+  %u = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx70, i32 0, i32 1, !dbg !238, !sourceFile !114, !mergedLineNum !236
+  %ch = bitcast %union.anon* %u to i8*, !dbg !239, !sourceFile !114, !mergedLineNum !236
+  store i8 %6, i8* %ch, align 8, !dbg !240, !sourceFile !114, !mergedLineNum !236
+  br label %sw.epilog, !dbg !241, !sourceFile !114, !mergedLineNum !242
+
+sw.epilog:                                        ; preds = %sw.default, %sw.bb60, %sw.bb56, %sw.bb52, %sw.bb48, %sw.bb44, %sw.bb40
+  br label %if.end, !dbg !243, !sourceFile !114, !mergedLineNum !244
+
+if.end:                                           ; preds = %sw.epilog, %sw.bb29
+  %i.1 = phi i32 [ %add36, %sw.epilog ], [ %i.0, %sw.bb29 ], !dbg !123, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 %i.1, metadata !125, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  br label %sw.epilog164, !dbg !245, !sourceFile !114, !mergedLineNum !246
+
+sw.bb71:                                          ; preds = %while.body
+  call void @llvm.dbg.value(metadata i32 %ccl_bufidx.0, metadata !247, metadata !DIExpression()), !dbg !249, !sourceFile !114, !mergedLineNum !115
+  %add72 = add nsw i32 %i.0, 1, !dbg !250, !sourceFile !114, !mergedLineNum !252
+  %idxprom73 = sext i32 %add72 to i64, !dbg !253, !sourceFile !114, !mergedLineNum !252
+  %arrayidx74 = getelementptr inbounds i8, i8* %pattern, i64 %idxprom73, !dbg !253, !sourceFile !114, !mergedLineNum !252
+  %7 = load i8, i8* %arrayidx74, align 1, !dbg !253, !sourceFile !114, !mergedLineNum !252
+  %conv75 = sext i8 %7 to i32, !dbg !253, !sourceFile !114, !mergedLineNum !252
+  %cmp76 = icmp eq i32 %conv75, 94, !dbg !254, !sourceFile !114, !mergedLineNum !252
+  br i1 %cmp76, label %if.then78, label %if.else, !dbg !255, !sourceFile !114, !mergedLineNum !252
+
+if.then78:                                        ; preds = %sw.bb71
+  %idxprom79 = sext i32 %j.0 to i64, !dbg !256, !sourceFile !114, !mergedLineNum !258
+  %arrayidx80 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom79, !dbg !256, !sourceFile !114, !mergedLineNum !258
+  %type81 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx80, i32 0, i32 0, !dbg !259, !sourceFile !114, !mergedLineNum !258
+  store i8 9, i8* %type81, align 16, !dbg !260, !sourceFile !114, !mergedLineNum !258
+  %add82 = add nsw i32 %i.0, 1, !dbg !261, !sourceFile !114, !mergedLineNum !262
+  call void @llvm.dbg.value(metadata i32 %add82, metadata !125, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %add83 = add nsw i32 %add82, 1, !dbg !263, !sourceFile !114, !mergedLineNum !265
+  %idxprom84 = sext i32 %add83 to i64, !dbg !266, !sourceFile !114, !mergedLineNum !265
+  %arrayidx85 = getelementptr inbounds i8, i8* %pattern, i64 %idxprom84, !dbg !266, !sourceFile !114, !mergedLineNum !265
+  %8 = load i8, i8* %arrayidx85, align 1, !dbg !266, !sourceFile !114, !mergedLineNum !265
+  %conv86 = sext i8 %8 to i32, !dbg !266, !sourceFile !114, !mergedLineNum !265
+  %cmp87 = icmp eq i32 %conv86, 0, !dbg !267, !sourceFile !114, !mergedLineNum !265
+  br i1 %cmp87, label %if.then89, label %if.end90, !dbg !268, !sourceFile !114, !mergedLineNum !265
+
+if.then89:                                        ; preds = %if.then78
+  br label %return, !dbg !269, !sourceFile !114, !mergedLineNum !271
+
+if.end90:                                         ; preds = %if.then78
+  br label %if.end94, !dbg !272, !sourceFile !114, !mergedLineNum !273
+
+if.else:                                          ; preds = %sw.bb71
+  %idxprom91 = sext i32 %j.0 to i64, !dbg !274, !sourceFile !114, !mergedLineNum !276
+  %arrayidx92 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom91, !dbg !274, !sourceFile !114, !mergedLineNum !276
+  %type93 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx92, i32 0, i32 0, !dbg !277, !sourceFile !114, !mergedLineNum !276
+  store i8 8, i8* %type93, align 16, !dbg !278, !sourceFile !114, !mergedLineNum !276
+  br label %if.end94, !sourceFile !114, !mergedLineNum !279
+
+if.end94:                                         ; preds = %if.else, %if.end90
+  %i.2 = phi i32 [ %add82, %if.end90 ], [ %i.0, %if.else ], !dbg !123, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 %i.2, metadata !125, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  br label %while.cond95, !dbg !280, !sourceFile !114, !mergedLineNum !281
+
+while.cond95:                                     ; preds = %if.end138, %if.end94
+  %i.3 = phi i32 [ %i.2, %if.end94 ], [ %i.4, %if.end138 ], !dbg !249, !sourceFile !114, !mergedLineNum !115
+  %ccl_bufidx.1 = phi i32 [ %ccl_bufidx.0, %if.end94 ], [ %inc141, %if.end138 ], !dbg !123, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 %ccl_bufidx.1, metadata !124, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 %i.3, metadata !125, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %inc = add nsw i32 %i.3, 1, !dbg !282, !sourceFile !114, !mergedLineNum !281
+  call void @llvm.dbg.value(metadata i32 %inc, metadata !125, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %idxprom96 = sext i32 %inc to i64, !dbg !283, !sourceFile !114, !mergedLineNum !281
+  %arrayidx97 = getelementptr inbounds i8, i8* %pattern, i64 %idxprom96, !dbg !283, !sourceFile !114, !mergedLineNum !281
+  %9 = load i8, i8* %arrayidx97, align 1, !dbg !283, !sourceFile !114, !mergedLineNum !281
+  %conv98 = sext i8 %9 to i32, !dbg !283, !sourceFile !114, !mergedLineNum !281
+  %cmp99 = icmp ne i32 %conv98, 93, !dbg !284, !sourceFile !114, !mergedLineNum !281
+  br i1 %cmp99, label %land.rhs101, label %replicated.bb1, !dbg !285, !sourceFile !114, !mergedLineNum !286
+
+land.rhs101:                                      ; preds = %while.cond95
+  %idxprom102 = sext i32 %inc to i64, !dbg !287, !sourceFile !114, !mergedLineNum !286
+  %arrayidx103 = getelementptr inbounds i8, i8* %pattern, i64 %idxprom102, !dbg !287, !sourceFile !114, !mergedLineNum !286
+  %10 = load i8, i8* %arrayidx103, align 1, !dbg !287, !sourceFile !114, !mergedLineNum !286
+  %conv104 = sext i8 %10 to i32, !dbg !287, !sourceFile !114, !mergedLineNum !286
+  %cmp105 = icmp ne i32 %conv104, 0, !dbg !288, !sourceFile !114, !mergedLineNum !286
+  br label %land.end107, !sourceFile !114, !mergedLineNum !279
+
+land.end107:                                      ; preds = %replicated.bb1, %land.rhs101
+  %11 = phi i1 [ false, %replicated.bb1 ], [ %cmp105, %land.rhs101 ], !dbg !249, !sourceFile !114, !mergedLineNum !115
+  br i1 %11, label %while.body108, label %while.end, !dbg !280, !sourceFile !114, !mergedLineNum !281
+
+while.body108:                                    ; preds = %land.end107
+  %idxprom109 = sext i32 %inc to i64, !dbg !289, !sourceFile !114, !mergedLineNum !292
+  %arrayidx110 = getelementptr inbounds i8, i8* %pattern, i64 %idxprom109, !dbg !289, !sourceFile !114, !mergedLineNum !292
+  %12 = load i8, i8* %arrayidx110, align 1, !dbg !289, !sourceFile !114, !mergedLineNum !292
+  %conv111 = sext i8 %12 to i32, !dbg !289, !sourceFile !114, !mergedLineNum !292
+  %cmp112 = icmp eq i32 %conv111, 92, !dbg !293, !sourceFile !114, !mergedLineNum !292
+  br i1 %cmp112, label %if.then114, label %if.else133, !dbg !294, !sourceFile !114, !mergedLineNum !292
+
+if.then114:                                       ; preds = %while.body108
+  %cmp115 = icmp sge i32 %ccl_bufidx.1, 39, !dbg !295, !sourceFile !114, !mergedLineNum !298
+  br i1 %cmp115, label %if.then117, label %if.end118, !dbg !299, !sourceFile !114, !mergedLineNum !298
+
+if.then117:                                       ; preds = %if.then114
+  br label %return, !dbg !300, !sourceFile !114, !mergedLineNum !302
+
+if.end118:                                        ; preds = %if.then114
+  %add119 = add nsw i32 %inc, 1, !dbg !303, !sourceFile !114, !mergedLineNum !305
+  %idxprom120 = sext i32 %add119 to i64, !dbg !306, !sourceFile !114, !mergedLineNum !305
+  %arrayidx121 = getelementptr inbounds i8, i8* %pattern, i64 %idxprom120, !dbg !306, !sourceFile !114, !mergedLineNum !305
+  %13 = load i8, i8* %arrayidx121, align 1, !dbg !306, !sourceFile !114, !mergedLineNum !305
+  %conv122 = sext i8 %13 to i32, !dbg !306, !sourceFile !114, !mergedLineNum !305
+  %cmp123 = icmp eq i32 %conv122, 0, !dbg !307, !sourceFile !114, !mergedLineNum !305
+  br i1 %cmp123, label %if.then125, label %if.end126, !dbg !308, !sourceFile !114, !mergedLineNum !305
+
+if.then125:                                       ; preds = %if.end118
+  br label %return, !dbg !309, !sourceFile !114, !mergedLineNum !311
+
+if.end126:                                        ; preds = %if.end118
+  %inc127 = add nsw i32 %inc, 1, !dbg !312, !sourceFile !114, !mergedLineNum !313
+  call void @llvm.dbg.value(metadata i32 %inc127, metadata !125, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %idxprom128 = sext i32 %inc to i64, !dbg !314, !sourceFile !114, !mergedLineNum !313
+  %arrayidx129 = getelementptr inbounds i8, i8* %pattern, i64 %idxprom128, !dbg !314, !sourceFile !114, !mergedLineNum !313
+  %14 = load i8, i8* %arrayidx129, align 1, !dbg !314, !sourceFile !114, !mergedLineNum !313
+  %inc130 = add nsw i32 %ccl_bufidx.1, 1, !dbg !315, !sourceFile !114, !mergedLineNum !313
+  call void @llvm.dbg.value(metadata i32 %inc130, metadata !124, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %idxprom131 = sext i32 %ccl_bufidx.1 to i64, !dbg !316, !sourceFile !114, !mergedLineNum !313
+  %arrayidx132 = getelementptr inbounds [40 x i8], [40 x i8]* @re_compile.ccl_buf, i64 0, i64 %idxprom131, !dbg !316, !sourceFile !114, !mergedLineNum !313
+  store i8 %14, i8* %arrayidx132, align 1, !dbg !317, !sourceFile !114, !mergedLineNum !313
+  br label %if.end138, !dbg !318, !sourceFile !114, !mergedLineNum !319
+
+if.else133:                                       ; preds = %while.body108
+  %cmp134 = icmp sge i32 %ccl_bufidx.1, 40, !dbg !320, !sourceFile !114, !mergedLineNum !322
+  br i1 %cmp134, label %if.then136, label %if.end137, !dbg !323, !sourceFile !114, !mergedLineNum !322
+
+if.then136:                                       ; preds = %if.else133
+  br label %return, !dbg !324, !sourceFile !114, !mergedLineNum !326
+
+if.end137:                                        ; preds = %if.else133
+  br label %if.end138, !sourceFile !114, !mergedLineNum !279
+
+if.end138:                                        ; preds = %if.end137, %if.end126
+  %i.4 = phi i32 [ %inc127, %if.end126 ], [ %inc, %if.end137 ], !dbg !249, !sourceFile !114, !mergedLineNum !115
+  %ccl_bufidx.2 = phi i32 [ %inc130, %if.end126 ], [ %ccl_bufidx.1, %if.end137 ], !dbg !123, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 %ccl_bufidx.2, metadata !124, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 %i.4, metadata !125, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %idxprom139 = sext i32 %i.4 to i64, !dbg !327, !sourceFile !114, !mergedLineNum !328
+  %arrayidx140 = getelementptr inbounds i8, i8* %pattern, i64 %idxprom139, !dbg !327, !sourceFile !114, !mergedLineNum !328
+  %15 = load i8, i8* %arrayidx140, align 1, !dbg !327, !sourceFile !114, !mergedLineNum !328
+  %inc141 = add nsw i32 %ccl_bufidx.2, 1, !dbg !329, !sourceFile !114, !mergedLineNum !328
+  call void @llvm.dbg.value(metadata i32 %inc141, metadata !124, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %idxprom142 = sext i32 %ccl_bufidx.2 to i64, !dbg !330, !sourceFile !114, !mergedLineNum !328
+  %arrayidx143 = getelementptr inbounds [40 x i8], [40 x i8]* @re_compile.ccl_buf, i64 0, i64 %idxprom142, !dbg !330, !sourceFile !114, !mergedLineNum !328
+  store i8 %15, i8* %arrayidx143, align 1, !dbg !331, !sourceFile !114, !mergedLineNum !328
+  br label %while.cond95, !dbg !280, !llvm.loop !332, !sourceFile !114, !mergedLineNum !281
+
+while.end:                                        ; preds = %land.end107
+  %cmp144 = icmp sge i32 %ccl_bufidx.1, 40, !dbg !335, !sourceFile !114, !mergedLineNum !337
+  br i1 %cmp144, label %if.then146, label %if.end147, !dbg !338, !sourceFile !114, !mergedLineNum !337
+
+if.then146:                                       ; preds = %while.end
+  br label %return, !dbg !339, !sourceFile !114, !mergedLineNum !341
+
+if.end147:                                        ; preds = %while.end
+  %inc148 = add nsw i32 %ccl_bufidx.1, 1, !dbg !342, !sourceFile !114, !mergedLineNum !343
+  call void @llvm.dbg.value(metadata i32 %inc148, metadata !124, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %idxprom149 = sext i32 %ccl_bufidx.1 to i64, !dbg !344, !sourceFile !114, !mergedLineNum !343
+  %arrayidx150 = getelementptr inbounds [40 x i8], [40 x i8]* @re_compile.ccl_buf, i64 0, i64 %idxprom149, !dbg !344, !sourceFile !114, !mergedLineNum !343
+  store i8 0, i8* %arrayidx150, align 1, !dbg !345, !sourceFile !114, !mergedLineNum !343
+  %idxprom151 = sext i32 %ccl_bufidx.0 to i64, !dbg !346, !sourceFile !114, !mergedLineNum !347
+  %arrayidx152 = getelementptr inbounds [40 x i8], [40 x i8]* @re_compile.ccl_buf, i64 0, i64 %idxprom151, !dbg !346, !sourceFile !114, !mergedLineNum !347
+  %idxprom153 = sext i32 %j.0 to i64, !dbg !348, !sourceFile !114, !mergedLineNum !347
+  %arrayidx154 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom153, !dbg !348, !sourceFile !114, !mergedLineNum !347
+  %u155 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx154, i32 0, i32 1, !dbg !349, !sourceFile !114, !mergedLineNum !347
+  %ccl = bitcast %union.anon* %u155 to i8**, !dbg !350, !sourceFile !114, !mergedLineNum !347
+  store i8* %arrayidx152, i8** %ccl, align 8, !dbg !351, !sourceFile !114, !mergedLineNum !347
+  br label %sw.epilog164, !dbg !352, !sourceFile !114, !mergedLineNum !353
+
+sw.default156:                                    ; preds = %while.body
+  %idxprom157 = sext i32 %j.0 to i64, !dbg !354, !sourceFile !114, !mergedLineNum !356
+  %arrayidx158 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom157, !dbg !354, !sourceFile !114, !mergedLineNum !356
+  %type159 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx158, i32 0, i32 0, !dbg !357, !sourceFile !114, !mergedLineNum !356
+  store i8 7, i8* %type159, align 16, !dbg !358, !sourceFile !114, !mergedLineNum !356
+  %idxprom160 = sext i32 %j.0 to i64, !dbg !359, !sourceFile !114, !mergedLineNum !360
+  %arrayidx161 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom160, !dbg !359, !sourceFile !114, !mergedLineNum !360
+  %u162 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx161, i32 0, i32 1, !dbg !361, !sourceFile !114, !mergedLineNum !360
+  %ch163 = bitcast %union.anon* %u162 to i8*, !dbg !362, !sourceFile !114, !mergedLineNum !360
+  store i8 %3, i8* %ch163, align 8, !dbg !363, !sourceFile !114, !mergedLineNum !360
+  br label %sw.epilog164, !dbg !364, !sourceFile !114, !mergedLineNum !365
+
+sw.epilog164:                                     ; preds = %sw.default156, %if.end147, %if.end, %sw.bb25, %sw.bb21, %sw.bb17, %sw.bb13, %sw.bb9, %sw.bb
+  %i.5 = phi i32 [ %i.0, %sw.default156 ], [ %inc, %if.end147 ], [ %i.1, %if.end ], [ %i.0, %sw.bb25 ], [ %i.0, %sw.bb21 ], [ %i.0, %sw.bb17 ], [ %i.0, %sw.bb13 ], [ %i.0, %sw.bb9 ], [ %i.0, %sw.bb ], !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %ccl_bufidx.3 = phi i32 [ %ccl_bufidx.0, %sw.default156 ], [ %inc148, %if.end147 ], [ %ccl_bufidx.0, %if.end ], [ %ccl_bufidx.0, %sw.bb25 ], [ %ccl_bufidx.0, %sw.bb21 ], [ %ccl_bufidx.0, %sw.bb17 ], [ %ccl_bufidx.0, %sw.bb13 ], [ %ccl_bufidx.0, %sw.bb9 ], [ %ccl_bufidx.0, %sw.bb ], !dbg !123, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 %ccl_bufidx.3, metadata !124, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 %i.5, metadata !125, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %idxprom165 = sext i32 %i.5 to i64, !dbg !366, !sourceFile !114, !mergedLineNum !368
+  %arrayidx166 = getelementptr inbounds i8, i8* %pattern, i64 %idxprom165, !dbg !366, !sourceFile !114, !mergedLineNum !368
+  %16 = load i8, i8* %arrayidx166, align 1, !dbg !366, !sourceFile !114, !mergedLineNum !368
+  %conv167 = sext i8 %16 to i32, !dbg !366, !sourceFile !114, !mergedLineNum !368
+  %cmp168 = icmp eq i32 %conv167, 0, !dbg !369, !sourceFile !114, !mergedLineNum !368
+  br i1 %cmp168, label %if.then170, label %if.end171, !dbg !370, !sourceFile !114, !mergedLineNum !368
+
+if.then170:                                       ; preds = %sw.epilog164
+  br label %return, !dbg !371, !sourceFile !114, !mergedLineNum !373
+
+if.end171:                                        ; preds = %sw.epilog164
+  %add172 = add nsw i32 %i.5, 1, !dbg !374, !sourceFile !114, !mergedLineNum !375
+  call void @llvm.dbg.value(metadata i32 %add172, metadata !125, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  %add173 = add nsw i32 %j.0, 1, !dbg !376, !sourceFile !114, !mergedLineNum !377
+  call void @llvm.dbg.value(metadata i32 %add173, metadata !126, metadata !DIExpression()), !dbg !123, !sourceFile !114, !mergedLineNum !115
+  br label %while.cond, !dbg !127, !llvm.loop !378, !sourceFile !114, !mergedLineNum !128
+
+while.end174:                                     ; preds = %land.end
+  %idxprom175 = sext i32 %j.0 to i64, !dbg !380, !sourceFile !114, !mergedLineNum !381
+  %arrayidx176 = getelementptr inbounds [30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 %idxprom175, !dbg !380, !sourceFile !114, !mergedLineNum !381
+  %type177 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx176, i32 0, i32 0, !dbg !382, !sourceFile !114, !mergedLineNum !381
+  store i8 0, i8* %type177, align 16, !dbg !383, !sourceFile !114, !mergedLineNum !381
+  br label %return, !dbg !384, !sourceFile !114, !mergedLineNum !385
+
+return:                                           ; preds = %while.end174, %if.then170, %if.then146, %if.then136, %if.then125, %if.then117, %if.then89
+  %retval.0 = phi %struct.regex_t* [ null, %if.then170 ], [ null, %if.then89 ], [ null, %if.then117 ], [ null, %if.then125 ], [ null, %if.then136 ], [ null, %if.then146 ], [ getelementptr inbounds ([30 x %struct.regex_t], [30 x %struct.regex_t]* @re_compile.re_compiled, i64 0, i64 0), %while.end174 ], !dbg !123, !sourceFile !114, !mergedLineNum !115
+  ret %struct.regex_t* %retval.0, !dbg !386, !sourceFile !114, !mergedLineNum !387
+
+replicated.bb1:                                   ; preds = %while.cond95
+  br label %land.end107
+}
+
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @re_matchp(%struct.regex_t* %pattern, i8* %text, i32* %matchlength) #0 !dbg !388 {
+entry:
+  call void @llvm.dbg.value(metadata %struct.regex_t* %pattern, metadata !391, metadata !DIExpression()), !dbg !392, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i8* %text, metadata !393, metadata !DIExpression()), !dbg !392, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32* %matchlength, metadata !394, metadata !DIExpression()), !dbg !392, !sourceFile !114, !mergedLineNum !115
+  store i32 0, i32* %matchlength, align 4, !dbg !395, !sourceFile !114, !mergedLineNum !396
+  %cmp = icmp ne %struct.regex_t* %pattern, null, !dbg !397, !sourceFile !114, !mergedLineNum !399
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  br i1 %cmp, label %if.then, label %if.end18, !dbg !400, !sourceFile !114, !mergedLineNum !399
+
+if.then:                                          ; preds = %entry
+  %arrayidx = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern, i64 0, !dbg !401, !sourceFile !114, !mergedLineNum !404
+  %type = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx, i32 0, i32 0, !dbg !405, !sourceFile !114, !mergedLineNum !404
+  %0 = load i8, i8* %type, align 8, !dbg !405, !sourceFile !114, !mergedLineNum !404
+  %conv = zext i8 %0 to i32, !dbg !401, !sourceFile !114, !mergedLineNum !404
+  %cmp1 = icmp eq i32 %conv, 2, !dbg !406, !sourceFile !114, !mergedLineNum !404
+  br i1 %cmp1, label %if.then3, label %if.else, !dbg !407, !sourceFile !114, !mergedLineNum !404
+
+if.then3:                                         ; preds = %if.then
+  %arrayidx4 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern, i64 1, !dbg !408, !sourceFile !114, !mergedLineNum !410
+  %call = call i32 @matchpattern(%struct.regex_t* %arrayidx4, i8* %text, i32* %matchlength), !dbg !411, !sourceFile !114, !mergedLineNum !410
+  %tobool = icmp ne i32 %call, 0, !dbg !412, !sourceFile !114, !mergedLineNum !410
+  %1 = zext i1 %tobool to i64, !dbg !412, !sourceFile !114, !mergedLineNum !410
+  %cond = select i1 %tobool, i32 0, i32 -1, !dbg !412, !sourceFile !114, !mergedLineNum !410
+  br label %return, !dbg !413, !sourceFile !114, !mergedLineNum !410
+
+if.else:                                          ; preds = %if.then
+  call void @llvm.dbg.value(metadata i32 -1, metadata !414, metadata !DIExpression()), !dbg !416, !sourceFile !114, !mergedLineNum !115
+  br label %do.body, !dbg !417, !sourceFile !114, !mergedLineNum !418
+
+do.body:                                          ; preds = %do.cond, %if.else
+  %text.addr.0 = phi i8* [ %text, %if.else ], [ %incdec.ptr, %do.cond ], !sourceFile !114, !mergedLineNum !279
+  %idx.0 = phi i32 [ -1, %if.else ], [ %add, %do.cond ], !dbg !416, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 %idx.0, metadata !414, metadata !DIExpression()), !dbg !416, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i8* %text.addr.0, metadata !393, metadata !DIExpression()), !dbg !392, !sourceFile !114, !mergedLineNum !115
+  %add = add nsw i32 %idx.0, 1, !dbg !419, !sourceFile !114, !mergedLineNum !421
+  call void @llvm.dbg.value(metadata i32 %add, metadata !414, metadata !DIExpression()), !dbg !416, !sourceFile !114, !mergedLineNum !115
+  %call5 = call i32 @matchpattern(%struct.regex_t* %pattern, i8* %text.addr.0, i32* %matchlength), !dbg !422, !sourceFile !114, !mergedLineNum !424
+  %tobool6 = icmp ne i32 %call5, 0, !dbg !422, !sourceFile !114, !mergedLineNum !424
+  br i1 %tobool6, label %if.then7, label %if.end13, !dbg !425, !sourceFile !114, !mergedLineNum !424
+
+if.then7:                                         ; preds = %do.body
+  %arrayidx8 = getelementptr inbounds i8, i8* %text.addr.0, i64 0, !dbg !426, !sourceFile !114, !mergedLineNum !429
+  %2 = load i8, i8* %arrayidx8, align 1, !dbg !426, !sourceFile !114, !mergedLineNum !429
+  %conv9 = sext i8 %2 to i32, !dbg !426, !sourceFile !114, !mergedLineNum !429
+  %cmp10 = icmp eq i32 %conv9, 0, !dbg !430, !sourceFile !114, !mergedLineNum !429
+  %moved.sel = select i1 %cmp10, i32 -1, i32 %add, !dbg !392
+  br label %return
+
+if.end13:                                         ; preds = %do.body
+  br label %do.cond, !dbg !431, !sourceFile !114, !mergedLineNum !432
+
+do.cond:                                          ; preds = %if.end13
+  %incdec.ptr = getelementptr inbounds i8, i8* %text.addr.0, i32 1, !dbg !433, !sourceFile !114, !mergedLineNum !434
+  call void @llvm.dbg.value(metadata i8* %incdec.ptr, metadata !393, metadata !DIExpression()), !dbg !392, !sourceFile !114, !mergedLineNum !115
+  %3 = load i8, i8* %text.addr.0, align 1, !dbg !435, !sourceFile !114, !mergedLineNum !434
+  %conv14 = sext i8 %3 to i32, !dbg !435, !sourceFile !114, !mergedLineNum !434
+  %cmp15 = icmp ne i32 %conv14, 0, !dbg !436, !sourceFile !114, !mergedLineNum !434
+  br i1 %cmp15, label %do.body, label %do.end, !dbg !431, !llvm.loop !437, !sourceFile !114, !mergedLineNum !432
+
+do.end:                                           ; preds = %do.cond
+  br label %if.end17, !sourceFile !114, !mergedLineNum !279
+
+if.end17:                                         ; preds = %do.end
+  br label %if.end18, !dbg !439, !sourceFile !114, !mergedLineNum !440
+
+if.end18:                                         ; preds = %if.end17, %entry
+  br label %return, !dbg !441, !sourceFile !114, !mergedLineNum !442
+
+return:                                           ; preds = %if.then7, %if.end18, %if.then3
+  %retval.0 = phi i32 [ %cond, %if.then3 ], [ %moved.sel, %if.then7 ], [ -1, %if.end18 ], !dbg !392, !sourceFile !114, !mergedLineNum !115
+  ret i32 %retval.0, !dbg !443, !sourceFile !114, !mergedLineNum !444
+}
+
+; Function Attrs: noinline nounwind uwtable
+define internal i32 @matchpattern(%struct.regex_t* %pattern, i8* %text, i32* %matchlength) #0 !dbg !445 {
+entry:
+  call void @llvm.dbg.value(metadata %struct.regex_t* %pattern, metadata !449, metadata !DIExpression()), !dbg !450, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i8* %text, metadata !451, metadata !DIExpression()), !dbg !450, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32* %matchlength, metadata !452, metadata !DIExpression()), !dbg !450, !sourceFile !114, !mergedLineNum !115
+  %0 = load i32, i32* %matchlength, align 4, !dbg !453, !sourceFile !114, !mergedLineNum !454
+  call void @llvm.dbg.value(metadata i32 %0, metadata !455, metadata !DIExpression()), !dbg !450, !sourceFile !114, !mergedLineNum !115
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  br label %do.body, !dbg !456, !sourceFile !114, !mergedLineNum !457
+
+do.body:                                          ; preds = %land.end, %entry
+  %text.addr.0 = phi i8* [ %text, %entry ], [ %text.addr.1, %land.end ], !sourceFile !114, !mergedLineNum !279
+  %pattern.addr.0 = phi %struct.regex_t* [ %pattern, %entry ], [ %pattern.addr.1, %land.end ], !sourceFile !114, !mergedLineNum !279
+  call void @llvm.dbg.value(metadata %struct.regex_t* %pattern.addr.0, metadata !449, metadata !DIExpression()), !dbg !450, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i8* %text.addr.0, metadata !451, metadata !DIExpression()), !dbg !450, !sourceFile !114, !mergedLineNum !115
+  %arrayidx = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern.addr.0, i64 0, !dbg !458, !sourceFile !114, !mergedLineNum !461
+  %type = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx, i32 0, i32 0, !dbg !462, !sourceFile !114, !mergedLineNum !461
+  %1 = load i8, i8* %type, align 8, !dbg !462, !sourceFile !114, !mergedLineNum !461
+  %conv = zext i8 %1 to i32, !dbg !458, !sourceFile !114, !mergedLineNum !461
+  %cmp = icmp eq i32 %conv, 0, !dbg !463, !sourceFile !114, !mergedLineNum !461
+  br i1 %cmp, label %if.then, label %lor.lhs.false, !dbg !464, !sourceFile !114, !mergedLineNum !461
+
+lor.lhs.false:                                    ; preds = %do.body
+  %arrayidx2 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern.addr.0, i64 1, !dbg !465, !sourceFile !114, !mergedLineNum !461
+  %type3 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx2, i32 0, i32 0, !dbg !466, !sourceFile !114, !mergedLineNum !461
+  %2 = load i8, i8* %type3, align 8, !dbg !466, !sourceFile !114, !mergedLineNum !461
+  %conv4 = zext i8 %2 to i32, !dbg !465, !sourceFile !114, !mergedLineNum !461
+  %cmp5 = icmp eq i32 %conv4, 4, !dbg !467, !sourceFile !114, !mergedLineNum !461
+  br i1 %cmp5, label %if.then, label %if.else, !dbg !468, !sourceFile !114, !mergedLineNum !461
+
+if.then:                                          ; preds = %lor.lhs.false, %do.body
+  %arrayidx7 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern.addr.0, i64 0, !dbg !469, !sourceFile !114, !mergedLineNum !471
+  %arrayidx8 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern.addr.0, i64 2, !dbg !472, !sourceFile !114, !mergedLineNum !471
+  %3 = bitcast %struct.regex_t* %arrayidx7 to { i8, i8* }*, !dbg !473, !sourceFile !114, !mergedLineNum !471
+  %4 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %3, i32 0, i32 0, !dbg !473, !sourceFile !114, !mergedLineNum !471
+  %5 = load i8, i8* %4, align 8, !dbg !473, !sourceFile !114, !mergedLineNum !471
+  %6 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %3, i32 0, i32 1, !dbg !473, !sourceFile !114, !mergedLineNum !471
+  %7 = load i8*, i8** %6, align 8, !dbg !473, !sourceFile !114, !mergedLineNum !471
+  %call = call i32 @matchquestion(i8 %5, i8* %7, %struct.regex_t* %arrayidx8, i8* %text.addr.0, i32* %matchlength), !dbg !473, !sourceFile !114, !mergedLineNum !471
+  br label %return, !dbg !474, !sourceFile !114, !mergedLineNum !471
+
+if.else:                                          ; preds = %lor.lhs.false
+  %arrayidx9 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern.addr.0, i64 1, !dbg !475, !sourceFile !114, !mergedLineNum !477
+  %type10 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx9, i32 0, i32 0, !dbg !478, !sourceFile !114, !mergedLineNum !477
+  %8 = load i8, i8* %type10, align 8, !dbg !478, !sourceFile !114, !mergedLineNum !477
+  %conv11 = zext i8 %8 to i32, !dbg !475, !sourceFile !114, !mergedLineNum !477
+  %cmp12 = icmp eq i32 %conv11, 5, !dbg !479, !sourceFile !114, !mergedLineNum !477
+  br i1 %cmp12, label %if.then14, label %if.else18, !dbg !480, !sourceFile !114, !mergedLineNum !477
+
+if.then14:                                        ; preds = %if.else
+  %arrayidx15 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern.addr.0, i64 0, !dbg !481, !sourceFile !114, !mergedLineNum !483
+  %arrayidx16 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern.addr.0, i64 2, !dbg !484, !sourceFile !114, !mergedLineNum !483
+  %9 = bitcast %struct.regex_t* %arrayidx15 to { i8, i8* }*, !dbg !485, !sourceFile !114, !mergedLineNum !483
+  %10 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %9, i32 0, i32 0, !dbg !485, !sourceFile !114, !mergedLineNum !483
+  %11 = load i8, i8* %10, align 8, !dbg !485, !sourceFile !114, !mergedLineNum !483
+  %12 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %9, i32 0, i32 1, !dbg !485, !sourceFile !114, !mergedLineNum !483
+  %13 = load i8*, i8** %12, align 8, !dbg !485, !sourceFile !114, !mergedLineNum !483
+  %call17 = call i32 @matchstar(i8 %11, i8* %13, %struct.regex_t* %arrayidx16, i8* %text.addr.0, i32* %matchlength), !dbg !485, !sourceFile !114, !mergedLineNum !483
+  br label %return, !dbg !486, !sourceFile !114, !mergedLineNum !483
+
+if.else18:                                        ; preds = %if.else
+  %arrayidx19 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern.addr.0, i64 1, !dbg !487, !sourceFile !114, !mergedLineNum !489
+  %type20 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx19, i32 0, i32 0, !dbg !490, !sourceFile !114, !mergedLineNum !489
+  %14 = load i8, i8* %type20, align 8, !dbg !490, !sourceFile !114, !mergedLineNum !489
+  %conv21 = zext i8 %14 to i32, !dbg !487, !sourceFile !114, !mergedLineNum !489
+  %cmp22 = icmp eq i32 %conv21, 6, !dbg !491, !sourceFile !114, !mergedLineNum !489
+  br i1 %cmp22, label %if.then24, label %if.else28, !dbg !492, !sourceFile !114, !mergedLineNum !489
+
+if.then24:                                        ; preds = %if.else18
+  %arrayidx25 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern.addr.0, i64 0, !dbg !493, !sourceFile !114, !mergedLineNum !495
+  %arrayidx26 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern.addr.0, i64 2, !dbg !496, !sourceFile !114, !mergedLineNum !495
+  %15 = bitcast %struct.regex_t* %arrayidx25 to { i8, i8* }*, !dbg !497, !sourceFile !114, !mergedLineNum !495
+  %16 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %15, i32 0, i32 0, !dbg !497, !sourceFile !114, !mergedLineNum !495
+  %17 = load i8, i8* %16, align 8, !dbg !497, !sourceFile !114, !mergedLineNum !495
+  %18 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %15, i32 0, i32 1, !dbg !497, !sourceFile !114, !mergedLineNum !495
+  %19 = load i8*, i8** %18, align 8, !dbg !497, !sourceFile !114, !mergedLineNum !495
+  %call27 = call i32 @matchplus(i8 %17, i8* %19, %struct.regex_t* %arrayidx26, i8* %text.addr.0, i32* %matchlength), !dbg !497, !sourceFile !114, !mergedLineNum !495
+  br label %return, !dbg !498, !sourceFile !114, !mergedLineNum !495
+
+if.else28:                                        ; preds = %if.else18
+  %arrayidx29 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern.addr.0, i64 0, !dbg !499, !sourceFile !114, !mergedLineNum !501
+  %type30 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx29, i32 0, i32 0, !dbg !502, !sourceFile !114, !mergedLineNum !501
+  %20 = load i8, i8* %type30, align 8, !dbg !502, !sourceFile !114, !mergedLineNum !501
+  %conv31 = zext i8 %20 to i32, !dbg !499, !sourceFile !114, !mergedLineNum !501
+  %cmp32 = icmp eq i32 %conv31, 3, !dbg !503, !sourceFile !114, !mergedLineNum !501
+  br i1 %cmp32, label %land.lhs.true, label %if.end, !dbg !504, !sourceFile !114, !mergedLineNum !501
+
+land.lhs.true:                                    ; preds = %if.else28
+  %arrayidx34 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern.addr.0, i64 1, !dbg !505, !sourceFile !114, !mergedLineNum !501
+  %type35 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx34, i32 0, i32 0, !dbg !506, !sourceFile !114, !mergedLineNum !501
+  %21 = load i8, i8* %type35, align 8, !dbg !506, !sourceFile !114, !mergedLineNum !501
+  %conv36 = zext i8 %21 to i32, !dbg !505, !sourceFile !114, !mergedLineNum !501
+  %cmp37 = icmp eq i32 %conv36, 0, !dbg !507, !sourceFile !114, !mergedLineNum !501
+  br i1 %cmp37, label %if.then39, label %if.end, !dbg !508, !sourceFile !114, !mergedLineNum !501
+
+if.then39:                                        ; preds = %land.lhs.true
+  %arrayidx40 = getelementptr inbounds i8, i8* %text.addr.0, i64 0, !dbg !509, !sourceFile !114, !mergedLineNum !511
+  %22 = load i8, i8* %arrayidx40, align 1, !dbg !509, !sourceFile !114, !mergedLineNum !511
+  %conv41 = sext i8 %22 to i32, !dbg !509, !sourceFile !114, !mergedLineNum !511
+  %cmp42 = icmp eq i32 %conv41, 0, !dbg !512, !sourceFile !114, !mergedLineNum !511
+  %conv43 = zext i1 %cmp42 to i32, !dbg !512, !sourceFile !114, !mergedLineNum !511
+  br label %return, !dbg !513, !sourceFile !114, !mergedLineNum !511
+
+if.end:                                           ; preds = %land.lhs.true, %if.else28
+  br label %if.end44, !sourceFile !114, !mergedLineNum !279
+
+if.end44:                                         ; preds = %if.end
+  br label %if.end45, !sourceFile !114, !mergedLineNum !279
+
+if.end45:                                         ; preds = %if.end44
+  br label %if.end46, !sourceFile !114, !mergedLineNum !279
+
+if.end46:                                         ; preds = %if.end45
+  %23 = load i32, i32* %matchlength, align 4, !dbg !514, !sourceFile !114, !mergedLineNum !515
+  %inc = add nsw i32 %23, 1, !dbg !514, !sourceFile !114, !mergedLineNum !515
+  store i32 %inc, i32* %matchlength, align 4, !dbg !514, !sourceFile !114, !mergedLineNum !515
+  br label %do.cond, !dbg !516, !sourceFile !114, !mergedLineNum !517
+
+do.cond:                                          ; preds = %if.end46
+  %arrayidx47 = getelementptr inbounds i8, i8* %text.addr.0, i64 0, !dbg !518, !sourceFile !114, !mergedLineNum !519
+  %24 = load i8, i8* %arrayidx47, align 1, !dbg !518, !sourceFile !114, !mergedLineNum !519
+  %conv48 = sext i8 %24 to i32, !dbg !518, !sourceFile !114, !mergedLineNum !519
+  %cmp49 = icmp ne i32 %conv48, 0, !dbg !520, !sourceFile !114, !mergedLineNum !519
+  br i1 %cmp49, label %land.rhs, label %land.end, !dbg !521, !sourceFile !114, !mergedLineNum !519
+
+land.rhs:                                         ; preds = %do.cond
+  %incdec.ptr = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern.addr.0, i32 1, !dbg !522, !sourceFile !114, !mergedLineNum !519
+  call void @llvm.dbg.value(metadata %struct.regex_t* %incdec.ptr, metadata !449, metadata !DIExpression()), !dbg !450, !sourceFile !114, !mergedLineNum !115
+  %incdec.ptr51 = getelementptr inbounds i8, i8* %text.addr.0, i32 1, !dbg !523, !sourceFile !114, !mergedLineNum !519
+  call void @llvm.dbg.value(metadata i8* %incdec.ptr51, metadata !451, metadata !DIExpression()), !dbg !450, !sourceFile !114, !mergedLineNum !115
+  %25 = load i8, i8* %text.addr.0, align 1, !dbg !524, !sourceFile !114, !mergedLineNum !519
+  %26 = bitcast %struct.regex_t* %pattern.addr.0 to { i8, i8* }*, !dbg !525, !sourceFile !114, !mergedLineNum !519
+  %27 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %26, i32 0, i32 0, !dbg !525, !sourceFile !114, !mergedLineNum !519
+  %28 = load i8, i8* %27, align 8, !dbg !525, !sourceFile !114, !mergedLineNum !519
+  %29 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %26, i32 0, i32 1, !dbg !525, !sourceFile !114, !mergedLineNum !519
+  %30 = load i8*, i8** %29, align 8, !dbg !525, !sourceFile !114, !mergedLineNum !519
+  %call52 = call i32 @matchone(i8 %28, i8* %30, i8 signext %25), !dbg !525, !sourceFile !114, !mergedLineNum !519
+  %tobool = icmp ne i32 %call52, 0, !dbg !521, !sourceFile !114, !mergedLineNum !519
+  br label %land.end, !sourceFile !114, !mergedLineNum !279
+
+land.end:                                         ; preds = %land.rhs, %do.cond
+  %text.addr.1 = phi i8* [ %incdec.ptr51, %land.rhs ], [ %text.addr.0, %do.cond ], !sourceFile !114, !mergedLineNum !279
+  %pattern.addr.1 = phi %struct.regex_t* [ %incdec.ptr, %land.rhs ], [ %pattern.addr.0, %do.cond ], !sourceFile !114, !mergedLineNum !279
+  %31 = phi i1 [ false, %do.cond ], [ %tobool, %land.rhs ], !dbg !450, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata %struct.regex_t* %pattern.addr.1, metadata !449, metadata !DIExpression()), !dbg !450, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i8* %text.addr.1, metadata !451, metadata !DIExpression()), !dbg !450, !sourceFile !114, !mergedLineNum !115
+  br i1 %31, label %do.body, label %do.end, !dbg !516, !llvm.loop !526, !sourceFile !114, !mergedLineNum !517
+
+do.end:                                           ; preds = %land.end
+  store i32 %0, i32* %matchlength, align 4, !dbg !528, !sourceFile !114, !mergedLineNum !529
+  br label %return, !dbg !530, !sourceFile !114, !mergedLineNum !531
+
+return:                                           ; preds = %do.end, %if.then39, %if.then24, %if.then14, %if.then
+  %retval.0 = phi i32 [ %call, %if.then ], [ %call17, %if.then14 ], [ %call27, %if.then24 ], [ %conv43, %if.then39 ], [ 0, %do.end ], !dbg !450, !sourceFile !114, !mergedLineNum !115
+  ret i32 %retval.0, !dbg !532, !sourceFile !114, !mergedLineNum !533
+}
+
+; Function Attrs: noinline nounwind uwtable
+define internal i32 @matchquestion(i8 %p.coerce0, i8* %p.coerce1, %struct.regex_t* %pattern, i8* %text, i32* %matchlength) #0 !dbg !534 {
+entry:
+  %p = alloca %struct.regex_t, align 8, !sourceFile !114, !mergedLineNum !279
+  %0 = bitcast %struct.regex_t* %p to { i8, i8* }*, !sourceFile !114, !mergedLineNum !279
+  %1 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %0, i32 0, i32 0, !sourceFile !114, !mergedLineNum !279
+  store i8 %p.coerce0, i8* %1, align 8, !sourceFile !114, !mergedLineNum !279
+  %2 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %0, i32 0, i32 1, !sourceFile !114, !mergedLineNum !279
+  store i8* %p.coerce1, i8** %2, align 8, !sourceFile !114, !mergedLineNum !279
+  call void @llvm.dbg.declare(metadata %struct.regex_t* %p, metadata !537, metadata !DIExpression()), !dbg !538, !sourceFile !114, !mergedLineNum !539
+  call void @llvm.dbg.value(metadata %struct.regex_t* %pattern, metadata !540, metadata !DIExpression()), !dbg !541, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i8* %text, metadata !542, metadata !DIExpression()), !dbg !541, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32* %matchlength, metadata !543, metadata !DIExpression()), !dbg !541, !sourceFile !114, !mergedLineNum !115
+  %type = getelementptr inbounds %struct.regex_t, %struct.regex_t* %p, i32 0, i32 0, !dbg !544, !sourceFile !114, !mergedLineNum !546
+  %3 = load i8, i8* %type, align 8, !dbg !544, !sourceFile !114, !mergedLineNum !546
+  %conv = zext i8 %3 to i32, !dbg !547, !sourceFile !114, !mergedLineNum !546
+  %cmp = icmp eq i32 %conv, 0, !dbg !548, !sourceFile !114, !mergedLineNum !546
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  br i1 %cmp, label %if.then, label %if.end, !dbg !549, !sourceFile !114, !mergedLineNum !546
+
+if.then:                                          ; preds = %entry
+  br label %return, !dbg !550, !sourceFile !114, !mergedLineNum !551
+
+if.end:                                           ; preds = %entry
+  %call = call i32 @matchpattern(%struct.regex_t* %pattern, i8* %text, i32* %matchlength), !dbg !552, !sourceFile !114, !mergedLineNum !554
+  %tobool = icmp ne i32 %call, 0, !dbg !552, !sourceFile !114, !mergedLineNum !554
+  br i1 %tobool, label %if.then2, label %if.end3, !dbg !555, !sourceFile !114, !mergedLineNum !554
+
+if.then2:                                         ; preds = %if.end
+  br label %return, !dbg !556, !sourceFile !114, !mergedLineNum !557
+
+if.end3:                                          ; preds = %if.end
+  %4 = load i8, i8* %text, align 1, !dbg !558, !sourceFile !114, !mergedLineNum !560
+  %conv4 = sext i8 %4 to i32, !dbg !558, !sourceFile !114, !mergedLineNum !560
+  %tobool5 = icmp ne i32 %conv4, 0, !dbg !558, !sourceFile !114, !mergedLineNum !560
+  br i1 %tobool5, label %land.lhs.true, label %if.end13, !dbg !561, !sourceFile !114, !mergedLineNum !560
+
+land.lhs.true:                                    ; preds = %if.end3
+  %incdec.ptr = getelementptr inbounds i8, i8* %text, i32 1, !dbg !562, !sourceFile !114, !mergedLineNum !560
+  call void @llvm.dbg.value(metadata i8* %incdec.ptr, metadata !542, metadata !DIExpression()), !dbg !541, !sourceFile !114, !mergedLineNum !115
+  %5 = load i8, i8* %text, align 1, !dbg !563, !sourceFile !114, !mergedLineNum !560
+  %6 = bitcast %struct.regex_t* %p to { i8, i8* }*, !dbg !564, !sourceFile !114, !mergedLineNum !560
+  %7 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %6, i32 0, i32 0, !dbg !564, !sourceFile !114, !mergedLineNum !560
+  %8 = load i8, i8* %7, align 8, !dbg !564, !sourceFile !114, !mergedLineNum !560
+  %9 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %6, i32 0, i32 1, !dbg !564, !sourceFile !114, !mergedLineNum !560
+  %10 = load i8*, i8** %9, align 8, !dbg !564, !sourceFile !114, !mergedLineNum !560
+  %call6 = call i32 @matchone(i8 %8, i8* %10, i8 signext %5), !dbg !564, !sourceFile !114, !mergedLineNum !560
+  %tobool7 = icmp ne i32 %call6, 0, !dbg !564, !sourceFile !114, !mergedLineNum !560
+  br i1 %tobool7, label %if.then8, label %if.end13, !dbg !565, !sourceFile !114, !mergedLineNum !560
+
+if.then8:                                         ; preds = %land.lhs.true
+  %call9 = call i32 @matchpattern(%struct.regex_t* %pattern, i8* %incdec.ptr, i32* %matchlength), !dbg !566, !sourceFile !114, !mergedLineNum !569
+  %tobool10 = icmp ne i32 %call9, 0, !dbg !566, !sourceFile !114, !mergedLineNum !569
+  br i1 %tobool10, label %if.then11, label %if.end12, !dbg !570, !sourceFile !114, !mergedLineNum !569
+
+if.then11:                                        ; preds = %if.then8
+  %11 = load i32, i32* %matchlength, align 4, !dbg !571, !sourceFile !114, !mergedLineNum !573
+  %inc = add nsw i32 %11, 1, !dbg !571, !sourceFile !114, !mergedLineNum !573
+  store i32 %inc, i32* %matchlength, align 4, !dbg !571, !sourceFile !114, !mergedLineNum !573
+  br label %return, !dbg !574, !sourceFile !114, !mergedLineNum !575
+
+if.end12:                                         ; preds = %if.then8
+  br label %if.end13, !dbg !576, !sourceFile !114, !mergedLineNum !577
+
+if.end13:                                         ; preds = %if.end12, %land.lhs.true, %if.end3
+  br label %return, !dbg !578, !sourceFile !114, !mergedLineNum !579
+
+return:                                           ; preds = %if.end13, %if.then11, %if.then2, %if.then
+  %retval.0 = phi i32 [ 1, %if.then ], [ 1, %if.then2 ], [ 1, %if.then11 ], [ 0, %if.end13 ], !dbg !541, !sourceFile !114, !mergedLineNum !115
+  ret i32 %retval.0, !dbg !580, !sourceFile !114, !mergedLineNum !581
+}
+
+; Function Attrs: noinline nounwind uwtable
+define internal i32 @matchstar(i8 %p.coerce0, i8* %p.coerce1, %struct.regex_t* %pattern, i8* %text, i32* %matchlength) #0 !dbg !582 {
+entry:
+  %p = alloca %struct.regex_t, align 8, !sourceFile !114, !mergedLineNum !279
+  %0 = bitcast %struct.regex_t* %p to { i8, i8* }*, !sourceFile !114, !mergedLineNum !279
+  %1 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %0, i32 0, i32 0, !sourceFile !114, !mergedLineNum !279
+  store i8 %p.coerce0, i8* %1, align 8, !sourceFile !114, !mergedLineNum !279
+  %2 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %0, i32 0, i32 1, !sourceFile !114, !mergedLineNum !279
+  store i8* %p.coerce1, i8** %2, align 8, !sourceFile !114, !mergedLineNum !279
+  call void @llvm.dbg.declare(metadata %struct.regex_t* %p, metadata !583, metadata !DIExpression()), !dbg !584, !sourceFile !114, !mergedLineNum !585
+  call void @llvm.dbg.value(metadata %struct.regex_t* %pattern, metadata !586, metadata !DIExpression()), !dbg !587, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i8* %text, metadata !588, metadata !DIExpression()), !dbg !587, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32* %matchlength, metadata !589, metadata !DIExpression()), !dbg !587, !sourceFile !114, !mergedLineNum !115
+  %3 = load i32, i32* %matchlength, align 4, !dbg !590, !sourceFile !114, !mergedLineNum !591
+  call void @llvm.dbg.value(metadata i32 %3, metadata !592, metadata !DIExpression()), !dbg !587, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i8* %text, metadata !593, metadata !DIExpression()), !dbg !587, !sourceFile !114, !mergedLineNum !115
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  br label %while.cond, !dbg !594, !sourceFile !114, !mergedLineNum !595
+
+while.cond:                                       ; preds = %while.body, %entry
+  %text.addr.0 = phi i8* [ %text, %entry ], [ %incdec.ptr, %while.body ], !sourceFile !114, !mergedLineNum !279
+  call void @llvm.dbg.value(metadata i8* %text.addr.0, metadata !588, metadata !DIExpression()), !dbg !587, !sourceFile !114, !mergedLineNum !115
+  %arrayidx = getelementptr inbounds i8, i8* %text.addr.0, i64 0, !dbg !596, !sourceFile !114, !mergedLineNum !595
+  %4 = load i8, i8* %arrayidx, align 1, !dbg !596, !sourceFile !114, !mergedLineNum !595
+  %conv = sext i8 %4 to i32, !dbg !596, !sourceFile !114, !mergedLineNum !595
+  %cmp = icmp ne i32 %conv, 0, !dbg !597, !sourceFile !114, !mergedLineNum !595
+  br i1 %cmp, label %land.rhs, label %land.end, !dbg !598, !sourceFile !114, !mergedLineNum !595
+
+land.rhs:                                         ; preds = %while.cond
+  %5 = load i8, i8* %text.addr.0, align 1, !dbg !599, !sourceFile !114, !mergedLineNum !595
+  %6 = bitcast %struct.regex_t* %p to { i8, i8* }*, !dbg !600, !sourceFile !114, !mergedLineNum !595
+  %7 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %6, i32 0, i32 0, !dbg !600, !sourceFile !114, !mergedLineNum !595
+  %8 = load i8, i8* %7, align 8, !dbg !600, !sourceFile !114, !mergedLineNum !595
+  %9 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %6, i32 0, i32 1, !dbg !600, !sourceFile !114, !mergedLineNum !595
+  %10 = load i8*, i8** %9, align 8, !dbg !600, !sourceFile !114, !mergedLineNum !595
+  %call = call i32 @matchone(i8 %8, i8* %10, i8 signext %5), !dbg !600, !sourceFile !114, !mergedLineNum !595
+  %tobool = icmp ne i32 %call, 0, !dbg !598, !sourceFile !114, !mergedLineNum !595
+  br label %land.end, !sourceFile !114, !mergedLineNum !279
+
+land.end:                                         ; preds = %land.rhs, %while.cond
+  %11 = phi i1 [ false, %while.cond ], [ %tobool, %land.rhs ], !dbg !587, !sourceFile !114, !mergedLineNum !115
+  br i1 %11, label %while.body, label %while.end, !dbg !594, !sourceFile !114, !mergedLineNum !595
+
+while.body:                                       ; preds = %land.end
+  %incdec.ptr = getelementptr inbounds i8, i8* %text.addr.0, i32 1, !dbg !601, !sourceFile !114, !mergedLineNum !603
+  call void @llvm.dbg.value(metadata i8* %incdec.ptr, metadata !588, metadata !DIExpression()), !dbg !587, !sourceFile !114, !mergedLineNum !115
+  %12 = load i32, i32* %matchlength, align 4, !dbg !604, !sourceFile !114, !mergedLineNum !605
+  %inc = add nsw i32 %12, 1, !dbg !604, !sourceFile !114, !mergedLineNum !605
+  store i32 %inc, i32* %matchlength, align 4, !dbg !604, !sourceFile !114, !mergedLineNum !605
+  br label %while.cond, !dbg !594, !llvm.loop !606, !sourceFile !114, !mergedLineNum !595
+
+while.end:                                        ; preds = %land.end
+  br label %while.cond2, !dbg !608, !sourceFile !114, !mergedLineNum !609
+
+while.cond2:                                      ; preds = %if.end, %while.end
+  %text.addr.1 = phi i8* [ %text.addr.0, %while.end ], [ %incdec.ptr6, %if.end ], !sourceFile !114, !mergedLineNum !279
+  call void @llvm.dbg.value(metadata i8* %text.addr.1, metadata !588, metadata !DIExpression()), !dbg !587, !sourceFile !114, !mergedLineNum !115
+  %cmp3 = icmp uge i8* %text.addr.1, %text, !dbg !610, !sourceFile !114, !mergedLineNum !609
+  br i1 %cmp3, label %while.body5, label %while.end9, !dbg !608, !sourceFile !114, !mergedLineNum !609
+
+while.body5:                                      ; preds = %while.cond2
+  %incdec.ptr6 = getelementptr inbounds i8, i8* %text.addr.1, i32 -1, !dbg !611, !sourceFile !114, !mergedLineNum !614
+  call void @llvm.dbg.value(metadata i8* %incdec.ptr6, metadata !588, metadata !DIExpression()), !dbg !587, !sourceFile !114, !mergedLineNum !115
+  %call7 = call i32 @matchpattern(%struct.regex_t* %pattern, i8* %text.addr.1, i32* %matchlength), !dbg !615, !sourceFile !114, !mergedLineNum !614
+  %tobool8 = icmp ne i32 %call7, 0, !dbg !615, !sourceFile !114, !mergedLineNum !614
+  br i1 %tobool8, label %if.then, label %if.end, !dbg !616, !sourceFile !114, !mergedLineNum !614
+
+if.then:                                          ; preds = %while.body5
+  br label %return, !dbg !617, !sourceFile !114, !mergedLineNum !618
+
+if.end:                                           ; preds = %while.body5
+  %13 = load i32, i32* %matchlength, align 4, !dbg !619, !sourceFile !114, !mergedLineNum !620
+  %dec = add nsw i32 %13, -1, !dbg !619, !sourceFile !114, !mergedLineNum !620
+  store i32 %dec, i32* %matchlength, align 4, !dbg !619, !sourceFile !114, !mergedLineNum !620
+  br label %while.cond2, !dbg !608, !llvm.loop !621, !sourceFile !114, !mergedLineNum !609
+
+while.end9:                                       ; preds = %while.cond2
+  store i32 %3, i32* %matchlength, align 4, !dbg !623, !sourceFile !114, !mergedLineNum !624
+  br label %return, !dbg !625, !sourceFile !114, !mergedLineNum !626
+
+return:                                           ; preds = %while.end9, %if.then
+  %retval.0 = phi i32 [ 1, %if.then ], [ 0, %while.end9 ], !dbg !587, !sourceFile !114, !mergedLineNum !115
+  ret i32 %retval.0, !dbg !627, !sourceFile !114, !mergedLineNum !628
+}
+
+; Function Attrs: noinline nounwind uwtable
+define internal i32 @matchplus(i8 %p.coerce0, i8* %p.coerce1, %struct.regex_t* %pattern, i8* %text, i32* %matchlength) #0 !dbg !629 {
+entry:
+  %p = alloca %struct.regex_t, align 8, !sourceFile !114, !mergedLineNum !279
+  %0 = bitcast %struct.regex_t* %p to { i8, i8* }*, !sourceFile !114, !mergedLineNum !279
+  %1 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %0, i32 0, i32 0, !sourceFile !114, !mergedLineNum !279
+  store i8 %p.coerce0, i8* %1, align 8, !sourceFile !114, !mergedLineNum !279
+  %2 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %0, i32 0, i32 1, !sourceFile !114, !mergedLineNum !279
+  store i8* %p.coerce1, i8** %2, align 8, !sourceFile !114, !mergedLineNum !279
+  call void @llvm.dbg.declare(metadata %struct.regex_t* %p, metadata !630, metadata !DIExpression()), !dbg !631, !sourceFile !114, !mergedLineNum !632
+  call void @llvm.dbg.value(metadata %struct.regex_t* %pattern, metadata !633, metadata !DIExpression()), !dbg !634, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i8* %text, metadata !635, metadata !DIExpression()), !dbg !634, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32* %matchlength, metadata !636, metadata !DIExpression()), !dbg !634, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i8* %text, metadata !637, metadata !DIExpression()), !dbg !634, !sourceFile !114, !mergedLineNum !115
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  br label %while.cond, !dbg !638, !sourceFile !114, !mergedLineNum !639
+
+while.cond:                                       ; preds = %while.body, %entry
+  %text.addr.0 = phi i8* [ %text, %entry ], [ %incdec.ptr, %while.body ], !sourceFile !114, !mergedLineNum !279
+  call void @llvm.dbg.value(metadata i8* %text.addr.0, metadata !635, metadata !DIExpression()), !dbg !634, !sourceFile !114, !mergedLineNum !115
+  %arrayidx = getelementptr inbounds i8, i8* %text.addr.0, i64 0, !dbg !640, !sourceFile !114, !mergedLineNum !639
+  %3 = load i8, i8* %arrayidx, align 1, !dbg !640, !sourceFile !114, !mergedLineNum !639
+  %conv = sext i8 %3 to i32, !dbg !640, !sourceFile !114, !mergedLineNum !639
+  %cmp = icmp ne i32 %conv, 0, !dbg !641, !sourceFile !114, !mergedLineNum !639
+  br i1 %cmp, label %land.rhs, label %land.end, !dbg !642, !sourceFile !114, !mergedLineNum !639
+
+land.rhs:                                         ; preds = %while.cond
+  %4 = load i8, i8* %text.addr.0, align 1, !dbg !643, !sourceFile !114, !mergedLineNum !639
+  %5 = bitcast %struct.regex_t* %p to { i8, i8* }*, !dbg !644, !sourceFile !114, !mergedLineNum !639
+  %6 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %5, i32 0, i32 0, !dbg !644, !sourceFile !114, !mergedLineNum !639
+  %7 = load i8, i8* %6, align 8, !dbg !644, !sourceFile !114, !mergedLineNum !639
+  %8 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %5, i32 0, i32 1, !dbg !644, !sourceFile !114, !mergedLineNum !639
+  %9 = load i8*, i8** %8, align 8, !dbg !644, !sourceFile !114, !mergedLineNum !639
+  %call = call i32 @matchone(i8 %7, i8* %9, i8 signext %4), !dbg !644, !sourceFile !114, !mergedLineNum !639
+  %tobool = icmp ne i32 %call, 0, !dbg !642, !sourceFile !114, !mergedLineNum !639
+  br label %land.end, !sourceFile !114, !mergedLineNum !279
+
+land.end:                                         ; preds = %land.rhs, %while.cond
+  %10 = phi i1 [ false, %while.cond ], [ %tobool, %land.rhs ], !dbg !634, !sourceFile !114, !mergedLineNum !115
+  br i1 %10, label %while.body, label %while.end, !dbg !638, !sourceFile !114, !mergedLineNum !639
+
+while.body:                                       ; preds = %land.end
+  %incdec.ptr = getelementptr inbounds i8, i8* %text.addr.0, i32 1, !dbg !645, !sourceFile !114, !mergedLineNum !647
+  call void @llvm.dbg.value(metadata i8* %incdec.ptr, metadata !635, metadata !DIExpression()), !dbg !634, !sourceFile !114, !mergedLineNum !115
+  %11 = load i32, i32* %matchlength, align 4, !dbg !648, !sourceFile !114, !mergedLineNum !649
+  %inc = add nsw i32 %11, 1, !dbg !648, !sourceFile !114, !mergedLineNum !649
+  store i32 %inc, i32* %matchlength, align 4, !dbg !648, !sourceFile !114, !mergedLineNum !649
+  br label %while.cond, !dbg !638, !llvm.loop !650, !sourceFile !114, !mergedLineNum !639
+
+while.end:                                        ; preds = %land.end
+  br label %while.cond2, !dbg !652, !sourceFile !114, !mergedLineNum !653
+
+while.cond2:                                      ; preds = %if.end, %while.end
+  %text.addr.1 = phi i8* [ %text.addr.0, %while.end ], [ %incdec.ptr6, %if.end ], !sourceFile !114, !mergedLineNum !279
+  call void @llvm.dbg.value(metadata i8* %text.addr.1, metadata !635, metadata !DIExpression()), !dbg !634, !sourceFile !114, !mergedLineNum !115
+  %cmp3 = icmp ugt i8* %text.addr.1, %text, !dbg !654, !sourceFile !114, !mergedLineNum !653
+  br i1 %cmp3, label %while.body5, label %while.end9, !dbg !652, !sourceFile !114, !mergedLineNum !653
+
+while.body5:                                      ; preds = %while.cond2
+  %incdec.ptr6 = getelementptr inbounds i8, i8* %text.addr.1, i32 -1, !dbg !655, !sourceFile !114, !mergedLineNum !658
+  call void @llvm.dbg.value(metadata i8* %incdec.ptr6, metadata !635, metadata !DIExpression()), !dbg !634, !sourceFile !114, !mergedLineNum !115
+  %call7 = call i32 @matchpattern(%struct.regex_t* %pattern, i8* %text.addr.1, i32* %matchlength), !dbg !659, !sourceFile !114, !mergedLineNum !658
+  %tobool8 = icmp ne i32 %call7, 0, !dbg !659, !sourceFile !114, !mergedLineNum !658
+  br i1 %tobool8, label %if.then, label %if.end, !dbg !660, !sourceFile !114, !mergedLineNum !658
+
+if.then:                                          ; preds = %while.body5
+  br label %return, !dbg !661, !sourceFile !114, !mergedLineNum !662
+
+if.end:                                           ; preds = %while.body5
+  %12 = load i32, i32* %matchlength, align 4, !dbg !663, !sourceFile !114, !mergedLineNum !664
+  %dec = add nsw i32 %12, -1, !dbg !663, !sourceFile !114, !mergedLineNum !664
+  store i32 %dec, i32* %matchlength, align 4, !dbg !663, !sourceFile !114, !mergedLineNum !664
+  br label %while.cond2, !dbg !652, !llvm.loop !665, !sourceFile !114, !mergedLineNum !653
+
+while.end9:                                       ; preds = %while.cond2
+  br label %return, !dbg !667, !sourceFile !114, !mergedLineNum !668
+
+return:                                           ; preds = %while.end9, %if.then
+  %retval.0 = phi i32 [ 1, %if.then ], [ 0, %while.end9 ], !dbg !634, !sourceFile !114, !mergedLineNum !115
+  ret i32 %retval.0, !dbg !669, !sourceFile !114, !mergedLineNum !670
+}
+
+; Function Attrs: noinline nounwind uwtable
+define internal i32 @matchone(i8 %p.coerce0, i8* %p.coerce1, i8 signext %c) #0 !dbg !671 {
+entry:
+  %p = alloca %struct.regex_t, align 8, !sourceFile !114, !mergedLineNum !279
+  %0 = bitcast %struct.regex_t* %p to { i8, i8* }*, !sourceFile !114, !mergedLineNum !279
+  %1 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %0, i32 0, i32 0, !sourceFile !114, !mergedLineNum !279
+  store i8 %p.coerce0, i8* %1, align 8, !sourceFile !114, !mergedLineNum !279
+  %2 = getelementptr inbounds { i8, i8* }, { i8, i8* }* %0, i32 0, i32 1, !sourceFile !114, !mergedLineNum !279
+  store i8* %p.coerce1, i8** %2, align 8, !sourceFile !114, !mergedLineNum !279
+  call void @llvm.dbg.declare(metadata %struct.regex_t* %p, metadata !674, metadata !DIExpression()), !dbg !675, !sourceFile !114, !mergedLineNum !676
+  call void @llvm.dbg.value(metadata i8 %c, metadata !677, metadata !DIExpression()), !dbg !678, !sourceFile !114, !mergedLineNum !115
+  %type = getelementptr inbounds %struct.regex_t, %struct.regex_t* %p, i32 0, i32 0, !dbg !679, !sourceFile !114, !mergedLineNum !680
+  %3 = load i8, i8* %type, align 8, !dbg !679, !sourceFile !114, !mergedLineNum !680
+  %conv = zext i8 %3 to i32, !dbg !681, !sourceFile !114, !mergedLineNum !680
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  switch i32 %conv, label %sw.default [
+    i32 1, label %sw.bb
+    i32 8, label %sw.bb1
+    i32 9, label %sw.bb3
+    i32 10, label %sw.bb7
+    i32 11, label %sw.bb9
+    i32 12, label %sw.bb14
+    i32 13, label %sw.bb16
+    i32 14, label %sw.bb21
+    i32 15, label %sw.bb23
+  ], !dbg !682, !sourceFile !114, !mergedLineNum !680
+
+sw.bb:                                            ; preds = %entry
+  %call = call i32 @matchdot(i8 signext %c), !dbg !683, !sourceFile !114, !mergedLineNum !685
+  br label %return, !dbg !686, !sourceFile !114, !mergedLineNum !685
+
+sw.bb1:                                           ; preds = %entry
+  %u = getelementptr inbounds %struct.regex_t, %struct.regex_t* %p, i32 0, i32 1, !dbg !687, !sourceFile !114, !mergedLineNum !688
+  %ccl = bitcast %union.anon* %u to i8**, !dbg !689, !sourceFile !114, !mergedLineNum !688
+  %4 = load i8*, i8** %ccl, align 8, !dbg !689, !sourceFile !114, !mergedLineNum !688
+  %call2 = call i32 @matchcharclass(i8 signext %c, i8* %4), !dbg !690, !sourceFile !114, !mergedLineNum !688
+  br label %return, !dbg !691, !sourceFile !114, !mergedLineNum !688
+
+sw.bb3:                                           ; preds = %entry
+  %u4 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %p, i32 0, i32 1, !dbg !692, !sourceFile !114, !mergedLineNum !693
+  %ccl5 = bitcast %union.anon* %u4 to i8**, !dbg !694, !sourceFile !114, !mergedLineNum !693
+  %5 = load i8*, i8** %ccl5, align 8, !dbg !694, !sourceFile !114, !mergedLineNum !693
+  %call6 = call i32 @matchcharclass(i8 signext %c, i8* %5), !dbg !695, !sourceFile !114, !mergedLineNum !693
+  %tobool = icmp ne i32 %call6, 0, !dbg !696, !sourceFile !114, !mergedLineNum !693
+  %lnot = xor i1 %tobool, true, !dbg !696, !sourceFile !114, !mergedLineNum !693
+  %lnot.ext = zext i1 %lnot to i32, !dbg !696, !sourceFile !114, !mergedLineNum !693
+  br label %return, !dbg !697, !sourceFile !114, !mergedLineNum !693
+
+sw.bb7:                                           ; preds = %entry
+  %call8 = call i32 @matchdigit(i8 signext %c), !dbg !698, !sourceFile !114, !mergedLineNum !699
+  br label %return, !dbg !700, !sourceFile !114, !mergedLineNum !699
+
+sw.bb9:                                           ; preds = %entry
+  %call10 = call i32 @matchdigit(i8 signext %c), !dbg !701, !sourceFile !114, !mergedLineNum !702
+  %tobool11 = icmp ne i32 %call10, 0, !dbg !703, !sourceFile !114, !mergedLineNum !702
+  %lnot12 = xor i1 %tobool11, true, !dbg !703, !sourceFile !114, !mergedLineNum !702
+  %lnot.ext13 = zext i1 %lnot12 to i32, !dbg !703, !sourceFile !114, !mergedLineNum !702
+  br label %return, !dbg !704, !sourceFile !114, !mergedLineNum !702
+
+sw.bb14:                                          ; preds = %entry
+  %call15 = call i32 @matchalphanum(i8 signext %c), !dbg !705, !sourceFile !114, !mergedLineNum !706
+  br label %return, !dbg !707, !sourceFile !114, !mergedLineNum !706
+
+sw.bb16:                                          ; preds = %entry
+  %call17 = call i32 @matchalphanum(i8 signext %c), !dbg !708, !sourceFile !114, !mergedLineNum !709
+  %tobool18 = icmp ne i32 %call17, 0, !dbg !710, !sourceFile !114, !mergedLineNum !709
+  %lnot19 = xor i1 %tobool18, true, !dbg !710, !sourceFile !114, !mergedLineNum !709
+  %lnot.ext20 = zext i1 %lnot19 to i32, !dbg !710, !sourceFile !114, !mergedLineNum !709
+  br label %return, !dbg !711, !sourceFile !114, !mergedLineNum !709
+
+sw.bb21:                                          ; preds = %entry
+  %call22 = call i32 @matchwhitespace(i8 signext %c), !dbg !712, !sourceFile !114, !mergedLineNum !713
+  br label %return, !dbg !714, !sourceFile !114, !mergedLineNum !713
+
+sw.bb23:                                          ; preds = %entry
+  %call24 = call i32 @matchwhitespace(i8 signext %c), !dbg !715, !sourceFile !114, !mergedLineNum !716
+  %tobool25 = icmp ne i32 %call24, 0, !dbg !717, !sourceFile !114, !mergedLineNum !716
+  %lnot26 = xor i1 %tobool25, true, !dbg !717, !sourceFile !114, !mergedLineNum !716
+  %lnot.ext27 = zext i1 %lnot26 to i32, !dbg !717, !sourceFile !114, !mergedLineNum !716
+  br label %return, !dbg !718, !sourceFile !114, !mergedLineNum !716
+
+sw.default:                                       ; preds = %entry
+  %u28 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %p, i32 0, i32 1, !dbg !719, !sourceFile !114, !mergedLineNum !720
+  %ch = bitcast %union.anon* %u28 to i8*, !dbg !721, !sourceFile !114, !mergedLineNum !720
+  %6 = load i8, i8* %ch, align 8, !dbg !721, !sourceFile !114, !mergedLineNum !720
+  %conv29 = zext i8 %6 to i32, !dbg !722, !sourceFile !114, !mergedLineNum !720
+  %conv30 = sext i8 %c to i32, !dbg !723, !sourceFile !114, !mergedLineNum !720
+  %cmp = icmp eq i32 %conv29, %conv30, !dbg !724, !sourceFile !114, !mergedLineNum !720
+  %conv31 = zext i1 %cmp to i32, !dbg !724, !sourceFile !114, !mergedLineNum !720
+  br label %return, !dbg !725, !sourceFile !114, !mergedLineNum !720
+
+return:                                           ; preds = %sw.default, %sw.bb23, %sw.bb21, %sw.bb16, %sw.bb14, %sw.bb9, %sw.bb7, %sw.bb3, %sw.bb1, %sw.bb
+  %retval.0 = phi i32 [ %conv31, %sw.default ], [ %lnot.ext27, %sw.bb23 ], [ %call22, %sw.bb21 ], [ %lnot.ext20, %sw.bb16 ], [ %call15, %sw.bb14 ], [ %lnot.ext13, %sw.bb9 ], [ %call8, %sw.bb7 ], [ %lnot.ext, %sw.bb3 ], [ %call2, %sw.bb1 ], [ %call, %sw.bb ], !dbg !726, !sourceFile !114, !mergedLineNum !115
+  ret i32 %retval.0, !dbg !727, !sourceFile !114, !mergedLineNum !728
+}
+
+; Function Attrs: noinline nounwind uwtable
+define internal i32 @matchdot(i8 signext %c) #0 !dbg !729 {
+entry:
+  call void @llvm.dbg.value(metadata i8 %c, metadata !732, metadata !DIExpression()), !dbg !733, !sourceFile !114, !mergedLineNum !115
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  ret i32 1, !dbg !734, !sourceFile !114, !mergedLineNum !735
+}
+
+; Function Attrs: noinline nounwind uwtable
+define internal i32 @matchcharclass(i8 signext %c, i8* %str) #0 !dbg !736 {
+entry:
+  call void @llvm.dbg.value(metadata i8 %c, metadata !739, metadata !DIExpression()), !dbg !740, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i8* %str, metadata !741, metadata !DIExpression()), !dbg !740, !sourceFile !114, !mergedLineNum !115
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  br label %do.body, !dbg !742, !sourceFile !114, !mergedLineNum !743
+
+do.body:                                          ; preds = %do.cond, %entry
+  %str.addr.0 = phi i8* [ %str, %entry ], [ %incdec.ptr, %do.cond ], !sourceFile !114, !mergedLineNum !279
+  call void @llvm.dbg.value(metadata i8* %str.addr.0, metadata !741, metadata !DIExpression()), !dbg !740, !sourceFile !114, !mergedLineNum !115
+  %call = call i32 @matchrange(i8 signext %c, i8* %str.addr.0), !dbg !744, !sourceFile !114, !mergedLineNum !747
+  %tobool = icmp ne i32 %call, 0, !dbg !744, !sourceFile !114, !mergedLineNum !747
+  br i1 %tobool, label %if.then, label %if.else, !dbg !748, !sourceFile !114, !mergedLineNum !747
+
+if.then:                                          ; preds = %do.body
+  br label %return, !dbg !749, !sourceFile !114, !mergedLineNum !751
+
+if.else:                                          ; preds = %do.body
+  %arrayidx = getelementptr inbounds i8, i8* %str.addr.0, i64 0, !dbg !752, !sourceFile !114, !mergedLineNum !754
+  %0 = load i8, i8* %arrayidx, align 1, !dbg !752, !sourceFile !114, !mergedLineNum !754
+  %conv = sext i8 %0 to i32, !dbg !752, !sourceFile !114, !mergedLineNum !754
+  %cmp = icmp eq i32 %conv, 92, !dbg !755, !sourceFile !114, !mergedLineNum !754
+  br i1 %cmp, label %if.then2, label %if.else16, !dbg !756, !sourceFile !114, !mergedLineNum !754
+
+if.then2:                                         ; preds = %if.else
+  %add.ptr = getelementptr inbounds i8, i8* %str.addr.0, i64 1, !dbg !757, !sourceFile !114, !mergedLineNum !759
+  call void @llvm.dbg.value(metadata i8* %add.ptr, metadata !741, metadata !DIExpression()), !dbg !740, !sourceFile !114, !mergedLineNum !115
+  %call3 = call i32 @matchmetachar(i8 signext %c, i8* %add.ptr), !dbg !760, !sourceFile !114, !mergedLineNum !762
+  %tobool4 = icmp ne i32 %call3, 0, !dbg !760, !sourceFile !114, !mergedLineNum !762
+  br i1 %tobool4, label %if.then5, label %if.else6, !dbg !763, !sourceFile !114, !mergedLineNum !762
+
+if.then5:                                         ; preds = %if.then2
+  br label %return, !dbg !764, !sourceFile !114, !mergedLineNum !766
+
+if.else6:                                         ; preds = %if.then2
+  %conv7 = sext i8 %c to i32, !dbg !767, !sourceFile !114, !mergedLineNum !769
+  %arrayidx8 = getelementptr inbounds i8, i8* %add.ptr, i64 0, !dbg !770, !sourceFile !114, !mergedLineNum !769
+  %1 = load i8, i8* %arrayidx8, align 1, !dbg !770, !sourceFile !114, !mergedLineNum !769
+  %conv9 = sext i8 %1 to i32, !dbg !770, !sourceFile !114, !mergedLineNum !769
+  %cmp10 = icmp eq i32 %conv7, %conv9, !dbg !771, !sourceFile !114, !mergedLineNum !769
+  br i1 %cmp10, label %land.lhs.true, label %if.end, !dbg !772, !sourceFile !114, !mergedLineNum !769
+
+land.lhs.true:                                    ; preds = %if.else6
+  %call12 = call i32 @ismetachar(i8 signext %c), !dbg !773, !sourceFile !114, !mergedLineNum !769
+  %tobool13 = icmp ne i32 %call12, 0, !dbg !773, !sourceFile !114, !mergedLineNum !769
+  br i1 %tobool13, label %if.end, label %if.then14, !dbg !774, !sourceFile !114, !mergedLineNum !769
+
+if.then14:                                        ; preds = %land.lhs.true
+  br label %return, !dbg !775, !sourceFile !114, !mergedLineNum !777
+
+if.end:                                           ; preds = %land.lhs.true, %if.else6
+  br label %if.end15, !sourceFile !114, !mergedLineNum !279
+
+if.end15:                                         ; preds = %if.end
+  br label %if.end37, !dbg !778, !sourceFile !114, !mergedLineNum !779
+
+if.else16:                                        ; preds = %if.else
+  %conv17 = sext i8 %c to i32, !dbg !780, !sourceFile !114, !mergedLineNum !782
+  %arrayidx18 = getelementptr inbounds i8, i8* %str.addr.0, i64 0, !dbg !783, !sourceFile !114, !mergedLineNum !782
+  %2 = load i8, i8* %arrayidx18, align 1, !dbg !783, !sourceFile !114, !mergedLineNum !782
+  %conv19 = sext i8 %2 to i32, !dbg !783, !sourceFile !114, !mergedLineNum !782
+  %cmp20 = icmp eq i32 %conv17, %conv19, !dbg !784, !sourceFile !114, !mergedLineNum !782
+  br i1 %cmp20, label %if.then22, label %if.end36, !dbg !785, !sourceFile !114, !mergedLineNum !782
+
+if.then22:                                        ; preds = %if.else16
+  %conv23 = sext i8 %c to i32, !dbg !786, !sourceFile !114, !mergedLineNum !789
+  %cmp24 = icmp eq i32 %conv23, 45, !dbg !790, !sourceFile !114, !mergedLineNum !789
+  br i1 %cmp24, label %if.then26, label %if.else35, !dbg !791, !sourceFile !114, !mergedLineNum !789
+
+if.then26:                                        ; preds = %if.then22
+  %arrayidx27 = getelementptr inbounds i8, i8* %str.addr.0, i64 -1, !dbg !792, !sourceFile !114, !mergedLineNum !794
+  %3 = load i8, i8* %arrayidx27, align 1, !dbg !792, !sourceFile !114, !mergedLineNum !794
+  %conv28 = sext i8 %3 to i32, !dbg !792, !sourceFile !114, !mergedLineNum !794
+  %cmp29 = icmp eq i32 %conv28, 0, !dbg !795, !sourceFile !114, !mergedLineNum !794
+  %4 = getelementptr inbounds i8, i8* %str.addr.0, i64 1, !dbg !796, !sourceFile !114, !mergedLineNum !797
+  %5 = load i8, i8* %4, align 1, !dbg !796, !sourceFile !114, !mergedLineNum !797
+  %6 = sext i8 %5 to i32, !dbg !796, !sourceFile !114, !mergedLineNum !797
+  %7 = icmp eq i32 %6, 0, !dbg !798, !sourceFile !114, !mergedLineNum !797
+  %moved.sel = select i1 %cmp29, i1 true, i1 %7
+  br label %lor.end
+
+lor.end:                                          ; preds = %if.then26
+  %lor.ext = zext i1 %moved.sel to i32, !dbg !799, !sourceFile !114, !mergedLineNum !794
+  br label %return, !dbg !800, !sourceFile !114, !mergedLineNum !794
+
+if.else35:                                        ; preds = %if.then22
+  br label %return, !dbg !801, !sourceFile !114, !mergedLineNum !803
+
+if.end36:                                         ; preds = %if.else16
+  br label %if.end37, !sourceFile !114, !mergedLineNum !279
+
+if.end37:                                         ; preds = %if.end36, %if.end15
+  %str.addr.1 = phi i8* [ %add.ptr, %if.end15 ], [ %str.addr.0, %if.end36 ], !sourceFile !114, !mergedLineNum !279
+  call void @llvm.dbg.value(metadata i8* %str.addr.1, metadata !741, metadata !DIExpression()), !dbg !740, !sourceFile !114, !mergedLineNum !115
+  br label %if.end38, !sourceFile !114, !mergedLineNum !279
+
+if.end38:                                         ; preds = %if.end37
+  br label %do.cond, !dbg !804, !sourceFile !114, !mergedLineNum !805
+
+do.cond:                                          ; preds = %if.end38
+  %incdec.ptr = getelementptr inbounds i8, i8* %str.addr.1, i32 1, !dbg !806, !sourceFile !114, !mergedLineNum !807
+  call void @llvm.dbg.value(metadata i8* %incdec.ptr, metadata !741, metadata !DIExpression()), !dbg !740, !sourceFile !114, !mergedLineNum !115
+  %8 = load i8, i8* %str.addr.1, align 1, !dbg !808, !sourceFile !114, !mergedLineNum !807
+  %conv39 = sext i8 %8 to i32, !dbg !808, !sourceFile !114, !mergedLineNum !807
+  %cmp40 = icmp ne i32 %conv39, 0, !dbg !809, !sourceFile !114, !mergedLineNum !807
+  br i1 %cmp40, label %do.body, label %do.end, !dbg !804, !llvm.loop !810, !sourceFile !114, !mergedLineNum !805
+
+do.end:                                           ; preds = %do.cond
+  br label %return, !dbg !812, !sourceFile !114, !mergedLineNum !813
+
+return:                                           ; preds = %do.end, %if.else35, %lor.end, %if.then14, %if.then5, %if.then
+  %retval.0 = phi i32 [ 1, %if.then ], [ 1, %if.then5 ], [ 0, %do.end ], [ 1, %if.then14 ], [ %lor.ext, %lor.end ], [ 1, %if.else35 ], !dbg !740, !sourceFile !114, !mergedLineNum !115
+  ret i32 %retval.0, !dbg !814, !sourceFile !114, !mergedLineNum !815
+}
+
+; Function Attrs: noinline nounwind uwtable
+define internal i32 @matchdigit(i8 signext %c) #0 !dbg !816 {
+entry:
+  call void @llvm.dbg.value(metadata i8 %c, metadata !817, metadata !DIExpression()), !dbg !818, !sourceFile !114, !mergedLineNum !115
+  %call = call i16** @__ctype_b_loc() #6, !dbg !819, !sourceFile !114, !mergedLineNum !820
+  %0 = load i16*, i16** %call, align 8, !dbg !819, !sourceFile !114, !mergedLineNum !820
+  %conv = sext i8 %c to i32, !dbg !819, !sourceFile !114, !mergedLineNum !820
+  %idxprom = sext i32 %conv to i64, !dbg !819, !sourceFile !114, !mergedLineNum !820
+  %arrayidx = getelementptr inbounds i16, i16* %0, i64 %idxprom, !dbg !819, !sourceFile !114, !mergedLineNum !820
+  %1 = load i16, i16* %arrayidx, align 2, !dbg !819, !sourceFile !114, !mergedLineNum !820
+  %conv1 = zext i16 %1 to i32, !dbg !819, !sourceFile !114, !mergedLineNum !820
+  %and = and i32 %conv1, 2048, !dbg !819, !sourceFile !114, !mergedLineNum !820
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  ret i32 %and, !dbg !821, !sourceFile !114, !mergedLineNum !820
+}
+
+; Function Attrs: noinline nounwind uwtable
+define internal i32 @matchalphanum(i8 signext %c) #0 !dbg !822 {
+entry:
+  call void @llvm.dbg.value(metadata i8 %c, metadata !823, metadata !DIExpression()), !dbg !824, !sourceFile !114, !mergedLineNum !115
+  %conv = sext i8 %c to i32, !dbg !825, !sourceFile !114, !mergedLineNum !826
+  %cmp = icmp eq i32 %conv, 95, !dbg !827, !sourceFile !114, !mergedLineNum !826
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  br i1 %cmp, label %lor.end, label %lor.lhs.false, !dbg !828, !sourceFile !114, !mergedLineNum !826
+
+lor.lhs.false:                                    ; preds = %entry
+  %call = call i32 @matchalpha(i8 signext %c), !dbg !829, !sourceFile !114, !mergedLineNum !826
+  %tobool = icmp ne i32 %call, 0, !dbg !829, !sourceFile !114, !mergedLineNum !826
+  br i1 %tobool, label %lor.end, label %lor.rhs, !dbg !830, !sourceFile !114, !mergedLineNum !826
+
+lor.rhs:                                          ; preds = %lor.lhs.false
+  %call2 = call i32 @matchdigit(i8 signext %c), !dbg !831, !sourceFile !114, !mergedLineNum !826
+  %tobool3 = icmp ne i32 %call2, 0, !dbg !830, !sourceFile !114, !mergedLineNum !826
+  br label %lor.end, !dbg !830, !sourceFile !114, !mergedLineNum !826
+
+lor.end:                                          ; preds = %lor.rhs, %lor.lhs.false, %entry
+  %0 = phi i1 [ true, %lor.lhs.false ], [ true, %entry ], [ %tobool3, %lor.rhs ], !sourceFile !114, !mergedLineNum !279
+  %lor.ext = zext i1 %0 to i32, !dbg !830, !sourceFile !114, !mergedLineNum !826
+  ret i32 %lor.ext, !dbg !832, !sourceFile !114, !mergedLineNum !826
+}
+
+; Function Attrs: noinline nounwind uwtable
+define internal i32 @matchwhitespace(i8 signext %c) #0 !dbg !833 {
+entry:
+  call void @llvm.dbg.value(metadata i8 %c, metadata !834, metadata !DIExpression()), !dbg !835, !sourceFile !114, !mergedLineNum !115
+  %call = call i16** @__ctype_b_loc() #6, !dbg !836, !sourceFile !114, !mergedLineNum !837
+  %0 = load i16*, i16** %call, align 8, !dbg !836, !sourceFile !114, !mergedLineNum !837
+  %conv = sext i8 %c to i32, !dbg !836, !sourceFile !114, !mergedLineNum !837
+  %idxprom = sext i32 %conv to i64, !dbg !836, !sourceFile !114, !mergedLineNum !837
+  %arrayidx = getelementptr inbounds i16, i16* %0, i64 %idxprom, !dbg !836, !sourceFile !114, !mergedLineNum !837
+  %1 = load i16, i16* %arrayidx, align 2, !dbg !836, !sourceFile !114, !mergedLineNum !837
+  %conv1 = zext i16 %1 to i32, !dbg !836, !sourceFile !114, !mergedLineNum !837
+  %and = and i32 %conv1, 8192, !dbg !836, !sourceFile !114, !mergedLineNum !837
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  ret i32 %and, !dbg !838, !sourceFile !114, !mergedLineNum !837
+}
+
+; Function Attrs: nounwind readnone willreturn
+declare dso_local i16** @__ctype_b_loc() #2
+
+; Function Attrs: noinline nounwind uwtable
+define internal i32 @matchalpha(i8 signext %c) #0 !dbg !839 {
+entry:
+  call void @llvm.dbg.value(metadata i8 %c, metadata !840, metadata !DIExpression()), !dbg !841, !sourceFile !114, !mergedLineNum !115
+  %call = call i16** @__ctype_b_loc() #6, !dbg !842, !sourceFile !114, !mergedLineNum !843
+  %0 = load i16*, i16** %call, align 8, !dbg !842, !sourceFile !114, !mergedLineNum !843
+  %conv = sext i8 %c to i32, !dbg !842, !sourceFile !114, !mergedLineNum !843
+  %idxprom = sext i32 %conv to i64, !dbg !842, !sourceFile !114, !mergedLineNum !843
+  %arrayidx = getelementptr inbounds i16, i16* %0, i64 %idxprom, !dbg !842, !sourceFile !114, !mergedLineNum !843
+  %1 = load i16, i16* %arrayidx, align 2, !dbg !842, !sourceFile !114, !mergedLineNum !843
+  %conv1 = zext i16 %1 to i32, !dbg !842, !sourceFile !114, !mergedLineNum !843
+  %and = and i32 %conv1, 1024, !dbg !842, !sourceFile !114, !mergedLineNum !843
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  ret i32 %and, !dbg !844, !sourceFile !114, !mergedLineNum !843
+}
+
+; Function Attrs: noinline nounwind uwtable
+define internal i32 @matchrange(i8 signext %c, i8* %str) #0 !dbg !845 {
+entry:
+  call void @llvm.dbg.value(metadata i8 %c, metadata !846, metadata !DIExpression()), !dbg !847, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i8* %str, metadata !848, metadata !DIExpression()), !dbg !847, !sourceFile !114, !mergedLineNum !115
+  %conv = sext i8 %c to i32, !dbg !849, !sourceFile !114, !mergedLineNum !850
+  %cmp = icmp ne i32 %conv, 45, !dbg !851, !sourceFile !114, !mergedLineNum !850
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  br i1 %cmp, label %land.lhs.true, label %land.end31, !dbg !852, !sourceFile !114, !mergedLineNum !853
+
+land.lhs.true:                                    ; preds = %entry
+  %arrayidx = getelementptr inbounds i8, i8* %str, i64 0, !dbg !854, !sourceFile !114, !mergedLineNum !853
+  %0 = load i8, i8* %arrayidx, align 1, !dbg !854, !sourceFile !114, !mergedLineNum !853
+  %conv2 = sext i8 %0 to i32, !dbg !854, !sourceFile !114, !mergedLineNum !853
+  %cmp3 = icmp ne i32 %conv2, 0, !dbg !855, !sourceFile !114, !mergedLineNum !853
+  br i1 %cmp3, label %land.lhs.true5, label %land.end31, !dbg !856, !sourceFile !114, !mergedLineNum !857
+
+land.lhs.true5:                                   ; preds = %land.lhs.true
+  %arrayidx6 = getelementptr inbounds i8, i8* %str, i64 0, !dbg !858, !sourceFile !114, !mergedLineNum !857
+  %1 = load i8, i8* %arrayidx6, align 1, !dbg !858, !sourceFile !114, !mergedLineNum !857
+  %conv7 = sext i8 %1 to i32, !dbg !858, !sourceFile !114, !mergedLineNum !857
+  %cmp8 = icmp ne i32 %conv7, 45, !dbg !859, !sourceFile !114, !mergedLineNum !857
+  br i1 %cmp8, label %land.lhs.true10, label %land.end31, !dbg !860, !sourceFile !114, !mergedLineNum !861
+
+land.lhs.true10:                                  ; preds = %land.lhs.true5
+  %arrayidx11 = getelementptr inbounds i8, i8* %str, i64 1, !dbg !862, !sourceFile !114, !mergedLineNum !861
+  %2 = load i8, i8* %arrayidx11, align 1, !dbg !862, !sourceFile !114, !mergedLineNum !861
+  %conv12 = sext i8 %2 to i32, !dbg !862, !sourceFile !114, !mergedLineNum !861
+  %cmp13 = icmp eq i32 %conv12, 45, !dbg !863, !sourceFile !114, !mergedLineNum !861
+  br i1 %cmp13, label %land.lhs.true15, label %land.end31, !dbg !864, !sourceFile !114, !mergedLineNum !865
+
+land.lhs.true15:                                  ; preds = %land.lhs.true10
+  %arrayidx16 = getelementptr inbounds i8, i8* %str, i64 2, !dbg !866, !sourceFile !114, !mergedLineNum !865
+  %3 = load i8, i8* %arrayidx16, align 1, !dbg !866, !sourceFile !114, !mergedLineNum !865
+  %conv17 = sext i8 %3 to i32, !dbg !866, !sourceFile !114, !mergedLineNum !865
+  %cmp18 = icmp ne i32 %conv17, 0, !dbg !867, !sourceFile !114, !mergedLineNum !865
+  br i1 %cmp18, label %land.rhs, label %land.end31, !dbg !868, !sourceFile !114, !mergedLineNum !869
+
+land.rhs:                                         ; preds = %land.lhs.true15
+  %conv20 = sext i8 %c to i32, !dbg !870, !sourceFile !114, !mergedLineNum !869
+  %arrayidx21 = getelementptr inbounds i8, i8* %str, i64 0, !dbg !871, !sourceFile !114, !mergedLineNum !869
+  %4 = load i8, i8* %arrayidx21, align 1, !dbg !871, !sourceFile !114, !mergedLineNum !869
+  %conv22 = sext i8 %4 to i32, !dbg !871, !sourceFile !114, !mergedLineNum !869
+  %cmp23 = icmp sge i32 %conv20, %conv22, !dbg !872, !sourceFile !114, !mergedLineNum !869
+  %5 = sext i8 %c to i32, !dbg !873, !sourceFile !114, !mergedLineNum !874
+  %6 = getelementptr inbounds i8, i8* %str, i64 2, !dbg !875, !sourceFile !114, !mergedLineNum !874
+  %7 = load i8, i8* %6, align 1, !dbg !875, !sourceFile !114, !mergedLineNum !874
+  %8 = sext i8 %7 to i32, !dbg !875, !sourceFile !114, !mergedLineNum !874
+  %9 = icmp sle i32 %5, %8, !dbg !876, !sourceFile !114, !mergedLineNum !874
+  %moved.sel = select i1 %cmp23, i1 %9, i1 false, !dbg !847
+  br label %land.end
+
+land.end:                                         ; preds = %land.rhs
+  br label %land.end31, !sourceFile !114, !mergedLineNum !279
+
+land.end31:                                       ; preds = %land.end, %land.lhs.true15, %land.lhs.true10, %land.lhs.true5, %land.lhs.true, %entry
+  %10 = phi i1 [ false, %land.lhs.true15 ], [ false, %land.lhs.true10 ], [ false, %land.lhs.true5 ], [ false, %land.lhs.true ], [ false, %entry ], [ %moved.sel, %land.end ], !dbg !847, !sourceFile !114, !mergedLineNum !115
+  %land.ext = zext i1 %10 to i32, !dbg !868, !sourceFile !114, !mergedLineNum !869
+  ret i32 %land.ext, !dbg !877, !sourceFile !114, !mergedLineNum !850
+}
+
+; Function Attrs: noinline nounwind uwtable
+define internal i32 @matchmetachar(i8 signext %c, i8* %str) #0 !dbg !878 {
+entry:
+  call void @llvm.dbg.value(metadata i8 %c, metadata !879, metadata !DIExpression()), !dbg !880, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i8* %str, metadata !881, metadata !DIExpression()), !dbg !880, !sourceFile !114, !mergedLineNum !115
+  %arrayidx = getelementptr inbounds i8, i8* %str, i64 0, !dbg !882, !sourceFile !114, !mergedLineNum !883
+  %0 = load i8, i8* %arrayidx, align 1, !dbg !882, !sourceFile !114, !mergedLineNum !883
+  %conv = sext i8 %0 to i32, !dbg !882, !sourceFile !114, !mergedLineNum !883
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  switch i32 %conv, label %sw.default [
+    i32 100, label %sw.bb
+    i32 68, label %sw.bb1
+    i32 119, label %sw.bb3
+    i32 87, label %sw.bb5
+    i32 115, label %sw.bb10
+    i32 83, label %sw.bb12
+  ], !dbg !884, !sourceFile !114, !mergedLineNum !883
+
+sw.bb:                                            ; preds = %entry
+  %call = call i32 @matchdigit(i8 signext %c), !dbg !885, !sourceFile !114, !mergedLineNum !887
+  br label %return, !dbg !888, !sourceFile !114, !mergedLineNum !887
+
+sw.bb1:                                           ; preds = %entry
+  %call2 = call i32 @matchdigit(i8 signext %c), !dbg !889, !sourceFile !114, !mergedLineNum !890
+  %tobool = icmp ne i32 %call2, 0, !dbg !891, !sourceFile !114, !mergedLineNum !890
+  %lnot = xor i1 %tobool, true, !dbg !891, !sourceFile !114, !mergedLineNum !890
+  %lnot.ext = zext i1 %lnot to i32, !dbg !891, !sourceFile !114, !mergedLineNum !890
+  br label %return, !dbg !892, !sourceFile !114, !mergedLineNum !890
+
+sw.bb3:                                           ; preds = %entry
+  %call4 = call i32 @matchalphanum(i8 signext %c), !dbg !893, !sourceFile !114, !mergedLineNum !894
+  br label %return, !dbg !895, !sourceFile !114, !mergedLineNum !894
+
+sw.bb5:                                           ; preds = %entry
+  %call6 = call i32 @matchalphanum(i8 signext %c), !dbg !896, !sourceFile !114, !mergedLineNum !897
+  %tobool7 = icmp ne i32 %call6, 0, !dbg !898, !sourceFile !114, !mergedLineNum !897
+  %lnot8 = xor i1 %tobool7, true, !dbg !898, !sourceFile !114, !mergedLineNum !897
+  %lnot.ext9 = zext i1 %lnot8 to i32, !dbg !898, !sourceFile !114, !mergedLineNum !897
+  br label %return, !dbg !899, !sourceFile !114, !mergedLineNum !897
+
+sw.bb10:                                          ; preds = %entry
+  %call11 = call i32 @matchwhitespace(i8 signext %c), !dbg !900, !sourceFile !114, !mergedLineNum !901
+  br label %return, !dbg !902, !sourceFile !114, !mergedLineNum !901
+
+sw.bb12:                                          ; preds = %entry
+  %call13 = call i32 @matchwhitespace(i8 signext %c), !dbg !903, !sourceFile !114, !mergedLineNum !904
+  %tobool14 = icmp ne i32 %call13, 0, !dbg !905, !sourceFile !114, !mergedLineNum !904
+  %lnot15 = xor i1 %tobool14, true, !dbg !905, !sourceFile !114, !mergedLineNum !904
+  %lnot.ext16 = zext i1 %lnot15 to i32, !dbg !905, !sourceFile !114, !mergedLineNum !904
+  br label %return, !dbg !906, !sourceFile !114, !mergedLineNum !904
+
+sw.default:                                       ; preds = %entry
+  %conv17 = sext i8 %c to i32, !dbg !907, !sourceFile !114, !mergedLineNum !908
+  %arrayidx18 = getelementptr inbounds i8, i8* %str, i64 0, !dbg !909, !sourceFile !114, !mergedLineNum !908
+  %1 = load i8, i8* %arrayidx18, align 1, !dbg !909, !sourceFile !114, !mergedLineNum !908
+  %conv19 = sext i8 %1 to i32, !dbg !909, !sourceFile !114, !mergedLineNum !908
+  %cmp = icmp eq i32 %conv17, %conv19, !dbg !910, !sourceFile !114, !mergedLineNum !908
+  %conv20 = zext i1 %cmp to i32, !dbg !910, !sourceFile !114, !mergedLineNum !908
+  br label %return, !dbg !911, !sourceFile !114, !mergedLineNum !908
+
+return:                                           ; preds = %sw.default, %sw.bb12, %sw.bb10, %sw.bb5, %sw.bb3, %sw.bb1, %sw.bb
+  %retval.0 = phi i32 [ %conv20, %sw.default ], [ %lnot.ext16, %sw.bb12 ], [ %call11, %sw.bb10 ], [ %lnot.ext9, %sw.bb5 ], [ %call4, %sw.bb3 ], [ %lnot.ext, %sw.bb1 ], [ %call, %sw.bb ], !dbg !912, !sourceFile !114, !mergedLineNum !115
+  ret i32 %retval.0, !dbg !913, !sourceFile !114, !mergedLineNum !914
+}
+
+; Function Attrs: noinline nounwind uwtable
+define internal i32 @ismetachar(i8 signext %c) #0 !dbg !915 {
+entry:
+  call void @llvm.dbg.value(metadata i8 %c, metadata !916, metadata !DIExpression()), !dbg !917, !sourceFile !114, !mergedLineNum !115
+  %conv = sext i8 %c to i32, !dbg !918, !sourceFile !114, !mergedLineNum !919
+  %cmp = icmp eq i32 %conv, 115, !dbg !920, !sourceFile !114, !mergedLineNum !919
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  br i1 %cmp, label %lor.end, label %lor.lhs.false, !dbg !921, !sourceFile !114, !mergedLineNum !919
+
+lor.lhs.false:                                    ; preds = %entry
+  %conv2 = sext i8 %c to i32, !dbg !922, !sourceFile !114, !mergedLineNum !919
+  %cmp3 = icmp eq i32 %conv2, 83, !dbg !923, !sourceFile !114, !mergedLineNum !919
+  br i1 %cmp3, label %lor.end, label %lor.lhs.false5, !dbg !924, !sourceFile !114, !mergedLineNum !919
+
+lor.lhs.false5:                                   ; preds = %lor.lhs.false
+  %conv6 = sext i8 %c to i32, !dbg !925, !sourceFile !114, !mergedLineNum !919
+  %cmp7 = icmp eq i32 %conv6, 119, !dbg !926, !sourceFile !114, !mergedLineNum !919
+  br i1 %cmp7, label %lor.end, label %lor.lhs.false9, !dbg !927, !sourceFile !114, !mergedLineNum !919
+
+lor.lhs.false9:                                   ; preds = %lor.lhs.false5
+  %conv10 = sext i8 %c to i32, !dbg !928, !sourceFile !114, !mergedLineNum !919
+  %cmp11 = icmp eq i32 %conv10, 87, !dbg !929, !sourceFile !114, !mergedLineNum !919
+  br i1 %cmp11, label %lor.end, label %lor.lhs.false13, !dbg !930, !sourceFile !114, !mergedLineNum !919
+
+lor.lhs.false13:                                  ; preds = %lor.lhs.false9
+  %conv14 = sext i8 %c to i32, !dbg !931, !sourceFile !114, !mergedLineNum !919
+  %cmp15 = icmp eq i32 %conv14, 100, !dbg !932, !sourceFile !114, !mergedLineNum !919
+  %0 = sext i8 %c to i32, !dbg !933, !sourceFile !114, !mergedLineNum !934
+  %1 = icmp eq i32 %0, 68, !dbg !935, !sourceFile !114, !mergedLineNum !934
+  %moved.sel = select i1 %cmp15, i1 true, i1 %1
+  br label %lor.end
+
+lor.end:                                          ; preds = %lor.lhs.false13, %lor.lhs.false9, %lor.lhs.false5, %lor.lhs.false, %entry
+  %2 = phi i1 [ %moved.sel, %lor.lhs.false13 ], [ true, %lor.lhs.false9 ], [ true, %lor.lhs.false5 ], [ true, %lor.lhs.false ], [ true, %entry ], !sourceFile !114, !mergedLineNum !279
+  %lor.ext = zext i1 %2 to i32, !dbg !936, !sourceFile !114, !mergedLineNum !919
+  ret i32 %lor.ext, !dbg !937, !sourceFile !114, !mergedLineNum !919
+}
+
+; Function Attrs: noinline nounwind uwtable
+define dso_local void @re_print(%struct.regex_t* %pattern) #0 !dbg !938 {
+entry:
+  %types = alloca [17 x i8*], align 16, !sourceFile !114, !mergedLineNum !279
+  call void @llvm.dbg.value(metadata %struct.regex_t* %pattern, metadata !941, metadata !DIExpression()), !dbg !942, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.declare(metadata [17 x i8*]* %types, metadata !943, metadata !DIExpression()), !dbg !947, !sourceFile !114, !mergedLineNum !948
+  %0 = bitcast [17 x i8*]* %types to i8*, !dbg !947, !sourceFile !114, !mergedLineNum !948
+  call void @llvm.memcpy.p0i8.p0i8.i64(i8* align 16 %0, i8* align 16 bitcast ([17 x i8*]* @__const.re_print.types to i8*), i64 136, i1 false), !dbg !947, !sourceFile !114, !mergedLineNum !948
+  call void @llvm.dbg.value(metadata i32 0, metadata !949, metadata !DIExpression()), !dbg !942, !sourceFile !114, !mergedLineNum !115
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  br label %for.cond, !dbg !950, !sourceFile !114, !mergedLineNum !952
+
+for.cond:                                         ; preds = %for.inc57, %entry
+  %i.0 = phi i32 [ 0, %entry ], [ %inc58, %for.inc57 ], !dbg !953, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 %i.0, metadata !949, metadata !DIExpression()), !dbg !942, !sourceFile !114, !mergedLineNum !115
+  %cmp = icmp slt i32 %i.0, 30, !dbg !954, !sourceFile !114, !mergedLineNum !952
+  br i1 %cmp, label %for.body, label %for.end59, !dbg !956, !sourceFile !114, !mergedLineNum !952
+
+for.body:                                         ; preds = %for.cond
+  %idxprom = sext i32 %i.0 to i64, !dbg !957, !sourceFile !114, !mergedLineNum !960
+  %arrayidx = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern, i64 %idxprom, !dbg !957, !sourceFile !114, !mergedLineNum !960
+  %type = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx, i32 0, i32 0, !dbg !961, !sourceFile !114, !mergedLineNum !960
+  %1 = load i8, i8* %type, align 8, !dbg !961, !sourceFile !114, !mergedLineNum !960
+  %conv = zext i8 %1 to i32, !dbg !957, !sourceFile !114, !mergedLineNum !960
+  %cmp1 = icmp eq i32 %conv, 0, !dbg !962, !sourceFile !114, !mergedLineNum !960
+  br i1 %cmp1, label %if.then, label %if.end, !dbg !963, !sourceFile !114, !mergedLineNum !960
+
+if.then:                                          ; preds = %for.body
+  br label %for.end59, !dbg !964, !sourceFile !114, !mergedLineNum !966
+
+if.end:                                           ; preds = %for.body
+  %idxprom3 = sext i32 %i.0 to i64, !dbg !967, !sourceFile !114, !mergedLineNum !968
+  %arrayidx4 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern, i64 %idxprom3, !dbg !967, !sourceFile !114, !mergedLineNum !968
+  %type5 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx4, i32 0, i32 0, !dbg !969, !sourceFile !114, !mergedLineNum !968
+  %2 = load i8, i8* %type5, align 8, !dbg !969, !sourceFile !114, !mergedLineNum !968
+  %idxprom6 = zext i8 %2 to i64, !dbg !970, !sourceFile !114, !mergedLineNum !968
+  %arrayidx7 = getelementptr inbounds [17 x i8*], [17 x i8*]* %types, i64 0, i64 %idxprom6, !dbg !970, !sourceFile !114, !mergedLineNum !968
+  %3 = load i8*, i8** %arrayidx7, align 8, !dbg !970, !sourceFile !114, !mergedLineNum !968
+  %call = call i32 (i8*, ...) @printf(i8* getelementptr inbounds ([9 x i8], [9 x i8]* @.str.17, i64 0, i64 0), i8* %3), !dbg !971, !sourceFile !114, !mergedLineNum !968
+  %idxprom8 = sext i32 %i.0 to i64, !dbg !972, !sourceFile !114, !mergedLineNum !974
+  %arrayidx9 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern, i64 %idxprom8, !dbg !972, !sourceFile !114, !mergedLineNum !974
+  %type10 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx9, i32 0, i32 0, !dbg !975, !sourceFile !114, !mergedLineNum !974
+  %4 = load i8, i8* %type10, align 8, !dbg !975, !sourceFile !114, !mergedLineNum !974
+  %conv11 = zext i8 %4 to i32, !dbg !972, !sourceFile !114, !mergedLineNum !974
+  %cmp12 = icmp eq i32 %conv11, 8, !dbg !976, !sourceFile !114, !mergedLineNum !974
+  br i1 %cmp12, label %if.then20, label %lor.lhs.false, !dbg !977, !sourceFile !114, !mergedLineNum !974
+
+lor.lhs.false:                                    ; preds = %if.end
+  %idxprom14 = sext i32 %i.0 to i64, !dbg !978, !sourceFile !114, !mergedLineNum !974
+  %arrayidx15 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern, i64 %idxprom14, !dbg !978, !sourceFile !114, !mergedLineNum !974
+  %type16 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx15, i32 0, i32 0, !dbg !979, !sourceFile !114, !mergedLineNum !974
+  %5 = load i8, i8* %type16, align 8, !dbg !979, !sourceFile !114, !mergedLineNum !974
+  %conv17 = zext i8 %5 to i32, !dbg !978, !sourceFile !114, !mergedLineNum !974
+  %cmp18 = icmp eq i32 %conv17, 9, !dbg !980, !sourceFile !114, !mergedLineNum !974
+  br i1 %cmp18, label %if.then20, label %if.else, !dbg !981, !sourceFile !114, !mergedLineNum !974
+
+if.then20:                                        ; preds = %lor.lhs.false, %if.end
+  %call21 = call i32 (i8*, ...) @printf(i8* getelementptr inbounds ([3 x i8], [3 x i8]* @.str.18, i64 0, i64 0)), !dbg !982, !sourceFile !114, !mergedLineNum !984
+  call void @llvm.dbg.value(metadata i32 0, metadata !985, metadata !DIExpression()), !dbg !942, !sourceFile !114, !mergedLineNum !115
+  br label %for.cond22, !dbg !986, !sourceFile !114, !mergedLineNum !988
+
+for.cond22:                                       ; preds = %for.inc, %if.then20
+  %j.0 = phi i32 [ 0, %if.then20 ], [ %inc, %for.inc ], !dbg !989, !sourceFile !114, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i32 %j.0, metadata !985, metadata !DIExpression()), !dbg !942, !sourceFile !114, !mergedLineNum !115
+  %cmp23 = icmp slt i32 %j.0, 40, !dbg !990, !sourceFile !114, !mergedLineNum !988
+  br i1 %cmp23, label %for.body25, label %for.end, !dbg !992, !sourceFile !114, !mergedLineNum !988
+
+for.body25:                                       ; preds = %for.cond22
+  %idxprom26 = sext i32 %i.0 to i64, !dbg !993, !sourceFile !114, !mergedLineNum !995
+  %arrayidx27 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern, i64 %idxprom26, !dbg !993, !sourceFile !114, !mergedLineNum !995
+  %u = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx27, i32 0, i32 1, !dbg !996, !sourceFile !114, !mergedLineNum !995
+  %ccl = bitcast %union.anon* %u to i8**, !dbg !997, !sourceFile !114, !mergedLineNum !995
+  %6 = load i8*, i8** %ccl, align 8, !dbg !997, !sourceFile !114, !mergedLineNum !995
+  %idxprom28 = sext i32 %j.0 to i64, !dbg !993, !sourceFile !114, !mergedLineNum !995
+  %arrayidx29 = getelementptr inbounds i8, i8* %6, i64 %idxprom28, !dbg !993, !sourceFile !114, !mergedLineNum !995
+  %7 = load i8, i8* %arrayidx29, align 1, !dbg !993, !sourceFile !114, !mergedLineNum !995
+  call void @llvm.dbg.value(metadata i8 %7, metadata !998, metadata !DIExpression()), !dbg !942, !sourceFile !114, !mergedLineNum !115
+  %conv30 = sext i8 %7 to i32, !dbg !999, !sourceFile !114, !mergedLineNum !1001
+  %cmp31 = icmp eq i32 %conv30, 0, !dbg !1002, !sourceFile !114, !mergedLineNum !1001
+  br i1 %cmp31, label %if.then37, label %lor.lhs.false33, !dbg !1003, !sourceFile !114, !mergedLineNum !1001
+
+lor.lhs.false33:                                  ; preds = %for.body25
+  %conv34 = sext i8 %7 to i32, !dbg !1004, !sourceFile !114, !mergedLineNum !1001
+  %cmp35 = icmp eq i32 %conv34, 93, !dbg !1005, !sourceFile !114, !mergedLineNum !1001
+  br i1 %cmp35, label %if.then37, label %if.end38, !dbg !1006, !sourceFile !114, !mergedLineNum !1001
+
+if.then37:                                        ; preds = %lor.lhs.false33, %for.body25
+  br label %for.end, !dbg !1007, !sourceFile !114, !mergedLineNum !1009
+
+if.end38:                                         ; preds = %lor.lhs.false33
+  %conv39 = sext i8 %7 to i32, !dbg !1010, !sourceFile !114, !mergedLineNum !1011
+  %call40 = call i32 (i8*, ...) @printf(i8* getelementptr inbounds ([3 x i8], [3 x i8]* @.str.19, i64 0, i64 0), i32 %conv39), !dbg !1012, !sourceFile !114, !mergedLineNum !1011
+  br label %for.inc, !dbg !1013, !sourceFile !114, !mergedLineNum !1014
+
+for.inc:                                          ; preds = %if.end38
+  %inc = add nsw i32 %j.0, 1, !dbg !1015, !sourceFile !114, !mergedLineNum !988
+  call void @llvm.dbg.value(metadata i32 %inc, metadata !985, metadata !DIExpression()), !dbg !942, !sourceFile !114, !mergedLineNum !115
+  br label %for.cond22, !dbg !1016, !llvm.loop !1017, !sourceFile !114, !mergedLineNum !988
+
+for.end:                                          ; preds = %if.then37, %for.cond22
+  %call41 = call i32 (i8*, ...) @printf(i8* getelementptr inbounds ([2 x i8], [2 x i8]* @.str.20, i64 0, i64 0)), !dbg !1019, !sourceFile !114, !mergedLineNum !1020
+  br label %if.end55, !dbg !1021, !sourceFile !114, !mergedLineNum !1022
+
+if.else:                                          ; preds = %lor.lhs.false
+  %idxprom42 = sext i32 %i.0 to i64, !dbg !1023, !sourceFile !114, !mergedLineNum !1025
+  %arrayidx43 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern, i64 %idxprom42, !dbg !1023, !sourceFile !114, !mergedLineNum !1025
+  %type44 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx43, i32 0, i32 0, !dbg !1026, !sourceFile !114, !mergedLineNum !1025
+  %8 = load i8, i8* %type44, align 8, !dbg !1026, !sourceFile !114, !mergedLineNum !1025
+  %conv45 = zext i8 %8 to i32, !dbg !1023, !sourceFile !114, !mergedLineNum !1025
+  %cmp46 = icmp eq i32 %conv45, 7, !dbg !1027, !sourceFile !114, !mergedLineNum !1025
+  br i1 %cmp46, label %if.then48, label %if.end54, !dbg !1028, !sourceFile !114, !mergedLineNum !1025
+
+if.then48:                                        ; preds = %if.else
+  %idxprom49 = sext i32 %i.0 to i64, !dbg !1029, !sourceFile !114, !mergedLineNum !1031
+  %arrayidx50 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %pattern, i64 %idxprom49, !dbg !1029, !sourceFile !114, !mergedLineNum !1031
+  %u51 = getelementptr inbounds %struct.regex_t, %struct.regex_t* %arrayidx50, i32 0, i32 1, !dbg !1032, !sourceFile !114, !mergedLineNum !1031
+  %ch = bitcast %union.anon* %u51 to i8*, !dbg !1033, !sourceFile !114, !mergedLineNum !1031
+  %9 = load i8, i8* %ch, align 8, !dbg !1033, !sourceFile !114, !mergedLineNum !1031
+  %conv52 = zext i8 %9 to i32, !dbg !1029, !sourceFile !114, !mergedLineNum !1031
+  %call53 = call i32 (i8*, ...) @printf(i8* getelementptr inbounds ([6 x i8], [6 x i8]* @.str.21, i64 0, i64 0), i32 %conv52), !dbg !1034, !sourceFile !114, !mergedLineNum !1031
+  br label %if.end54, !dbg !1035, !sourceFile !114, !mergedLineNum !1036
+
+if.end54:                                         ; preds = %if.then48, %if.else
+  br label %if.end55, !sourceFile !114, !mergedLineNum !279
+
+if.end55:                                         ; preds = %if.end54, %for.end
+  %call56 = call i32 (i8*, ...) @printf(i8* getelementptr inbounds ([2 x i8], [2 x i8]* @.str.22, i64 0, i64 0)), !dbg !1037, !sourceFile !114, !mergedLineNum !1038
+  br label %for.inc57, !dbg !1039, !sourceFile !114, !mergedLineNum !1040
+
+for.inc57:                                        ; preds = %if.end55
+  %inc58 = add nsw i32 %i.0, 1, !dbg !1041, !sourceFile !114, !mergedLineNum !952
+  call void @llvm.dbg.value(metadata i32 %inc58, metadata !949, metadata !DIExpression()), !dbg !942, !sourceFile !114, !mergedLineNum !115
+  br label %for.cond, !dbg !1042, !llvm.loop !1043, !sourceFile !114, !mergedLineNum !952
+
+for.end59:                                        ; preds = %if.then, %for.cond
+  ret void, !dbg !1045, !sourceFile !114, !mergedLineNum !1046
+}
+
+; Function Attrs: argmemonly nofree nounwind willreturn
+declare void @llvm.memcpy.p0i8.p0i8.i64(i8* noalias nocapture writeonly, i8* noalias nocapture readonly, i64, i1 immarg) #3
+
+declare dso_local i32 @printf(i8*, ...) #4
+
+; Function Attrs: noinline nounwind uwtable
+define dso_local i32 @main() #0 !dbg !1047 {
+entry:
+  %corpus = alloca [4096 x i8*], align 16, !sourceFile !1050, !mergedLineNum !279
+  %pattern_ids = alloca [4096 x i8], align 16, !sourceFile !1050, !mergedLineNum !279
+  %expected_matches = alloca [4096 x i32], align 16, !sourceFile !1050, !mergedLineNum !279
+  %seed = alloca i32, align 4, !sourceFile !1050, !mergedLineNum !279
+  %match_length = alloca i32, align 4, !sourceFile !1050, !mergedLineNum !279
+  call void @llvm.dbg.declare(metadata [4096 x i8*]* %corpus, metadata !1051, metadata !DIExpression()), !dbg !1055, !sourceFile !1050, !mergedLineNum !1056
+  call void @llvm.dbg.declare(metadata [4096 x i8]* %pattern_ids, metadata !1057, metadata !DIExpression()), !dbg !1059, !sourceFile !1050, !mergedLineNum !1060
+  call void @llvm.dbg.declare(metadata [4096 x i32]* %expected_matches, metadata !1061, metadata !DIExpression()), !dbg !1063, !sourceFile !1050, !mergedLineNum !1064
+  call void @llvm.dbg.declare(metadata i32* %seed, metadata !1065, metadata !DIExpression()), !dbg !1068, !sourceFile !1050, !mergedLineNum !1069
+  store i32 -1640531527, i32* %seed, align 4, !dbg !1068, !sourceFile !1050, !mergedLineNum !1069
+  call void @llvm.dbg.value(metadata i64 0, metadata !1070, metadata !DIExpression()), !dbg !1072, !sourceFile !1050, !mergedLineNum !115
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  br label %for.cond, !dbg !1073, !sourceFile !1050, !mergedLineNum !1074
+
+for.cond:                                         ; preds = %for.inc, %entry
+  %i.0 = phi i64 [ 0, %entry ], [ %inc, %for.inc ], !dbg !1072, !sourceFile !1050, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i64 %i.0, metadata !1070, metadata !DIExpression()), !dbg !1072, !sourceFile !1050, !mergedLineNum !115
+  %cmp = icmp ult i64 %i.0, 4096, !dbg !1075, !sourceFile !1050, !mergedLineNum !1074
+  br i1 %cmp, label %for.body, label %for.end, !dbg !1077, !sourceFile !1050, !mergedLineNum !1074
+
+for.body:                                         ; preds = %for.cond
+  %call = call i32 @next_u32(i32* %seed), !dbg !1078, !sourceFile !1050, !mergedLineNum !1080
+  call void @llvm.dbg.value(metadata i32 %call, metadata !1081, metadata !DIExpression()), !dbg !1082, !sourceFile !1050, !mergedLineNum !115
+  %conv = zext i32 %call to i64, !dbg !1083, !sourceFile !1050, !mergedLineNum !1084
+  %rem = urem i64 %conv, 8, !dbg !1085, !sourceFile !1050, !mergedLineNum !1084
+  call void @llvm.dbg.value(metadata i64 %rem, metadata !1086, metadata !DIExpression()), !dbg !1082, !sourceFile !1050, !mergedLineNum !115
+  %shr = lshr i32 %call, 8, !dbg !1087, !sourceFile !1050, !mergedLineNum !1088
+  %and = and i32 %shr, 1, !dbg !1089, !sourceFile !1050, !mergedLineNum !1088
+  %cmp1 = icmp ne i32 %and, 0, !dbg !1090, !sourceFile !1050, !mergedLineNum !1088
+  %conv2 = zext i1 %cmp1 to i32, !dbg !1090, !sourceFile !1050, !mergedLineNum !1088
+  call void @llvm.dbg.value(metadata i32 %conv2, metadata !1091, metadata !DIExpression()), !dbg !1082, !sourceFile !1050, !mergedLineNum !115
+  %conv3 = trunc i64 %rem to i8, !dbg !1092, !sourceFile !1050, !mergedLineNum !1093
+  %arrayidx = getelementptr inbounds [4096 x i8], [4096 x i8]* %pattern_ids, i64 0, i64 %i.0, !dbg !1094, !sourceFile !1050, !mergedLineNum !1093
+  store i8 %conv3, i8* %arrayidx, align 1, !dbg !1095, !sourceFile !1050, !mergedLineNum !1093
+  %arrayidx4 = getelementptr inbounds [4096 x i32], [4096 x i32]* %expected_matches, i64 0, i64 %i.0, !dbg !1096, !sourceFile !1050, !mergedLineNum !1097
+  store i32 %conv2, i32* %arrayidx4, align 4, !dbg !1098, !sourceFile !1050, !mergedLineNum !1097
+  %tobool = icmp ne i32 %conv2, 0, !dbg !1099, !sourceFile !1050, !mergedLineNum !1100
+  %0 = getelementptr inbounds [8 x %struct.RegexCase], [8 x %struct.RegexCase]* @k_cases, i64 0, i64 %rem, !dbg !1101, !sourceFile !1050, !mergedLineNum !1102
+  %1 = getelementptr inbounds %struct.RegexCase, %struct.RegexCase* %0, i32 0, i32 1, !dbg !1103, !sourceFile !1050, !mergedLineNum !1104
+  %2 = getelementptr inbounds %struct.RegexCase, %struct.RegexCase* %0, i32 0, i32 2, !dbg !1103, !sourceFile !1050, !mergedLineNum !1105
+  %3 = load i8*, i8** %1, align 8, !dbg !1103, !sourceFile !1050, !mergedLineNum !1104
+  %4 = load i8*, i8** %2, align 8, !dbg !1099, !sourceFile !1050, !mergedLineNum !1105
+  %moved.sel = select i1 %tobool, i8* %3, i8* %4, !dbg !1099
+  br label %cond.end
+
+cond.end:                                         ; preds = %for.body
+  %arrayidx7 = getelementptr inbounds [4096 x i8*], [4096 x i8*]* %corpus, i64 0, i64 %i.0, !dbg !1106, !sourceFile !1050, !mergedLineNum !1100
+  store i8* %moved.sel, i8** %arrayidx7, align 8, !dbg !1107, !sourceFile !1050, !mergedLineNum !1100
+  br label %for.inc, !dbg !1108, !sourceFile !1050, !mergedLineNum !1109
+
+for.inc:                                          ; preds = %cond.end
+  %inc = add i64 %i.0, 1, !dbg !1110, !sourceFile !1050, !mergedLineNum !1074
+  call void @llvm.dbg.value(metadata i64 %inc, metadata !1070, metadata !DIExpression()), !dbg !1072, !sourceFile !1050, !mergedLineNum !115
+  br label %for.cond, !dbg !1111, !llvm.loop !1112, !sourceFile !1050, !mergedLineNum !1074
+
+for.end:                                          ; preds = %for.cond
+  %call8 = call i64 @read_repeats(), !dbg !1114, !sourceFile !1050, !mergedLineNum !1115
+  call void @llvm.dbg.value(metadata i64 %call8, metadata !1116, metadata !DIExpression()), !dbg !1118, !sourceFile !1050, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i64 0, metadata !1119, metadata !DIExpression()), !dbg !1118, !sourceFile !1050, !mergedLineNum !115
+  store i32 608135816, i32* %seed, align 4, !dbg !1120, !sourceFile !1050, !mergedLineNum !1121
+  call void @llvm.dbg.value(metadata i64 0, metadata !1122, metadata !DIExpression()), !dbg !1124, !sourceFile !1050, !mergedLineNum !115
+  br label %for.cond10, !dbg !1125, !sourceFile !1050, !mergedLineNum !1126
+
+for.cond10:                                       ; preds = %for.inc35, %for.end
+  %checksum.0 = phi i64 [ 0, %for.end ], [ %add34, %for.inc35 ], !dbg !1118, !sourceFile !1050, !mergedLineNum !115
+  %i9.0 = phi i64 [ 0, %for.end ], [ %inc36, %for.inc35 ], !dbg !1124, !sourceFile !1050, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i64 %i9.0, metadata !1122, metadata !DIExpression()), !dbg !1124, !sourceFile !1050, !mergedLineNum !115
+  call void @llvm.dbg.value(metadata i64 %checksum.0, metadata !1119, metadata !DIExpression()), !dbg !1118, !sourceFile !1050, !mergedLineNum !115
+  %cmp11 = icmp slt i64 %i9.0, %call8, !dbg !1127, !sourceFile !1050, !mergedLineNum !1126
+  br i1 %cmp11, label %for.body13, label %for.end37, !dbg !1129, !sourceFile !1050, !mergedLineNum !1126
+
+for.body13:                                       ; preds = %for.cond10
+  %call15 = call i32 @next_u32(i32* %seed), !dbg !1130, !sourceFile !1050, !mergedLineNum !1132
+  call void @llvm.dbg.value(metadata i32 %call15, metadata !1133, metadata !DIExpression()), !dbg !1134, !sourceFile !1050, !mergedLineNum !115
+  %and16 = and i32 %call15, 4095, !dbg !1135, !sourceFile !1050, !mergedLineNum !119
+  %conv17 = zext i32 %and16 to i64, !dbg !1136, !sourceFile !1050, !mergedLineNum !119
+  call void @llvm.dbg.value(metadata i64 %conv17, metadata !1137, metadata !DIExpression()), !dbg !1134, !sourceFile !1050, !mergedLineNum !115
+  %arrayidx19 = getelementptr inbounds [4096 x i8], [4096 x i8]* %pattern_ids, i64 0, i64 %conv17, !dbg !1138, !sourceFile !1050, !mergedLineNum !1139
+  %5 = load i8, i8* %arrayidx19, align 1, !dbg !1138, !sourceFile !1050, !mergedLineNum !1139
+  %conv20 = zext i8 %5 to i64, !dbg !1138, !sourceFile !1050, !mergedLineNum !1139
+  call void @llvm.dbg.value(metadata i64 %conv20, metadata !1140, metadata !DIExpression()), !dbg !1134, !sourceFile !1050, !mergedLineNum !115
+  call void @llvm.dbg.declare(metadata i32* %match_length, metadata !1141, metadata !DIExpression()), !dbg !1142, !sourceFile !1050, !mergedLineNum !1143
+  store i32 0, i32* %match_length, align 4, !dbg !1142, !sourceFile !1050, !mergedLineNum !1143
+  %arrayidx21 = getelementptr inbounds [8 x %struct.RegexCase], [8 x %struct.RegexCase]* @k_cases, i64 0, i64 %conv20, !dbg !1144, !sourceFile !1050, !mergedLineNum !1145
+  %pattern = getelementptr inbounds %struct.RegexCase, %struct.RegexCase* %arrayidx21, i32 0, i32 0, !dbg !1146, !sourceFile !1050, !mergedLineNum !1145
+  %6 = load i8*, i8** %pattern, align 8, !dbg !1146, !sourceFile !1050, !mergedLineNum !1145
+  %call22 = call %struct.regex_t* @re_compile(i8* %6), !dbg !1147, !sourceFile !1050, !mergedLineNum !1145
+  call void @llvm.dbg.value(metadata %struct.regex_t* %call22, metadata !1148, metadata !DIExpression()), !dbg !1134, !sourceFile !1050, !mergedLineNum !115
+  %arrayidx23 = getelementptr inbounds [4096 x i8*], [4096 x i8*]* %corpus, i64 0, i64 %conv17, !dbg !1152, !sourceFile !1050, !mergedLineNum !1153
+  %7 = load i8*, i8** %arrayidx23, align 8, !dbg !1152, !sourceFile !1050, !mergedLineNum !1153
+  %call24 = call i32 @re_matchp(%struct.regex_t* %call22, i8* %7, i32* %match_length), !dbg !1154, !sourceFile !1050, !mergedLineNum !1153
+  call void @llvm.dbg.value(metadata i32 %call24, metadata !1155, metadata !DIExpression()), !dbg !1134, !sourceFile !1050, !mergedLineNum !115
+  %cmp25 = icmp sge i32 %call24, 0, !dbg !1156, !sourceFile !1050, !mergedLineNum !396
+  %conv26 = zext i1 %cmp25 to i32, !dbg !1156, !sourceFile !1050, !mergedLineNum !396
+  call void @llvm.dbg.value(metadata i32 %conv26, metadata !1157, metadata !DIExpression()), !dbg !1134, !sourceFile !1050, !mergedLineNum !115
+  %arrayidx27 = getelementptr inbounds [4096 x i32], [4096 x i32]* %expected_matches, i64 0, i64 %conv17, !dbg !1158, !sourceFile !1050, !mergedLineNum !1159
+  %8 = load i32, i32* %arrayidx27, align 4, !dbg !1158, !sourceFile !1050, !mergedLineNum !1159
+  %cmp28 = icmp eq i32 %conv26, %8, !dbg !1160, !sourceFile !1050, !mergedLineNum !1159
+  %conv29 = zext i1 %cmp28 to i32, !dbg !1160, !sourceFile !1050, !mergedLineNum !1159
+  %conv30 = sext i32 %conv29 to i64, !dbg !1161, !sourceFile !1050, !mergedLineNum !1159
+  %add = add i64 %checksum.0, %conv30, !dbg !1162, !sourceFile !1050, !mergedLineNum !1159
+  call void @llvm.dbg.value(metadata i64 %add, metadata !1119, metadata !DIExpression()), !dbg !1118, !sourceFile !1050, !mergedLineNum !115
+  %9 = load i32, i32* %match_length, align 4, !dbg !1163, !sourceFile !1050, !mergedLineNum !404
+  %add31 = add nsw i32 %9, 1, !dbg !1164, !sourceFile !1050, !mergedLineNum !404
+  %conv32 = sext i32 %add31 to i64, !dbg !1165, !sourceFile !1050, !mergedLineNum !404
+  %add33 = add i64 %conv20, 3, !dbg !1166, !sourceFile !1050, !mergedLineNum !404
+  %mul = mul i64 %conv32, %add33, !dbg !1167, !sourceFile !1050, !mergedLineNum !404
+  %add34 = add i64 %add, %mul, !dbg !1168, !sourceFile !1050, !mergedLineNum !404
+  call void @llvm.dbg.value(metadata i64 %add34, metadata !1119, metadata !DIExpression()), !dbg !1118, !sourceFile !1050, !mergedLineNum !115
+  br label %for.inc35, !dbg !1169, !sourceFile !1050, !mergedLineNum !1170
+
+for.inc35:                                        ; preds = %for.body13
+  %inc36 = add nsw i64 %i9.0, 1, !dbg !1171, !sourceFile !1050, !mergedLineNum !1126
+  call void @llvm.dbg.value(metadata i64 %inc36, metadata !1122, metadata !DIExpression()), !dbg !1124, !sourceFile !1050, !mergedLineNum !115
+  br label %for.cond10, !dbg !1172, !llvm.loop !1173, !sourceFile !1050, !mergedLineNum !1126
+
+for.end37:                                        ; preds = %for.cond10
+  %call38 = call i32 (i8*, ...) @printf(i8* getelementptr inbounds ([6 x i8], [6 x i8]* @.str.23, i64 0, i64 0), i64 %checksum.0), !dbg !1175, !sourceFile !1050, !mergedLineNum !1176
+  ret i32 0, !dbg !1177, !sourceFile !1050, !mergedLineNum !1178
+}
+
+; Function Attrs: noinline nounwind uwtable
+define internal i32 @next_u32(i32* %state) #0 !dbg !1179 {
+entry:
+  call void @llvm.dbg.value(metadata i32* %state, metadata !1183, metadata !DIExpression()), !dbg !1184, !sourceFile !1050, !mergedLineNum !115
+  %0 = load i32, i32* %state, align 4, !dbg !1185, !sourceFile !1050, !mergedLineNum !1186
+  call void @llvm.dbg.value(metadata i32 %0, metadata !1187, metadata !DIExpression()), !dbg !1184, !sourceFile !1050, !mergedLineNum !115
+  %shl = shl i32 %0, 13, !dbg !1188, !sourceFile !1050, !mergedLineNum !1189
+  %xor = xor i32 %0, %shl, !dbg !1190, !sourceFile !1050, !mergedLineNum !1189
+  call void @llvm.dbg.value(metadata i32 %xor, metadata !1187, metadata !DIExpression()), !dbg !1184, !sourceFile !1050, !mergedLineNum !115
+  %shr = lshr i32 %xor, 17, !dbg !1191, !sourceFile !1050, !mergedLineNum !1192
+  %xor1 = xor i32 %xor, %shr, !dbg !1193, !sourceFile !1050, !mergedLineNum !1192
+  call void @llvm.dbg.value(metadata i32 %xor1, metadata !1187, metadata !DIExpression()), !dbg !1184, !sourceFile !1050, !mergedLineNum !115
+  %shl2 = shl i32 %xor1, 5, !dbg !1194, !sourceFile !1050, !mergedLineNum !1195
+  %xor3 = xor i32 %xor1, %shl2, !dbg !1196, !sourceFile !1050, !mergedLineNum !1195
+  call void @llvm.dbg.value(metadata i32 %xor3, metadata !1187, metadata !DIExpression()), !dbg !1184, !sourceFile !1050, !mergedLineNum !115
+  store i32 %xor3, i32* %state, align 4, !dbg !1197, !sourceFile !1050, !mergedLineNum !1198
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  ret i32 %xor3, !dbg !1199, !sourceFile !1050, !mergedLineNum !1200
+}
+
+; Function Attrs: noinline nounwind uwtable
+define internal i64 @read_repeats() #0 !dbg !1201 {
+entry:
+  %end = alloca i8*, align 8, !sourceFile !1050, !mergedLineNum !279
+  %call = call i8* @getenv(i8* getelementptr inbounds ([19 x i8], [19 x i8]* @.str.25, i64 0, i64 0)) #7, !dbg !1204, !sourceFile !1050, !mergedLineNum !1205
+  call void @llvm.dbg.value(metadata i8* %call, metadata !1206, metadata !DIExpression()), !dbg !1207, !sourceFile !1050, !mergedLineNum !115
+  %cmp = icmp eq i8* %call, null, !dbg !1208, !sourceFile !1050, !mergedLineNum !1210
+  %cfmse.dci_gep = getelementptr [8 x i8], [8 x i8]* @cfmse.dci_gv, i64 0, i64 0
+  br i1 %cmp, label %if.then, label %lor.lhs.false, !dbg !1211, !sourceFile !1050, !mergedLineNum !1210
+
+lor.lhs.false:                                    ; preds = %entry
+  %arrayidx = getelementptr inbounds i8, i8* %call, i64 0, !dbg !1212, !sourceFile !1050, !mergedLineNum !1210
+  %0 = load i8, i8* %arrayidx, align 1, !dbg !1212, !sourceFile !1050, !mergedLineNum !1210
+  %conv = sext i8 %0 to i32, !dbg !1212, !sourceFile !1050, !mergedLineNum !1210
+  %cmp1 = icmp eq i32 %conv, 0, !dbg !1213, !sourceFile !1050, !mergedLineNum !1210
+  br i1 %cmp1, label %if.then, label %if.end, !dbg !1214, !sourceFile !1050, !mergedLineNum !1210
+
+if.then:                                          ; preds = %lor.lhs.false, %entry
+  br label %return, !dbg !1215, !sourceFile !1050, !mergedLineNum !1217
+
+if.end:                                           ; preds = %lor.lhs.false
+  call void @llvm.dbg.declare(metadata i8** %end, metadata !1218, metadata !DIExpression()), !dbg !1220, !sourceFile !1050, !mergedLineNum !1221
+  store i8* null, i8** %end, align 8, !dbg !1220, !sourceFile !1050, !mergedLineNum !1221
+  %call3 = call i64 @strtol(i8* %call, i8** %end, i32 10) #7, !dbg !1222, !sourceFile !1050, !mergedLineNum !1223
+  call void @llvm.dbg.value(metadata i64 %call3, metadata !1224, metadata !DIExpression()), !dbg !1207, !sourceFile !1050, !mergedLineNum !115
+  %1 = load i8*, i8** %end, align 8, !dbg !1225, !sourceFile !1050, !mergedLineNum !1227
+  %cmp4 = icmp eq i8* %1, %call, !dbg !1228, !sourceFile !1050, !mergedLineNum !1227
+  br i1 %cmp4, label %if.then9, label %lor.lhs.false6, !dbg !1229, !sourceFile !1050, !mergedLineNum !1227
+
+lor.lhs.false6:                                   ; preds = %if.end
+  %cmp7 = icmp sle i64 %call3, 0, !dbg !1230, !sourceFile !1050, !mergedLineNum !1227
+  br i1 %cmp7, label %if.then9, label %if.end10, !dbg !1231, !sourceFile !1050, !mergedLineNum !1227
+
+if.then9:                                         ; preds = %lor.lhs.false6, %if.end
+  br label %return, !dbg !1232, !sourceFile !1050, !mergedLineNum !1234
+
+if.end10:                                         ; preds = %lor.lhs.false6
+  br label %return, !dbg !1235, !sourceFile !1050, !mergedLineNum !1236
+
+return:                                           ; preds = %if.end10, %if.then9, %if.then
+  %retval.0 = phi i64 [ 2000000, %if.then ], [ 2000000, %if.then9 ], [ %call3, %if.end10 ], !dbg !1207, !sourceFile !1050, !mergedLineNum !115
+  ret i64 %retval.0, !dbg !1237, !sourceFile !1050, !mergedLineNum !1238
+}
+
+; Function Attrs: nounwind
+declare dso_local i8* @getenv(i8*) #5
+
+; Function Attrs: nounwind
+declare dso_local i64 @strtol(i8*, i8**, i32) #5
+
+; Function Attrs: nofree nosync nounwind readnone speculatable willreturn
+declare void @llvm.dbg.value(metadata, metadata, metadata) #1
+
+attributes #0 = { noinline nounwind uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #1 = { nofree nosync nounwind readnone speculatable willreturn }
+attributes #2 = { nounwind readnone willreturn "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #3 = { argmemonly nofree nounwind willreturn }
+attributes #4 = { "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #5 = { nounwind "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #6 = { nounwind readnone willreturn }
+attributes #7 = { nounwind }
+
+!llvm.dbg.cu = !{!22, !75}
+!llvm.ident = !{!102, !102}
+!llvm.module.flags = !{!103, !104, !105, !106, !107}
+
+!0 = !DIGlobalVariableExpression(var: !1, expr: !DIExpression())
+!1 = distinct !DIGlobalVariable(name: "re_compiled", scope: !2, file: !3, line: 114, type: !69, isLocal: true, isDefinition: true)
+!2 = distinct !DISubprogram(name: "re_compile", scope: !3, file: !3, line: 109, type: !4, scopeLine: 110, flags: DIFlagPrototyped, spFlags: DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!3 = !DIFile(filename: "re.c", directory: "/home/hassan/Desktop/systems-proj/benchmarks/tiny_regex_c")
+!4 = !DISubroutineType(types: !5)
+!5 = !{!6, !19}
+!6 = !DIDerivedType(tag: DW_TAG_typedef, name: "re_t", file: !7, line: 46, baseType: !8)
+!7 = !DIFile(filename: "re.h", directory: "/home/hassan/Desktop/systems-proj/benchmarks/tiny_regex_c")
+!8 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !9, size: 64)
+!9 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: "regex_t", file: !3, line: 44, size: 128, elements: !10)
+!10 = !{!11, !13}
+!11 = !DIDerivedType(tag: DW_TAG_member, name: "type", scope: !9, file: !3, line: 46, baseType: !12, size: 8)
+!12 = !DIBasicType(name: "unsigned char", size: 8, encoding: DW_ATE_unsigned_char)
+!13 = !DIDerivedType(tag: DW_TAG_member, name: "u", scope: !9, file: !3, line: 51, baseType: !14, size: 64, offset: 64)
+!14 = distinct !DICompositeType(tag: DW_TAG_union_type, scope: !9, file: !3, line: 47, size: 64, elements: !15)
+!15 = !{!16, !17}
+!16 = !DIDerivedType(tag: DW_TAG_member, name: "ch", scope: !14, file: !3, line: 49, baseType: !12, size: 8)
+!17 = !DIDerivedType(tag: DW_TAG_member, name: "ccl", scope: !14, file: !3, line: 50, baseType: !18, size: 64)
+!18 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !12, size: 64)
+!19 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !20, size: 64)
+!20 = !DIDerivedType(tag: DW_TAG_const_type, baseType: !21)
+!21 = !DIBasicType(name: "char", size: 8, encoding: DW_ATE_signed_char)
+!22 = distinct !DICompileUnit(language: DW_LANG_C99, file: !23, producer: "clang version 14.0.0 (https://github.com/kirshanthans/llvm-project-exp.git 3b74c1d027562c9ef84f89112ec3710d3e169ab5)", isOptimized: false, runtimeVersion: 0, emissionKind: FullDebug, enums: !24, retainedTypes: !59, globals: !62, splitDebugInlining: false, nameTableKind: None)
+!23 = !DIFile(filename: "/home/hassan/Desktop/systems-proj/benchmarks/tiny_regex_c/re.c", directory: "/home/hassan/Desktop/systems-proj/benchmarks/tiny_regex_c")
+!24 = !{!25, !44}
+!25 = !DICompositeType(tag: DW_TAG_enumeration_type, file: !3, line: 42, baseType: !26, size: 32, elements: !27)
+!26 = !DIBasicType(name: "unsigned int", size: 32, encoding: DW_ATE_unsigned)
+!27 = !{!28, !29, !30, !31, !32, !33, !34, !35, !36, !37, !38, !39, !40, !41, !42, !43}
+!28 = !DIEnumerator(name: "UNUSED", value: 0)
+!29 = !DIEnumerator(name: "DOT", value: 1)
+!30 = !DIEnumerator(name: "BEGIN", value: 2)
+!31 = !DIEnumerator(name: "END", value: 3)
+!32 = !DIEnumerator(name: "QUESTIONMARK", value: 4)
+!33 = !DIEnumerator(name: "STAR", value: 5)
+!34 = !DIEnumerator(name: "PLUS", value: 6)
+!35 = !DIEnumerator(name: "CHAR", value: 7)
+!36 = !DIEnumerator(name: "CHAR_CLASS", value: 8)
+!37 = !DIEnumerator(name: "INV_CHAR_CLASS", value: 9)
+!38 = !DIEnumerator(name: "DIGIT", value: 10)
+!39 = !DIEnumerator(name: "NOT_DIGIT", value: 11)
+!40 = !DIEnumerator(name: "ALPHA", value: 12)
+!41 = !DIEnumerator(name: "NOT_ALPHA", value: 13)
+!42 = !DIEnumerator(name: "WHITESPACE", value: 14)
+!43 = !DIEnumerator(name: "NOT_WHITESPACE", value: 15)
+!44 = !DICompositeType(tag: DW_TAG_enumeration_type, file: !45, line: 46, baseType: !26, size: 32, elements: !46)
+!45 = !DIFile(filename: "/usr/include/ctype.h", directory: "")
+!46 = !{!47, !48, !49, !50, !51, !52, !53, !54, !55, !56, !57, !58}
+!47 = !DIEnumerator(name: "_ISupper", value: 256)
+!48 = !DIEnumerator(name: "_ISlower", value: 512)
+!49 = !DIEnumerator(name: "_ISalpha", value: 1024)
+!50 = !DIEnumerator(name: "_ISdigit", value: 2048)
+!51 = !DIEnumerator(name: "_ISxdigit", value: 4096)
+!52 = !DIEnumerator(name: "_ISspace", value: 8192)
+!53 = !DIEnumerator(name: "_ISprint", value: 16384)
+!54 = !DIEnumerator(name: "_ISgraph", value: 32768)
+!55 = !DIEnumerator(name: "_ISblank", value: 1)
+!56 = !DIEnumerator(name: "_IScntrl", value: 2)
+!57 = !DIEnumerator(name: "_ISpunct", value: 4)
+!58 = !DIEnumerator(name: "_ISalnum", value: 8)
+!59 = !{!6, !19, !60, !61}
+!60 = !DIBasicType(name: "int", size: 32, encoding: DW_ATE_signed)
+!61 = !DIBasicType(name: "unsigned short", size: 16, encoding: DW_ATE_unsigned)
+!62 = !{!0, !63}
+!63 = !DIGlobalVariableExpression(var: !64, expr: !DIExpression())
+!64 = distinct !DIGlobalVariable(name: "ccl_buf", scope: !2, file: !3, line: 115, type: !65, isLocal: true, isDefinition: true)
+!65 = !DICompositeType(tag: DW_TAG_array_type, baseType: !12, size: 320, elements: !66)
+!66 = !{!67}
+!67 = !DISubrange(count: 40)
+!68 = !{}
+!69 = !DICompositeType(tag: DW_TAG_array_type, baseType: !70, size: 3840, elements: !71)
+!70 = !DIDerivedType(tag: DW_TAG_typedef, name: "regex_t", file: !3, line: 52, baseType: !9)
+!71 = !{!72}
+!72 = !DISubrange(count: 30)
+!73 = !DIGlobalVariableExpression(var: !74, expr: !DIExpression())
+!74 = distinct !DIGlobalVariable(name: "k_cases", scope: !75, file: !88, line: 16, type: !92, isLocal: true, isDefinition: true)
+!75 = distinct !DICompileUnit(language: DW_LANG_C99, file: !76, producer: "clang version 14.0.0 (https://github.com/kirshanthans/llvm-project-exp.git 3b74c1d027562c9ef84f89112ec3710d3e169ab5)", isOptimized: false, runtimeVersion: 0, emissionKind: FullDebug, enums: !68, retainedTypes: !77, globals: !85, splitDebugInlining: false, nameTableKind: None)
+!76 = !DIFile(filename: "/home/hassan/Desktop/systems-proj/benchmarks/tiny_regex_c/regex_workload.c", directory: "/home/hassan/Desktop/systems-proj/benchmarks/tiny_regex_c")
+!77 = !{!12, !78, !83, !84}
+!78 = !DIDerivedType(tag: DW_TAG_typedef, name: "uint64_t", file: !79, line: 27, baseType: !80)
+!79 = !DIFile(filename: "/usr/include/x86_64-linux-gnu/bits/stdint-uintn.h", directory: "")
+!80 = !DIDerivedType(tag: DW_TAG_typedef, name: "__uint64_t", file: !81, line: 45, baseType: !82)
+!81 = !DIFile(filename: "/usr/include/x86_64-linux-gnu/bits/types.h", directory: "")
+!82 = !DIBasicType(name: "long unsigned int", size: 64, encoding: DW_ATE_unsigned)
+!83 = !DIBasicType(name: "long long unsigned int", size: 64, encoding: DW_ATE_unsigned)
+!84 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: null, size: 64)
+!85 = !{!86, !73}
+!86 = !DIGlobalVariableExpression(var: !87, expr: !DIExpression(DW_OP_constu, 8, DW_OP_stack_value))
+!87 = distinct !DIGlobalVariable(name: "k_case_count", scope: !75, file: !88, line: 27, type: !89, isLocal: true, isDefinition: true)
+!88 = !DIFile(filename: "regex_workload.c", directory: "/home/hassan/Desktop/systems-proj/benchmarks/tiny_regex_c")
+!89 = !DIDerivedType(tag: DW_TAG_const_type, baseType: !90)
+!90 = !DIDerivedType(tag: DW_TAG_typedef, name: "size_t", file: !91, line: 46, baseType: !82)
+!91 = !DIFile(filename: "LLVM/safe-cfmse/build_cfmse/lib/clang/14.0.0/include/stddef.h", directory: "/home/hassan/Desktop")
+!92 = !DICompositeType(tag: DW_TAG_array_type, baseType: !93, size: 1536, elements: !100)
+!93 = !DIDerivedType(tag: DW_TAG_const_type, baseType: !94)
+!94 = !DIDerivedType(tag: DW_TAG_typedef, name: "RegexCase", file: !88, line: 14, baseType: !95)
+!95 = distinct !DICompositeType(tag: DW_TAG_structure_type, file: !88, line: 10, size: 192, elements: !96)
+!96 = !{!97, !98, !99}
+!97 = !DIDerivedType(tag: DW_TAG_member, name: "pattern", scope: !95, file: !88, line: 11, baseType: !19, size: 64)
+!98 = !DIDerivedType(tag: DW_TAG_member, name: "matching_text", scope: !95, file: !88, line: 12, baseType: !19, size: 64, offset: 64)
+!99 = !DIDerivedType(tag: DW_TAG_member, name: "failing_text", scope: !95, file: !88, line: 13, baseType: !19, size: 64, offset: 128)
+!100 = !{!101}
+!101 = !DISubrange(count: 8)
+!102 = !{!"clang version 14.0.0 (https://github.com/kirshanthans/llvm-project-exp.git 3b74c1d027562c9ef84f89112ec3710d3e169ab5)"}
+!103 = !{i32 7, !"Dwarf Version", i32 4}
+!104 = !{i32 2, !"Debug Info Version", i32 3}
+!105 = !{i32 1, !"wchar_size", i32 4}
+!106 = !{i32 7, !"uwtable", i32 1}
+!107 = !{i32 7, !"frame-pointer", i32 2}
+!108 = distinct !DISubprogram(name: "re_match", scope: !3, file: !3, line: 73, type: !109, scopeLine: 74, flags: DIFlagPrototyped, spFlags: DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!109 = !DISubroutineType(types: !110)
+!110 = !{!60, !19, !19, !111}
+!111 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !60, size: 64)
+!112 = !DILocalVariable(name: "pattern", arg: 1, scope: !108, file: !3, line: 73, type: !19)
+!113 = !DILocation(line: 0, scope: !108)
+!114 = !{!"re.c"}
+!115 = !{!"0"}
+!116 = !DILocalVariable(name: "text", arg: 2, scope: !108, file: !3, line: 73, type: !19)
+!117 = !DILocalVariable(name: "matchlength", arg: 3, scope: !108, file: !3, line: 73, type: !111)
+!118 = !DILocation(line: 75, column: 20, scope: !108)
+!119 = !{!"75"}
+!120 = !DILocation(line: 75, column: 10, scope: !108)
+!121 = !DILocation(line: 75, column: 3, scope: !108)
+!122 = !DILocalVariable(name: "pattern", arg: 1, scope: !2, file: !3, line: 109, type: !19)
+!123 = !DILocation(line: 0, scope: !2)
+!124 = !DILocalVariable(name: "ccl_bufidx", scope: !2, file: !3, line: 116, type: !60)
+!125 = !DILocalVariable(name: "i", scope: !2, file: !3, line: 119, type: !60)
+!126 = !DILocalVariable(name: "j", scope: !2, file: !3, line: 120, type: !60)
+!127 = !DILocation(line: 122, column: 3, scope: !2)
+!128 = !{!"122"}
+!129 = !DILocation(line: 116, column: 7, scope: !2)
+!130 = !{!"116"}
+!131 = !DILocation(line: 122, column: 10, scope: !2)
+!132 = !DILocation(line: 122, column: 21, scope: !2)
+!133 = !DILocation(line: 122, column: 34, scope: !2)
+!134 = !{!"-2,122"}
+!135 = !DILocation(line: 122, column: 37, scope: !2)
+!136 = !DILocation(line: 124, column: 9, scope: !137)
+!137 = distinct !DILexicalBlock(scope: !2, file: !3, line: 123, column: 3)
+!138 = !{!"124"}
+!139 = !DILocalVariable(name: "c", scope: !2, file: !3, line: 118, type: !21)
+!140 = !DILocation(line: 126, column: 13, scope: !137)
+!141 = !{!"126"}
+!142 = !DILocation(line: 126, column: 5, scope: !137)
+!143 = !DILocation(line: 129, column: 22, scope: !144)
+!144 = distinct !DILexicalBlock(scope: !145, file: !3, line: 129, column: 17)
+!145 = distinct !DILexicalBlock(scope: !137, file: !3, line: 127, column: 5)
+!146 = !{!"129"}
+!147 = !DILocation(line: 129, column: 37, scope: !144)
+!148 = !DILocation(line: 129, column: 42, scope: !144)
+!149 = !DILocation(line: 129, column: 63, scope: !145)
+!150 = !DILocation(line: 130, column: 22, scope: !151)
+!151 = distinct !DILexicalBlock(scope: !145, file: !3, line: 130, column: 17)
+!152 = !{!"130"}
+!153 = !DILocation(line: 130, column: 37, scope: !151)
+!154 = !DILocation(line: 130, column: 42, scope: !151)
+!155 = !DILocation(line: 130, column: 63, scope: !145)
+!156 = !DILocation(line: 131, column: 22, scope: !157)
+!157 = distinct !DILexicalBlock(scope: !145, file: !3, line: 131, column: 17)
+!158 = !{!"131"}
+!159 = !DILocation(line: 131, column: 37, scope: !157)
+!160 = !DILocation(line: 131, column: 42, scope: !157)
+!161 = !DILocation(line: 131, column: 63, scope: !145)
+!162 = !DILocation(line: 132, column: 22, scope: !163)
+!163 = distinct !DILexicalBlock(scope: !145, file: !3, line: 132, column: 17)
+!164 = !{!"132"}
+!165 = !DILocation(line: 132, column: 37, scope: !163)
+!166 = !DILocation(line: 132, column: 42, scope: !163)
+!167 = !DILocation(line: 132, column: 63, scope: !145)
+!168 = !DILocation(line: 133, column: 22, scope: !169)
+!169 = distinct !DILexicalBlock(scope: !145, file: !3, line: 133, column: 17)
+!170 = !{!"133"}
+!171 = !DILocation(line: 133, column: 37, scope: !169)
+!172 = !DILocation(line: 133, column: 42, scope: !169)
+!173 = !DILocation(line: 133, column: 63, scope: !145)
+!174 = !DILocation(line: 134, column: 22, scope: !175)
+!175 = distinct !DILexicalBlock(scope: !145, file: !3, line: 134, column: 17)
+!176 = !{!"134"}
+!177 = !DILocation(line: 134, column: 37, scope: !175)
+!178 = !DILocation(line: 134, column: 42, scope: !175)
+!179 = !DILocation(line: 134, column: 63, scope: !145)
+!180 = !DILocation(line: 140, column: 22, scope: !181)
+!181 = distinct !DILexicalBlock(scope: !182, file: !3, line: 140, column: 13)
+!182 = distinct !DILexicalBlock(scope: !145, file: !3, line: 139, column: 7)
+!183 = !{!"140"}
+!184 = !DILocation(line: 140, column: 13, scope: !181)
+!185 = !DILocation(line: 140, column: 26, scope: !181)
+!186 = !DILocation(line: 140, column: 13, scope: !182)
+!187 = !DILocation(line: 143, column: 13, scope: !188)
+!188 = distinct !DILexicalBlock(scope: !181, file: !3, line: 141, column: 9)
+!189 = !{!"143"}
+!190 = !DILocation(line: 145, column: 19, scope: !188)
+!191 = !{!"145"}
+!192 = !DILocation(line: 145, column: 11, scope: !188)
+!193 = !DILocation(line: 148, column: 28, scope: !194)
+!194 = distinct !DILexicalBlock(scope: !195, file: !3, line: 148, column: 23)
+!195 = distinct !DILexicalBlock(scope: !188, file: !3, line: 146, column: 11)
+!196 = !{!"148"}
+!197 = !DILocation(line: 148, column: 43, scope: !194)
+!198 = !DILocation(line: 148, column: 48, scope: !194)
+!199 = !DILocation(line: 148, column: 70, scope: !195)
+!200 = !DILocation(line: 149, column: 28, scope: !201)
+!201 = distinct !DILexicalBlock(scope: !195, file: !3, line: 149, column: 23)
+!202 = !{!"149"}
+!203 = !DILocation(line: 149, column: 43, scope: !201)
+!204 = !DILocation(line: 149, column: 48, scope: !201)
+!205 = !DILocation(line: 149, column: 70, scope: !195)
+!206 = !DILocation(line: 150, column: 28, scope: !207)
+!207 = distinct !DILexicalBlock(scope: !195, file: !3, line: 150, column: 23)
+!208 = !{!"150"}
+!209 = !DILocation(line: 150, column: 43, scope: !207)
+!210 = !DILocation(line: 150, column: 48, scope: !207)
+!211 = !DILocation(line: 150, column: 70, scope: !195)
+!212 = !DILocation(line: 151, column: 28, scope: !213)
+!213 = distinct !DILexicalBlock(scope: !195, file: !3, line: 151, column: 23)
+!214 = !{!"151"}
+!215 = !DILocation(line: 151, column: 43, scope: !213)
+!216 = !DILocation(line: 151, column: 48, scope: !213)
+!217 = !DILocation(line: 151, column: 70, scope: !195)
+!218 = !DILocation(line: 152, column: 28, scope: !219)
+!219 = distinct !DILexicalBlock(scope: !195, file: !3, line: 152, column: 23)
+!220 = !{!"152"}
+!221 = !DILocation(line: 152, column: 43, scope: !219)
+!222 = !DILocation(line: 152, column: 48, scope: !219)
+!223 = !DILocation(line: 152, column: 70, scope: !195)
+!224 = !DILocation(line: 153, column: 28, scope: !225)
+!225 = distinct !DILexicalBlock(scope: !195, file: !3, line: 153, column: 23)
+!226 = !{!"153"}
+!227 = !DILocation(line: 153, column: 43, scope: !225)
+!228 = !DILocation(line: 153, column: 48, scope: !225)
+!229 = !DILocation(line: 153, column: 70, scope: !195)
+!230 = !DILocation(line: 158, column: 15, scope: !231)
+!231 = distinct !DILexicalBlock(scope: !195, file: !3, line: 157, column: 13)
+!232 = !{!"158"}
+!233 = !DILocation(line: 158, column: 30, scope: !231)
+!234 = !DILocation(line: 158, column: 35, scope: !231)
+!235 = !DILocation(line: 159, column: 37, scope: !231)
+!236 = !{!"159"}
+!237 = !DILocation(line: 159, column: 15, scope: !231)
+!238 = !DILocation(line: 159, column: 30, scope: !231)
+!239 = !DILocation(line: 159, column: 32, scope: !231)
+!240 = !DILocation(line: 159, column: 35, scope: !231)
+!241 = !DILocation(line: 160, column: 15, scope: !195)
+!242 = !{!"160"}
+!243 = !DILocation(line: 162, column: 9, scope: !188)
+!244 = !{!"162"}
+!245 = !DILocation(line: 171, column: 9, scope: !145)
+!246 = !{!"171"}
+!247 = !DILocalVariable(name: "buf_begin", scope: !248, file: !3, line: 177, type: !60)
+!248 = distinct !DILexicalBlock(scope: !145, file: !3, line: 175, column: 7)
+!249 = !DILocation(line: 0, scope: !248)
+!250 = !DILocation(line: 180, column: 22, scope: !251)
+!251 = distinct !DILexicalBlock(scope: !248, file: !3, line: 180, column: 13)
+!252 = !{!"180"}
+!253 = !DILocation(line: 180, column: 13, scope: !251)
+!254 = !DILocation(line: 180, column: 26, scope: !251)
+!255 = !DILocation(line: 180, column: 13, scope: !248)
+!256 = !DILocation(line: 182, column: 11, scope: !257)
+!257 = distinct !DILexicalBlock(scope: !251, file: !3, line: 181, column: 9)
+!258 = !{!"182"}
+!259 = !DILocation(line: 182, column: 26, scope: !257)
+!260 = !DILocation(line: 182, column: 31, scope: !257)
+!261 = !DILocation(line: 183, column: 13, scope: !257)
+!262 = !{!"183"}
+!263 = !DILocation(line: 184, column: 24, scope: !264)
+!264 = distinct !DILexicalBlock(scope: !257, file: !3, line: 184, column: 15)
+!265 = !{!"184"}
+!266 = !DILocation(line: 184, column: 15, scope: !264)
+!267 = !DILocation(line: 184, column: 28, scope: !264)
+!268 = !DILocation(line: 184, column: 15, scope: !257)
+!269 = !DILocation(line: 186, column: 13, scope: !270)
+!270 = distinct !DILexicalBlock(scope: !264, file: !3, line: 185, column: 11)
+!271 = !{!"186"}
+!272 = !DILocation(line: 188, column: 9, scope: !257)
+!273 = !{!"188"}
+!274 = !DILocation(line: 191, column: 11, scope: !275)
+!275 = distinct !DILexicalBlock(scope: !251, file: !3, line: 190, column: 9)
+!276 = !{!"191"}
+!277 = !DILocation(line: 191, column: 26, scope: !275)
+!278 = !DILocation(line: 191, column: 31, scope: !275)
+!279 = !{!"-1"}
+!280 = !DILocation(line: 195, column: 9, scope: !248)
+!281 = !{!"195"}
+!282 = !DILocation(line: 195, column: 29, scope: !248)
+!283 = !DILocation(line: 195, column: 21, scope: !248)
+!284 = !DILocation(line: 195, column: 34, scope: !248)
+!285 = !DILocation(line: 196, column: 17, scope: !248)
+!286 = !{!"196"}
+!287 = !DILocation(line: 196, column: 21, scope: !248)
+!288 = !DILocation(line: 196, column: 34, scope: !248)
+!289 = !DILocation(line: 198, column: 15, scope: !290)
+!290 = distinct !DILexicalBlock(scope: !291, file: !3, line: 198, column: 15)
+!291 = distinct !DILexicalBlock(scope: !248, file: !3, line: 197, column: 9)
+!292 = !{!"198"}
+!293 = !DILocation(line: 198, column: 26, scope: !290)
+!294 = !DILocation(line: 198, column: 15, scope: !291)
+!295 = !DILocation(line: 200, column: 28, scope: !296)
+!296 = distinct !DILexicalBlock(scope: !297, file: !3, line: 200, column: 17)
+!297 = distinct !DILexicalBlock(scope: !290, file: !3, line: 199, column: 11)
+!298 = !{!"200"}
+!299 = !DILocation(line: 200, column: 17, scope: !297)
+!300 = !DILocation(line: 203, column: 15, scope: !301)
+!301 = distinct !DILexicalBlock(scope: !296, file: !3, line: 201, column: 13)
+!302 = !{!"203"}
+!303 = !DILocation(line: 205, column: 26, scope: !304)
+!304 = distinct !DILexicalBlock(scope: !297, file: !3, line: 205, column: 17)
+!305 = !{!"205"}
+!306 = !DILocation(line: 205, column: 17, scope: !304)
+!307 = !DILocation(line: 205, column: 30, scope: !304)
+!308 = !DILocation(line: 205, column: 17, scope: !297)
+!309 = !DILocation(line: 207, column: 15, scope: !310)
+!310 = distinct !DILexicalBlock(scope: !304, file: !3, line: 206, column: 13)
+!311 = !{!"207"}
+!312 = !DILocation(line: 209, column: 46, scope: !297)
+!313 = !{!"209"}
+!314 = !DILocation(line: 209, column: 37, scope: !297)
+!315 = !DILocation(line: 209, column: 31, scope: !297)
+!316 = !DILocation(line: 209, column: 13, scope: !297)
+!317 = !DILocation(line: 209, column: 35, scope: !297)
+!318 = !DILocation(line: 210, column: 11, scope: !297)
+!319 = !{!"210"}
+!320 = !DILocation(line: 211, column: 31, scope: !321)
+!321 = distinct !DILexicalBlock(scope: !290, file: !3, line: 211, column: 20)
+!322 = !{!"211"}
+!323 = !DILocation(line: 211, column: 20, scope: !290)
+!324 = !DILocation(line: 214, column: 15, scope: !325)
+!325 = distinct !DILexicalBlock(scope: !321, file: !3, line: 212, column: 11)
+!326 = !{!"214"}
+!327 = !DILocation(line: 216, column: 35, scope: !291)
+!328 = !{!"216"}
+!329 = !DILocation(line: 216, column: 29, scope: !291)
+!330 = !DILocation(line: 216, column: 11, scope: !291)
+!331 = !DILocation(line: 216, column: 33, scope: !291)
+!332 = distinct !{!332, !280, !333, !334}
+!333 = !DILocation(line: 217, column: 9, scope: !248)
+!334 = !{!"llvm.loop.mustprogress"}
+!335 = !DILocation(line: 218, column: 24, scope: !336)
+!336 = distinct !DILexicalBlock(scope: !248, file: !3, line: 218, column: 13)
+!337 = !{!"218"}
+!338 = !DILocation(line: 218, column: 13, scope: !248)
+!339 = !DILocation(line: 222, column: 13, scope: !340)
+!340 = distinct !DILexicalBlock(scope: !336, file: !3, line: 219, column: 9)
+!341 = !{!"222"}
+!342 = !DILocation(line: 225, column: 27, scope: !248)
+!343 = !{!"225"}
+!344 = !DILocation(line: 225, column: 9, scope: !248)
+!345 = !DILocation(line: 225, column: 31, scope: !248)
+!346 = !DILocation(line: 226, column: 33, scope: !248)
+!347 = !{!"226"}
+!348 = !DILocation(line: 226, column: 9, scope: !248)
+!349 = !DILocation(line: 226, column: 24, scope: !248)
+!350 = !DILocation(line: 226, column: 26, scope: !248)
+!351 = !DILocation(line: 226, column: 30, scope: !248)
+!352 = !DILocation(line: 227, column: 9, scope: !145)
+!353 = !{!"227"}
+!354 = !DILocation(line: 232, column: 9, scope: !355)
+!355 = distinct !DILexicalBlock(scope: !145, file: !3, line: 231, column: 7)
+!356 = !{!"232"}
+!357 = !DILocation(line: 232, column: 24, scope: !355)
+!358 = !DILocation(line: 232, column: 29, scope: !355)
+!359 = !DILocation(line: 233, column: 9, scope: !355)
+!360 = !{!"233"}
+!361 = !DILocation(line: 233, column: 24, scope: !355)
+!362 = !DILocation(line: 233, column: 26, scope: !355)
+!363 = !DILocation(line: 233, column: 29, scope: !355)
+!364 = !DILocation(line: 234, column: 9, scope: !145)
+!365 = !{!"234"}
+!366 = !DILocation(line: 237, column: 9, scope: !367)
+!367 = distinct !DILexicalBlock(scope: !137, file: !3, line: 237, column: 9)
+!368 = !{!"237"}
+!369 = !DILocation(line: 237, column: 20, scope: !367)
+!370 = !DILocation(line: 237, column: 9, scope: !137)
+!371 = !DILocation(line: 239, column: 7, scope: !372)
+!372 = distinct !DILexicalBlock(scope: !367, file: !3, line: 238, column: 5)
+!373 = !{!"239"}
+!374 = !DILocation(line: 242, column: 7, scope: !137)
+!375 = !{!"242"}
+!376 = !DILocation(line: 243, column: 7, scope: !137)
+!377 = !{!"243"}
+!378 = distinct !{!378, !127, !379, !334}
+!379 = !DILocation(line: 244, column: 3, scope: !2)
+!380 = !DILocation(line: 246, column: 3, scope: !2)
+!381 = !{!"246"}
+!382 = !DILocation(line: 246, column: 18, scope: !2)
+!383 = !DILocation(line: 246, column: 23, scope: !2)
+!384 = !DILocation(line: 248, column: 3, scope: !2)
+!385 = !{!"248"}
+!386 = !DILocation(line: 249, column: 1, scope: !2)
+!387 = !{!"249"}
+!388 = distinct !DISubprogram(name: "re_matchp", scope: !3, file: !3, line: 78, type: !389, scopeLine: 79, flags: DIFlagPrototyped, spFlags: DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!389 = !DISubroutineType(types: !390)
+!390 = !{!60, !6, !19, !111}
+!391 = !DILocalVariable(name: "pattern", arg: 1, scope: !388, file: !3, line: 78, type: !6)
+!392 = !DILocation(line: 0, scope: !388)
+!393 = !DILocalVariable(name: "text", arg: 2, scope: !388, file: !3, line: 78, type: !19)
+!394 = !DILocalVariable(name: "matchlength", arg: 3, scope: !388, file: !3, line: 78, type: !111)
+!395 = !DILocation(line: 80, column: 16, scope: !388)
+!396 = !{!"80"}
+!397 = !DILocation(line: 81, column: 15, scope: !398)
+!398 = distinct !DILexicalBlock(scope: !388, file: !3, line: 81, column: 7)
+!399 = !{!"81"}
+!400 = !DILocation(line: 81, column: 7, scope: !388)
+!401 = !DILocation(line: 83, column: 9, scope: !402)
+!402 = distinct !DILexicalBlock(scope: !403, file: !3, line: 83, column: 9)
+!403 = distinct !DILexicalBlock(scope: !398, file: !3, line: 82, column: 3)
+!404 = !{!"83"}
+!405 = !DILocation(line: 83, column: 20, scope: !402)
+!406 = !DILocation(line: 83, column: 25, scope: !402)
+!407 = !DILocation(line: 83, column: 9, scope: !403)
+!408 = !DILocation(line: 85, column: 30, scope: !409)
+!409 = distinct !DILexicalBlock(scope: !402, file: !3, line: 84, column: 5)
+!410 = !{!"85"}
+!411 = !DILocation(line: 85, column: 16, scope: !409)
+!412 = !DILocation(line: 85, column: 15, scope: !409)
+!413 = !DILocation(line: 85, column: 7, scope: !409)
+!414 = !DILocalVariable(name: "idx", scope: !415, file: !3, line: 89, type: !60)
+!415 = distinct !DILexicalBlock(scope: !402, file: !3, line: 88, column: 5)
+!416 = !DILocation(line: 0, scope: !415)
+!417 = !DILocation(line: 91, column: 7, scope: !415)
+!418 = !{!"91"}
+!419 = !DILocation(line: 93, column: 13, scope: !420)
+!420 = distinct !DILexicalBlock(scope: !415, file: !3, line: 92, column: 7)
+!421 = !{!"93"}
+!422 = !DILocation(line: 95, column: 13, scope: !423)
+!423 = distinct !DILexicalBlock(scope: !420, file: !3, line: 95, column: 13)
+!424 = !{!"95"}
+!425 = !DILocation(line: 95, column: 13, scope: !420)
+!426 = !DILocation(line: 97, column: 15, scope: !427)
+!427 = distinct !DILexicalBlock(scope: !428, file: !3, line: 97, column: 15)
+!428 = distinct !DILexicalBlock(scope: !423, file: !3, line: 96, column: 9)
+!429 = !{!"97"}
+!430 = !DILocation(line: 97, column: 23, scope: !427)
+!431 = !DILocation(line: 102, column: 7, scope: !420)
+!432 = !{!"102"}
+!433 = !DILocation(line: 103, column: 19, scope: !415)
+!434 = !{!"103"}
+!435 = !DILocation(line: 103, column: 14, scope: !415)
+!436 = !DILocation(line: 103, column: 22, scope: !415)
+!437 = distinct !{!437, !417, !438, !334}
+!438 = !DILocation(line: 103, column: 29, scope: !415)
+!439 = !DILocation(line: 105, column: 3, scope: !403)
+!440 = !{!"105"}
+!441 = !DILocation(line: 106, column: 3, scope: !388)
+!442 = !{!"106"}
+!443 = !DILocation(line: 107, column: 1, scope: !388)
+!444 = !{!"107"}
+!445 = distinct !DISubprogram(name: "matchpattern", scope: !3, file: !3, line: 493, type: !446, scopeLine: 494, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!446 = !DISubroutineType(types: !447)
+!447 = !{!60, !448, !19, !111}
+!448 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !70, size: 64)
+!449 = !DILocalVariable(name: "pattern", arg: 1, scope: !445, file: !3, line: 493, type: !448)
+!450 = !DILocation(line: 0, scope: !445)
+!451 = !DILocalVariable(name: "text", arg: 2, scope: !445, file: !3, line: 493, type: !19)
+!452 = !DILocalVariable(name: "matchlength", arg: 3, scope: !445, file: !3, line: 493, type: !111)
+!453 = !DILocation(line: 495, column: 13, scope: !445)
+!454 = !{!"495"}
+!455 = !DILocalVariable(name: "pre", scope: !445, file: !3, line: 495, type: !60)
+!456 = !DILocation(line: 496, column: 3, scope: !445)
+!457 = !{!"496"}
+!458 = !DILocation(line: 498, column: 10, scope: !459)
+!459 = distinct !DILexicalBlock(scope: !460, file: !3, line: 498, column: 9)
+!460 = distinct !DILexicalBlock(scope: !445, file: !3, line: 497, column: 3)
+!461 = !{!"498"}
+!462 = !DILocation(line: 498, column: 21, scope: !459)
+!463 = !DILocation(line: 498, column: 26, scope: !459)
+!464 = !DILocation(line: 498, column: 37, scope: !459)
+!465 = !DILocation(line: 498, column: 41, scope: !459)
+!466 = !DILocation(line: 498, column: 52, scope: !459)
+!467 = !DILocation(line: 498, column: 57, scope: !459)
+!468 = !DILocation(line: 498, column: 9, scope: !460)
+!469 = !DILocation(line: 500, column: 28, scope: !470)
+!470 = distinct !DILexicalBlock(scope: !459, file: !3, line: 499, column: 5)
+!471 = !{!"500"}
+!472 = !DILocation(line: 500, column: 41, scope: !470)
+!473 = !DILocation(line: 500, column: 14, scope: !470)
+!474 = !DILocation(line: 500, column: 7, scope: !470)
+!475 = !DILocation(line: 502, column: 14, scope: !476)
+!476 = distinct !DILexicalBlock(scope: !459, file: !3, line: 502, column: 14)
+!477 = !{!"502"}
+!478 = !DILocation(line: 502, column: 25, scope: !476)
+!479 = !DILocation(line: 502, column: 30, scope: !476)
+!480 = !DILocation(line: 502, column: 14, scope: !459)
+!481 = !DILocation(line: 504, column: 24, scope: !482)
+!482 = distinct !DILexicalBlock(scope: !476, file: !3, line: 503, column: 5)
+!483 = !{!"504"}
+!484 = !DILocation(line: 504, column: 37, scope: !482)
+!485 = !DILocation(line: 504, column: 14, scope: !482)
+!486 = !DILocation(line: 504, column: 7, scope: !482)
+!487 = !DILocation(line: 506, column: 14, scope: !488)
+!488 = distinct !DILexicalBlock(scope: !476, file: !3, line: 506, column: 14)
+!489 = !{!"506"}
+!490 = !DILocation(line: 506, column: 25, scope: !488)
+!491 = !DILocation(line: 506, column: 30, scope: !488)
+!492 = !DILocation(line: 506, column: 14, scope: !476)
+!493 = !DILocation(line: 508, column: 24, scope: !494)
+!494 = distinct !DILexicalBlock(scope: !488, file: !3, line: 507, column: 5)
+!495 = !{!"508"}
+!496 = !DILocation(line: 508, column: 37, scope: !494)
+!497 = !DILocation(line: 508, column: 14, scope: !494)
+!498 = !DILocation(line: 508, column: 7, scope: !494)
+!499 = !DILocation(line: 510, column: 15, scope: !500)
+!500 = distinct !DILexicalBlock(scope: !488, file: !3, line: 510, column: 14)
+!501 = !{!"510"}
+!502 = !DILocation(line: 510, column: 26, scope: !500)
+!503 = !DILocation(line: 510, column: 31, scope: !500)
+!504 = !DILocation(line: 510, column: 39, scope: !500)
+!505 = !DILocation(line: 510, column: 42, scope: !500)
+!506 = !DILocation(line: 510, column: 53, scope: !500)
+!507 = !DILocation(line: 510, column: 58, scope: !500)
+!508 = !DILocation(line: 510, column: 14, scope: !488)
+!509 = !DILocation(line: 512, column: 15, scope: !510)
+!510 = distinct !DILexicalBlock(scope: !500, file: !3, line: 511, column: 5)
+!511 = !{!"512"}
+!512 = !DILocation(line: 512, column: 23, scope: !510)
+!513 = !DILocation(line: 512, column: 7, scope: !510)
+!514 = !DILocation(line: 520, column: 17, scope: !460)
+!515 = !{!"520"}
+!516 = !DILocation(line: 521, column: 3, scope: !460)
+!517 = !{!"521"}
+!518 = !DILocation(line: 522, column: 11, scope: !445)
+!519 = !{!"522"}
+!520 = !DILocation(line: 522, column: 19, scope: !445)
+!521 = !DILocation(line: 522, column: 28, scope: !445)
+!522 = !DILocation(line: 522, column: 48, scope: !445)
+!523 = !DILocation(line: 522, column: 57, scope: !445)
+!524 = !DILocation(line: 522, column: 52, scope: !445)
+!525 = !DILocation(line: 522, column: 31, scope: !445)
+!526 = distinct !{!526, !456, !527, !334}
+!527 = !DILocation(line: 522, column: 60, scope: !445)
+!528 = !DILocation(line: 524, column: 16, scope: !445)
+!529 = !{!"524"}
+!530 = !DILocation(line: 525, column: 3, scope: !445)
+!531 = !{!"525"}
+!532 = !DILocation(line: 526, column: 1, scope: !445)
+!533 = !{!"526"}
+!534 = distinct !DISubprogram(name: "matchquestion", scope: !3, file: !3, line: 438, type: !535, scopeLine: 439, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!535 = !DISubroutineType(types: !536)
+!536 = !{!60, !70, !448, !19, !111}
+!537 = !DILocalVariable(name: "p", arg: 1, scope: !534, file: !3, line: 438, type: !70)
+!538 = !DILocation(line: 438, column: 34, scope: !534)
+!539 = !{!"438"}
+!540 = !DILocalVariable(name: "pattern", arg: 2, scope: !534, file: !3, line: 438, type: !448)
+!541 = !DILocation(line: 0, scope: !534)
+!542 = !DILocalVariable(name: "text", arg: 3, scope: !534, file: !3, line: 438, type: !19)
+!543 = !DILocalVariable(name: "matchlength", arg: 4, scope: !534, file: !3, line: 438, type: !111)
+!544 = !DILocation(line: 440, column: 9, scope: !545)
+!545 = distinct !DILexicalBlock(scope: !534, file: !3, line: 440, column: 7)
+!546 = !{!"440"}
+!547 = !DILocation(line: 440, column: 7, scope: !545)
+!548 = !DILocation(line: 440, column: 14, scope: !545)
+!549 = !DILocation(line: 440, column: 7, scope: !534)
+!550 = !DILocation(line: 441, column: 5, scope: !545)
+!551 = !{!"441"}
+!552 = !DILocation(line: 442, column: 7, scope: !553)
+!553 = distinct !DILexicalBlock(scope: !534, file: !3, line: 442, column: 7)
+!554 = !{!"442"}
+!555 = !DILocation(line: 442, column: 7, scope: !534)
+!556 = !DILocation(line: 443, column: 7, scope: !553)
+!557 = !{!"443"}
+!558 = !DILocation(line: 444, column: 7, scope: !559)
+!559 = distinct !DILexicalBlock(scope: !534, file: !3, line: 444, column: 7)
+!560 = !{!"444"}
+!561 = !DILocation(line: 444, column: 13, scope: !559)
+!562 = !DILocation(line: 444, column: 33, scope: !559)
+!563 = !DILocation(line: 444, column: 28, scope: !559)
+!564 = !DILocation(line: 444, column: 16, scope: !559)
+!565 = !DILocation(line: 444, column: 7, scope: !534)
+!566 = !DILocation(line: 446, column: 9, scope: !567)
+!567 = distinct !DILexicalBlock(scope: !568, file: !3, line: 446, column: 9)
+!568 = distinct !DILexicalBlock(scope: !559, file: !3, line: 445, column: 3)
+!569 = !{!"446"}
+!570 = !DILocation(line: 446, column: 9, scope: !568)
+!571 = !DILocation(line: 448, column: 21, scope: !572)
+!572 = distinct !DILexicalBlock(scope: !567, file: !3, line: 447, column: 5)
+!573 = !{!"448"}
+!574 = !DILocation(line: 449, column: 7, scope: !572)
+!575 = !{!"449"}
+!576 = !DILocation(line: 451, column: 3, scope: !568)
+!577 = !{!"451"}
+!578 = !DILocation(line: 452, column: 3, scope: !534)
+!579 = !{!"452"}
+!580 = !DILocation(line: 453, column: 1, scope: !534)
+!581 = !{!"453"}
+!582 = distinct !DISubprogram(name: "matchstar", scope: !3, file: !3, line: 400, type: !535, scopeLine: 401, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!583 = !DILocalVariable(name: "p", arg: 1, scope: !582, file: !3, line: 400, type: !70)
+!584 = !DILocation(line: 400, column: 30, scope: !582)
+!585 = !{!"400"}
+!586 = !DILocalVariable(name: "pattern", arg: 2, scope: !582, file: !3, line: 400, type: !448)
+!587 = !DILocation(line: 0, scope: !582)
+!588 = !DILocalVariable(name: "text", arg: 3, scope: !582, file: !3, line: 400, type: !19)
+!589 = !DILocalVariable(name: "matchlength", arg: 4, scope: !582, file: !3, line: 400, type: !111)
+!590 = !DILocation(line: 402, column: 16, scope: !582)
+!591 = !{!"402"}
+!592 = !DILocalVariable(name: "prelen", scope: !582, file: !3, line: 402, type: !60)
+!593 = !DILocalVariable(name: "prepoint", scope: !582, file: !3, line: 403, type: !19)
+!594 = !DILocation(line: 404, column: 3, scope: !582)
+!595 = !{!"404"}
+!596 = !DILocation(line: 404, column: 11, scope: !582)
+!597 = !DILocation(line: 404, column: 19, scope: !582)
+!598 = !DILocation(line: 404, column: 28, scope: !582)
+!599 = !DILocation(line: 404, column: 43, scope: !582)
+!600 = !DILocation(line: 404, column: 31, scope: !582)
+!601 = !DILocation(line: 406, column: 9, scope: !602)
+!602 = distinct !DILexicalBlock(scope: !582, file: !3, line: 405, column: 3)
+!603 = !{!"406"}
+!604 = !DILocation(line: 407, column: 19, scope: !602)
+!605 = !{!"407"}
+!606 = distinct !{!606, !594, !607, !334}
+!607 = !DILocation(line: 408, column: 3, scope: !582)
+!608 = !DILocation(line: 409, column: 3, scope: !582)
+!609 = !{!"409"}
+!610 = !DILocation(line: 409, column: 15, scope: !582)
+!611 = !DILocation(line: 411, column: 35, scope: !612)
+!612 = distinct !DILexicalBlock(scope: !613, file: !3, line: 411, column: 9)
+!613 = distinct !DILexicalBlock(scope: !582, file: !3, line: 410, column: 3)
+!614 = !{!"411"}
+!615 = !DILocation(line: 411, column: 9, scope: !612)
+!616 = !DILocation(line: 411, column: 9, scope: !613)
+!617 = !DILocation(line: 412, column: 7, scope: !612)
+!618 = !{!"412"}
+!619 = !DILocation(line: 413, column: 19, scope: !613)
+!620 = !{!"413"}
+!621 = distinct !{!621, !608, !622, !334}
+!622 = !DILocation(line: 414, column: 3, scope: !582)
+!623 = !DILocation(line: 416, column: 16, scope: !582)
+!624 = !{!"416"}
+!625 = !DILocation(line: 417, column: 3, scope: !582)
+!626 = !{!"417"}
+!627 = !DILocation(line: 418, column: 1, scope: !582)
+!628 = !{!"418"}
+!629 = distinct !DISubprogram(name: "matchplus", scope: !3, file: !3, line: 420, type: !535, scopeLine: 421, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!630 = !DILocalVariable(name: "p", arg: 1, scope: !629, file: !3, line: 420, type: !70)
+!631 = !DILocation(line: 420, column: 30, scope: !629)
+!632 = !{!"420"}
+!633 = !DILocalVariable(name: "pattern", arg: 2, scope: !629, file: !3, line: 420, type: !448)
+!634 = !DILocation(line: 0, scope: !629)
+!635 = !DILocalVariable(name: "text", arg: 3, scope: !629, file: !3, line: 420, type: !19)
+!636 = !DILocalVariable(name: "matchlength", arg: 4, scope: !629, file: !3, line: 420, type: !111)
+!637 = !DILocalVariable(name: "prepoint", scope: !629, file: !3, line: 422, type: !19)
+!638 = !DILocation(line: 423, column: 3, scope: !629)
+!639 = !{!"423"}
+!640 = !DILocation(line: 423, column: 11, scope: !629)
+!641 = !DILocation(line: 423, column: 19, scope: !629)
+!642 = !DILocation(line: 423, column: 28, scope: !629)
+!643 = !DILocation(line: 423, column: 43, scope: !629)
+!644 = !DILocation(line: 423, column: 31, scope: !629)
+!645 = !DILocation(line: 425, column: 9, scope: !646)
+!646 = distinct !DILexicalBlock(scope: !629, file: !3, line: 424, column: 3)
+!647 = !{!"425"}
+!648 = !DILocation(line: 426, column: 19, scope: !646)
+!649 = !{!"426"}
+!650 = distinct !{!650, !638, !651, !334}
+!651 = !DILocation(line: 427, column: 3, scope: !629)
+!652 = !DILocation(line: 428, column: 3, scope: !629)
+!653 = !{!"428"}
+!654 = !DILocation(line: 428, column: 15, scope: !629)
+!655 = !DILocation(line: 430, column: 35, scope: !656)
+!656 = distinct !DILexicalBlock(scope: !657, file: !3, line: 430, column: 9)
+!657 = distinct !DILexicalBlock(scope: !629, file: !3, line: 429, column: 3)
+!658 = !{!"430"}
+!659 = !DILocation(line: 430, column: 9, scope: !656)
+!660 = !DILocation(line: 430, column: 9, scope: !657)
+!661 = !DILocation(line: 431, column: 7, scope: !656)
+!662 = !{!"431"}
+!663 = !DILocation(line: 432, column: 19, scope: !657)
+!664 = !{!"432"}
+!665 = distinct !{!665, !652, !666, !334}
+!666 = !DILocation(line: 433, column: 3, scope: !629)
+!667 = !DILocation(line: 435, column: 3, scope: !629)
+!668 = !{!"435"}
+!669 = !DILocation(line: 436, column: 1, scope: !629)
+!670 = !{!"436"}
+!671 = distinct !DISubprogram(name: "matchone", scope: !3, file: !3, line: 383, type: !672, scopeLine: 384, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!672 = !DISubroutineType(types: !673)
+!673 = !{!60, !70, !21}
+!674 = !DILocalVariable(name: "p", arg: 1, scope: !671, file: !3, line: 383, type: !70)
+!675 = !DILocation(line: 383, column: 29, scope: !671)
+!676 = !{!"383"}
+!677 = !DILocalVariable(name: "c", arg: 2, scope: !671, file: !3, line: 383, type: !21)
+!678 = !DILocation(line: 0, scope: !671)
+!679 = !DILocation(line: 385, column: 13, scope: !671)
+!680 = !{!"385"}
+!681 = !DILocation(line: 385, column: 11, scope: !671)
+!682 = !DILocation(line: 385, column: 3, scope: !671)
+!683 = !DILocation(line: 387, column: 33, scope: !684)
+!684 = distinct !DILexicalBlock(scope: !671, file: !3, line: 386, column: 3)
+!685 = !{!"387"}
+!686 = !DILocation(line: 387, column: 26, scope: !684)
+!687 = !DILocation(line: 388, column: 67, scope: !684)
+!688 = !{!"388"}
+!689 = !DILocation(line: 388, column: 69, scope: !684)
+!690 = !DILocation(line: 388, column: 34, scope: !684)
+!691 = !DILocation(line: 388, column: 26, scope: !684)
+!692 = !DILocation(line: 389, column: 67, scope: !684)
+!693 = !{!"389"}
+!694 = !DILocation(line: 389, column: 69, scope: !684)
+!695 = !DILocation(line: 389, column: 34, scope: !684)
+!696 = !DILocation(line: 389, column: 33, scope: !684)
+!697 = !DILocation(line: 389, column: 26, scope: !684)
+!698 = !DILocation(line: 390, column: 34, scope: !684)
+!699 = !{!"390"}
+!700 = !DILocation(line: 390, column: 26, scope: !684)
+!701 = !DILocation(line: 391, column: 34, scope: !684)
+!702 = !{!"391"}
+!703 = !DILocation(line: 391, column: 33, scope: !684)
+!704 = !DILocation(line: 391, column: 26, scope: !684)
+!705 = !DILocation(line: 392, column: 34, scope: !684)
+!706 = !{!"392"}
+!707 = !DILocation(line: 392, column: 26, scope: !684)
+!708 = !DILocation(line: 393, column: 34, scope: !684)
+!709 = !{!"393"}
+!710 = !DILocation(line: 393, column: 33, scope: !684)
+!711 = !DILocation(line: 393, column: 26, scope: !684)
+!712 = !DILocation(line: 394, column: 34, scope: !684)
+!713 = !{!"394"}
+!714 = !DILocation(line: 394, column: 26, scope: !684)
+!715 = !DILocation(line: 395, column: 34, scope: !684)
+!716 = !{!"395"}
+!717 = !DILocation(line: 395, column: 33, scope: !684)
+!718 = !DILocation(line: 395, column: 26, scope: !684)
+!719 = !DILocation(line: 396, column: 37, scope: !684)
+!720 = !{!"396"}
+!721 = !DILocation(line: 396, column: 39, scope: !684)
+!722 = !DILocation(line: 396, column: 35, scope: !684)
+!723 = !DILocation(line: 396, column: 45, scope: !684)
+!724 = !DILocation(line: 396, column: 42, scope: !684)
+!725 = !DILocation(line: 396, column: 26, scope: !684)
+!726 = !DILocation(line: 0, scope: !684)
+!727 = !DILocation(line: 398, column: 1, scope: !671)
+!728 = !{!"398"}
+!729 = distinct !DISubprogram(name: "matchdot", scope: !3, file: !3, line: 317, type: !730, scopeLine: 318, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!730 = !DISubroutineType(types: !731)
+!731 = !{!60, !21}
+!732 = !DILocalVariable(name: "c", arg: 1, scope: !729, file: !3, line: 317, type: !21)
+!733 = !DILocation(line: 0, scope: !729)
+!734 = !DILocation(line: 321, column: 3, scope: !729)
+!735 = !{!"321"}
+!736 = distinct !DISubprogram(name: "matchcharclass", scope: !3, file: !3, line: 345, type: !737, scopeLine: 346, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!737 = !DISubroutineType(types: !738)
+!738 = !{!60, !21, !19}
+!739 = !DILocalVariable(name: "c", arg: 1, scope: !736, file: !3, line: 345, type: !21)
+!740 = !DILocation(line: 0, scope: !736)
+!741 = !DILocalVariable(name: "str", arg: 2, scope: !736, file: !3, line: 345, type: !19)
+!742 = !DILocation(line: 347, column: 3, scope: !736)
+!743 = !{!"347"}
+!744 = !DILocation(line: 349, column: 9, scope: !745)
+!745 = distinct !DILexicalBlock(scope: !746, file: !3, line: 349, column: 9)
+!746 = distinct !DILexicalBlock(scope: !736, file: !3, line: 348, column: 3)
+!747 = !{!"349"}
+!748 = !DILocation(line: 349, column: 9, scope: !746)
+!749 = !DILocation(line: 351, column: 7, scope: !750)
+!750 = distinct !DILexicalBlock(scope: !745, file: !3, line: 350, column: 5)
+!751 = !{!"351"}
+!752 = !DILocation(line: 353, column: 14, scope: !753)
+!753 = distinct !DILexicalBlock(scope: !745, file: !3, line: 353, column: 14)
+!754 = !{!"353"}
+!755 = !DILocation(line: 353, column: 21, scope: !753)
+!756 = !DILocation(line: 353, column: 14, scope: !745)
+!757 = !DILocation(line: 356, column: 11, scope: !758)
+!758 = distinct !DILexicalBlock(scope: !753, file: !3, line: 354, column: 5)
+!759 = !{!"356"}
+!760 = !DILocation(line: 357, column: 11, scope: !761)
+!761 = distinct !DILexicalBlock(scope: !758, file: !3, line: 357, column: 11)
+!762 = !{!"357"}
+!763 = !DILocation(line: 357, column: 11, scope: !758)
+!764 = !DILocation(line: 359, column: 9, scope: !765)
+!765 = distinct !DILexicalBlock(scope: !761, file: !3, line: 358, column: 7)
+!766 = !{!"359"}
+!767 = !DILocation(line: 361, column: 17, scope: !768)
+!768 = distinct !DILexicalBlock(scope: !761, file: !3, line: 361, column: 16)
+!769 = !{!"361"}
+!770 = !DILocation(line: 361, column: 22, scope: !768)
+!771 = !DILocation(line: 361, column: 19, scope: !768)
+!772 = !DILocation(line: 361, column: 30, scope: !768)
+!773 = !DILocation(line: 361, column: 34, scope: !768)
+!774 = !DILocation(line: 361, column: 16, scope: !761)
+!775 = !DILocation(line: 363, column: 9, scope: !776)
+!776 = distinct !DILexicalBlock(scope: !768, file: !3, line: 362, column: 7)
+!777 = !{!"363"}
+!778 = !DILocation(line: 365, column: 5, scope: !758)
+!779 = !{!"365"}
+!780 = !DILocation(line: 366, column: 14, scope: !781)
+!781 = distinct !DILexicalBlock(scope: !753, file: !3, line: 366, column: 14)
+!782 = !{!"366"}
+!783 = !DILocation(line: 366, column: 19, scope: !781)
+!784 = !DILocation(line: 366, column: 16, scope: !781)
+!785 = !DILocation(line: 366, column: 14, scope: !753)
+!786 = !DILocation(line: 368, column: 11, scope: !787)
+!787 = distinct !DILexicalBlock(scope: !788, file: !3, line: 368, column: 11)
+!788 = distinct !DILexicalBlock(scope: !781, file: !3, line: 367, column: 5)
+!789 = !{!"368"}
+!790 = !DILocation(line: 368, column: 13, scope: !787)
+!791 = !DILocation(line: 368, column: 11, scope: !788)
+!792 = !DILocation(line: 370, column: 18, scope: !793)
+!793 = distinct !DILexicalBlock(scope: !787, file: !3, line: 369, column: 7)
+!794 = !{!"370"}
+!795 = !DILocation(line: 370, column: 26, scope: !793)
+!796 = !DILocation(line: 370, column: 39, scope: !793)
+!797 = !{!"370,-2"}
+!798 = !DILocation(line: 370, column: 46, scope: !793)
+!799 = !DILocation(line: 370, column: 35, scope: !793)
+!800 = !DILocation(line: 370, column: 9, scope: !793)
+!801 = !DILocation(line: 374, column: 9, scope: !802)
+!802 = distinct !DILexicalBlock(scope: !787, file: !3, line: 373, column: 7)
+!803 = !{!"374"}
+!804 = !DILocation(line: 377, column: 3, scope: !746)
+!805 = !{!"377"}
+!806 = !DILocation(line: 378, column: 14, scope: !736)
+!807 = !{!"378"}
+!808 = !DILocation(line: 378, column: 10, scope: !736)
+!809 = !DILocation(line: 378, column: 17, scope: !736)
+!810 = distinct !{!810, !742, !811, !334}
+!811 = !DILocation(line: 378, column: 24, scope: !736)
+!812 = !DILocation(line: 380, column: 3, scope: !736)
+!813 = !{!"380"}
+!814 = !DILocation(line: 381, column: 1, scope: !736)
+!815 = !{!"381"}
+!816 = distinct !DISubprogram(name: "matchdigit", scope: !3, file: !3, line: 291, type: !730, scopeLine: 292, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!817 = !DILocalVariable(name: "c", arg: 1, scope: !816, file: !3, line: 291, type: !21)
+!818 = !DILocation(line: 0, scope: !816)
+!819 = !DILocation(line: 293, column: 10, scope: !816)
+!820 = !{!"293"}
+!821 = !DILocation(line: 293, column: 3, scope: !816)
+!822 = distinct !DISubprogram(name: "matchalphanum", scope: !3, file: !3, line: 303, type: !730, scopeLine: 304, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!823 = !DILocalVariable(name: "c", arg: 1, scope: !822, file: !3, line: 303, type: !21)
+!824 = !DILocation(line: 0, scope: !822)
+!825 = !DILocation(line: 305, column: 12, scope: !822)
+!826 = !{!"305"}
+!827 = !DILocation(line: 305, column: 14, scope: !822)
+!828 = !DILocation(line: 305, column: 22, scope: !822)
+!829 = !DILocation(line: 305, column: 25, scope: !822)
+!830 = !DILocation(line: 305, column: 39, scope: !822)
+!831 = !DILocation(line: 305, column: 42, scope: !822)
+!832 = !DILocation(line: 305, column: 3, scope: !822)
+!833 = distinct !DISubprogram(name: "matchwhitespace", scope: !3, file: !3, line: 299, type: !730, scopeLine: 300, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!834 = !DILocalVariable(name: "c", arg: 1, scope: !833, file: !3, line: 299, type: !21)
+!835 = !DILocation(line: 0, scope: !833)
+!836 = !DILocation(line: 301, column: 10, scope: !833)
+!837 = !{!"301"}
+!838 = !DILocation(line: 301, column: 3, scope: !833)
+!839 = distinct !DISubprogram(name: "matchalpha", scope: !3, file: !3, line: 295, type: !730, scopeLine: 296, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!840 = !DILocalVariable(name: "c", arg: 1, scope: !839, file: !3, line: 295, type: !21)
+!841 = !DILocation(line: 0, scope: !839)
+!842 = !DILocation(line: 297, column: 10, scope: !839)
+!843 = !{!"297"}
+!844 = !DILocation(line: 297, column: 3, scope: !839)
+!845 = distinct !DISubprogram(name: "matchrange", scope: !3, file: !3, line: 307, type: !737, scopeLine: 308, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!846 = !DILocalVariable(name: "c", arg: 1, scope: !845, file: !3, line: 307, type: !21)
+!847 = !DILocation(line: 0, scope: !845)
+!848 = !DILocalVariable(name: "str", arg: 2, scope: !845, file: !3, line: 307, type: !19)
+!849 = !DILocation(line: 309, column: 16, scope: !845)
+!850 = !{!"309"}
+!851 = !DILocation(line: 309, column: 18, scope: !845)
+!852 = !DILocation(line: 310, column: 12, scope: !845)
+!853 = !{!"310"}
+!854 = !DILocation(line: 310, column: 16, scope: !845)
+!855 = !DILocation(line: 310, column: 23, scope: !845)
+!856 = !DILocation(line: 311, column: 12, scope: !845)
+!857 = !{!"311"}
+!858 = !DILocation(line: 311, column: 16, scope: !845)
+!859 = !DILocation(line: 311, column: 23, scope: !845)
+!860 = !DILocation(line: 312, column: 12, scope: !845)
+!861 = !{!"312"}
+!862 = !DILocation(line: 312, column: 16, scope: !845)
+!863 = !DILocation(line: 312, column: 23, scope: !845)
+!864 = !DILocation(line: 313, column: 12, scope: !845)
+!865 = !{!"313"}
+!866 = !DILocation(line: 313, column: 16, scope: !845)
+!867 = !DILocation(line: 313, column: 23, scope: !845)
+!868 = !DILocation(line: 314, column: 12, scope: !845)
+!869 = !{!"314"}
+!870 = !DILocation(line: 314, column: 21, scope: !845)
+!871 = !DILocation(line: 314, column: 26, scope: !845)
+!872 = !DILocation(line: 314, column: 23, scope: !845)
+!873 = !DILocation(line: 315, column: 21, scope: !845)
+!874 = !{!"-2,315"}
+!875 = !DILocation(line: 315, column: 26, scope: !845)
+!876 = !DILocation(line: 315, column: 23, scope: !845)
+!877 = !DILocation(line: 309, column: 3, scope: !845)
+!878 = distinct !DISubprogram(name: "matchmetachar", scope: !3, file: !3, line: 331, type: !737, scopeLine: 332, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!879 = !DILocalVariable(name: "c", arg: 1, scope: !878, file: !3, line: 331, type: !21)
+!880 = !DILocation(line: 0, scope: !878)
+!881 = !DILocalVariable(name: "str", arg: 2, scope: !878, file: !3, line: 331, type: !19)
+!882 = !DILocation(line: 333, column: 11, scope: !878)
+!883 = !{!"333"}
+!884 = !DILocation(line: 333, column: 3, scope: !878)
+!885 = !DILocation(line: 335, column: 23, scope: !886)
+!886 = distinct !DILexicalBlock(scope: !878, file: !3, line: 334, column: 3)
+!887 = !{!"335"}
+!888 = !DILocation(line: 335, column: 15, scope: !886)
+!889 = !DILocation(line: 336, column: 23, scope: !886)
+!890 = !{!"336"}
+!891 = !DILocation(line: 336, column: 22, scope: !886)
+!892 = !DILocation(line: 336, column: 15, scope: !886)
+!893 = !DILocation(line: 337, column: 23, scope: !886)
+!894 = !{!"337"}
+!895 = !DILocation(line: 337, column: 15, scope: !886)
+!896 = !DILocation(line: 338, column: 23, scope: !886)
+!897 = !{!"338"}
+!898 = !DILocation(line: 338, column: 22, scope: !886)
+!899 = !DILocation(line: 338, column: 15, scope: !886)
+!900 = !DILocation(line: 339, column: 23, scope: !886)
+!901 = !{!"339"}
+!902 = !DILocation(line: 339, column: 15, scope: !886)
+!903 = !DILocation(line: 340, column: 23, scope: !886)
+!904 = !{!"340"}
+!905 = !DILocation(line: 340, column: 22, scope: !886)
+!906 = !DILocation(line: 340, column: 15, scope: !886)
+!907 = !DILocation(line: 341, column: 23, scope: !886)
+!908 = !{!"341"}
+!909 = !DILocation(line: 341, column: 28, scope: !886)
+!910 = !DILocation(line: 341, column: 25, scope: !886)
+!911 = !DILocation(line: 341, column: 15, scope: !886)
+!912 = !DILocation(line: 0, scope: !886)
+!913 = !DILocation(line: 343, column: 1, scope: !878)
+!914 = !{!"343"}
+!915 = distinct !DISubprogram(name: "ismetachar", scope: !3, file: !3, line: 326, type: !730, scopeLine: 327, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!916 = !DILocalVariable(name: "c", arg: 1, scope: !915, file: !3, line: 326, type: !21)
+!917 = !DILocation(line: 0, scope: !915)
+!918 = !DILocation(line: 328, column: 12, scope: !915)
+!919 = !{!"328"}
+!920 = !DILocation(line: 328, column: 14, scope: !915)
+!921 = !DILocation(line: 328, column: 22, scope: !915)
+!922 = !DILocation(line: 328, column: 26, scope: !915)
+!923 = !DILocation(line: 328, column: 28, scope: !915)
+!924 = !DILocation(line: 328, column: 36, scope: !915)
+!925 = !DILocation(line: 328, column: 40, scope: !915)
+!926 = !DILocation(line: 328, column: 42, scope: !915)
+!927 = !DILocation(line: 328, column: 50, scope: !915)
+!928 = !DILocation(line: 328, column: 54, scope: !915)
+!929 = !DILocation(line: 328, column: 56, scope: !915)
+!930 = !DILocation(line: 328, column: 64, scope: !915)
+!931 = !DILocation(line: 328, column: 68, scope: !915)
+!932 = !DILocation(line: 328, column: 70, scope: !915)
+!933 = !DILocation(line: 328, column: 82, scope: !915)
+!934 = !{!"328,-2"}
+!935 = !DILocation(line: 328, column: 84, scope: !915)
+!936 = !DILocation(line: 328, column: 78, scope: !915)
+!937 = !DILocation(line: 328, column: 3, scope: !915)
+!938 = distinct !DISubprogram(name: "re_print", scope: !3, file: !3, line: 251, type: !939, scopeLine: 252, flags: DIFlagPrototyped, spFlags: DISPFlagDefinition, unit: !22, retainedNodes: !68)
+!939 = !DISubroutineType(types: !940)
+!940 = !{null, !448}
+!941 = !DILocalVariable(name: "pattern", arg: 1, scope: !938, file: !3, line: 251, type: !448)
+!942 = !DILocation(line: 0, scope: !938)
+!943 = !DILocalVariable(name: "types", scope: !938, file: !3, line: 253, type: !944)
+!944 = !DICompositeType(tag: DW_TAG_array_type, baseType: !19, size: 1088, elements: !945)
+!945 = !{!946}
+!946 = !DISubrange(count: 17)
+!947 = !DILocation(line: 253, column: 15, scope: !938)
+!948 = !{!"253"}
+!949 = !DILocalVariable(name: "i", scope: !938, file: !3, line: 255, type: !60)
+!950 = !DILocation(line: 258, column: 8, scope: !951)
+!951 = distinct !DILexicalBlock(scope: !938, file: !3, line: 258, column: 3)
+!952 = !{!"258"}
+!953 = !DILocation(line: 0, scope: !951)
+!954 = !DILocation(line: 258, column: 17, scope: !955)
+!955 = distinct !DILexicalBlock(scope: !951, file: !3, line: 258, column: 3)
+!956 = !DILocation(line: 258, column: 3, scope: !951)
+!957 = !DILocation(line: 260, column: 9, scope: !958)
+!958 = distinct !DILexicalBlock(scope: !959, file: !3, line: 260, column: 9)
+!959 = distinct !DILexicalBlock(scope: !955, file: !3, line: 259, column: 3)
+!960 = !{!"260"}
+!961 = !DILocation(line: 260, column: 20, scope: !958)
+!962 = !DILocation(line: 260, column: 25, scope: !958)
+!963 = !DILocation(line: 260, column: 9, scope: !959)
+!964 = !DILocation(line: 262, column: 7, scope: !965)
+!965 = distinct !DILexicalBlock(scope: !958, file: !3, line: 261, column: 5)
+!966 = !{!"262"}
+!967 = !DILocation(line: 265, column: 30, scope: !959)
+!968 = !{!"265"}
+!969 = !DILocation(line: 265, column: 41, scope: !959)
+!970 = !DILocation(line: 265, column: 24, scope: !959)
+!971 = !DILocation(line: 265, column: 5, scope: !959)
+!972 = !DILocation(line: 266, column: 9, scope: !973)
+!973 = distinct !DILexicalBlock(scope: !959, file: !3, line: 266, column: 9)
+!974 = !{!"266"}
+!975 = !DILocation(line: 266, column: 20, scope: !973)
+!976 = !DILocation(line: 266, column: 25, scope: !973)
+!977 = !DILocation(line: 266, column: 39, scope: !973)
+!978 = !DILocation(line: 266, column: 42, scope: !973)
+!979 = !DILocation(line: 266, column: 53, scope: !973)
+!980 = !DILocation(line: 266, column: 58, scope: !973)
+!981 = !DILocation(line: 266, column: 9, scope: !959)
+!982 = !DILocation(line: 268, column: 7, scope: !983)
+!983 = distinct !DILexicalBlock(scope: !973, file: !3, line: 267, column: 5)
+!984 = !{!"268"}
+!985 = !DILocalVariable(name: "j", scope: !938, file: !3, line: 256, type: !60)
+!986 = !DILocation(line: 269, column: 12, scope: !987)
+!987 = distinct !DILexicalBlock(scope: !983, file: !3, line: 269, column: 7)
+!988 = !{!"269"}
+!989 = !DILocation(line: 0, scope: !987)
+!990 = !DILocation(line: 269, column: 21, scope: !991)
+!991 = distinct !DILexicalBlock(scope: !987, file: !3, line: 269, column: 7)
+!992 = !DILocation(line: 269, column: 7, scope: !987)
+!993 = !DILocation(line: 271, column: 13, scope: !994)
+!994 = distinct !DILexicalBlock(scope: !991, file: !3, line: 270, column: 7)
+!995 = !{!"271"}
+!996 = !DILocation(line: 271, column: 24, scope: !994)
+!997 = !DILocation(line: 271, column: 26, scope: !994)
+!998 = !DILocalVariable(name: "c", scope: !938, file: !3, line: 257, type: !21)
+!999 = !DILocation(line: 272, column: 14, scope: !1000)
+!1000 = distinct !DILexicalBlock(scope: !994, file: !3, line: 272, column: 13)
+!1001 = !{!"272"}
+!1002 = !DILocation(line: 272, column: 16, scope: !1000)
+!1003 = !DILocation(line: 272, column: 25, scope: !1000)
+!1004 = !DILocation(line: 272, column: 29, scope: !1000)
+!1005 = !DILocation(line: 272, column: 31, scope: !1000)
+!1006 = !DILocation(line: 272, column: 13, scope: !994)
+!1007 = !DILocation(line: 274, column: 11, scope: !1008)
+!1008 = distinct !DILexicalBlock(scope: !1000, file: !3, line: 273, column: 9)
+!1009 = !{!"274"}
+!1010 = !DILocation(line: 276, column: 22, scope: !994)
+!1011 = !{!"276"}
+!1012 = !DILocation(line: 276, column: 9, scope: !994)
+!1013 = !DILocation(line: 277, column: 7, scope: !994)
+!1014 = !{!"277"}
+!1015 = !DILocation(line: 269, column: 43, scope: !991)
+!1016 = !DILocation(line: 269, column: 7, scope: !991)
+!1017 = distinct !{!1017, !992, !1018, !334}
+!1018 = !DILocation(line: 277, column: 7, scope: !987)
+!1019 = !DILocation(line: 278, column: 7, scope: !983)
+!1020 = !{!"278"}
+!1021 = !DILocation(line: 279, column: 5, scope: !983)
+!1022 = !{!"279"}
+!1023 = !DILocation(line: 280, column: 14, scope: !1024)
+!1024 = distinct !DILexicalBlock(scope: !973, file: !3, line: 280, column: 14)
+!1025 = !{!"280"}
+!1026 = !DILocation(line: 280, column: 25, scope: !1024)
+!1027 = !DILocation(line: 280, column: 30, scope: !1024)
+!1028 = !DILocation(line: 280, column: 14, scope: !973)
+!1029 = !DILocation(line: 282, column: 23, scope: !1030)
+!1030 = distinct !DILexicalBlock(scope: !1024, file: !3, line: 281, column: 5)
+!1031 = !{!"282"}
+!1032 = !DILocation(line: 282, column: 34, scope: !1030)
+!1033 = !DILocation(line: 282, column: 36, scope: !1030)
+!1034 = !DILocation(line: 282, column: 7, scope: !1030)
+!1035 = !DILocation(line: 283, column: 5, scope: !1030)
+!1036 = !{!"283"}
+!1037 = !DILocation(line: 284, column: 5, scope: !959)
+!1038 = !{!"284"}
+!1039 = !DILocation(line: 285, column: 3, scope: !959)
+!1040 = !{!"285"}
+!1041 = !DILocation(line: 258, column: 39, scope: !955)
+!1042 = !DILocation(line: 258, column: 3, scope: !955)
+!1043 = distinct !{!1043, !956, !1044, !334}
+!1044 = !DILocation(line: 285, column: 3, scope: !951)
+!1045 = !DILocation(line: 286, column: 1, scope: !938)
+!1046 = !{!"286"}
+!1047 = distinct !DISubprogram(name: "main", scope: !88, file: !88, line: 52, type: !1048, scopeLine: 52, flags: DIFlagPrototyped, spFlags: DISPFlagDefinition, unit: !75, retainedNodes: !68)
+!1048 = !DISubroutineType(types: !1049)
+!1049 = !{!60}
+!1050 = !{!"regex_workload.c"}
+!1051 = !DILocalVariable(name: "corpus", scope: !1047, file: !88, line: 53, type: !1052)
+!1052 = !DICompositeType(tag: DW_TAG_array_type, baseType: !19, size: 262144, elements: !1053)
+!1053 = !{!1054}
+!1054 = !DISubrange(count: 4096)
+!1055 = !DILocation(line: 53, column: 15, scope: !1047)
+!1056 = !{!"53"}
+!1057 = !DILocalVariable(name: "pattern_ids", scope: !1047, file: !88, line: 54, type: !1058)
+!1058 = !DICompositeType(tag: DW_TAG_array_type, baseType: !12, size: 32768, elements: !1053)
+!1059 = !DILocation(line: 54, column: 17, scope: !1047)
+!1060 = !{!"54"}
+!1061 = !DILocalVariable(name: "expected_matches", scope: !1047, file: !88, line: 55, type: !1062)
+!1062 = !DICompositeType(tag: DW_TAG_array_type, baseType: !60, size: 131072, elements: !1053)
+!1063 = !DILocation(line: 55, column: 7, scope: !1047)
+!1064 = !{!"55"}
+!1065 = !DILocalVariable(name: "seed", scope: !1047, file: !88, line: 56, type: !1066)
+!1066 = !DIDerivedType(tag: DW_TAG_typedef, name: "uint32_t", file: !79, line: 26, baseType: !1067)
+!1067 = !DIDerivedType(tag: DW_TAG_typedef, name: "__uint32_t", file: !81, line: 42, baseType: !26)
+!1068 = !DILocation(line: 56, column: 12, scope: !1047)
+!1069 = !{!"56"}
+!1070 = !DILocalVariable(name: "i", scope: !1071, file: !88, line: 58, type: !90)
+!1071 = distinct !DILexicalBlock(scope: !1047, file: !88, line: 58, column: 3)
+!1072 = !DILocation(line: 0, scope: !1071)
+!1073 = !DILocation(line: 58, column: 8, scope: !1071)
+!1074 = !{!"58"}
+!1075 = !DILocation(line: 58, column: 24, scope: !1076)
+!1076 = distinct !DILexicalBlock(scope: !1071, file: !88, line: 58, column: 3)
+!1077 = !DILocation(line: 58, column: 3, scope: !1071)
+!1078 = !DILocation(line: 59, column: 18, scope: !1079)
+!1079 = distinct !DILexicalBlock(scope: !1076, file: !88, line: 58, column: 44)
+!1080 = !{!"59"}
+!1081 = !DILocalVariable(name: "r", scope: !1079, file: !88, line: 59, type: !1066)
+!1082 = !DILocation(line: 0, scope: !1079)
+!1083 = !DILocation(line: 60, column: 25, scope: !1079)
+!1084 = !{!"60"}
+!1085 = !DILocation(line: 60, column: 27, scope: !1079)
+!1086 = !DILocalVariable(name: "pattern_id", scope: !1079, file: !88, line: 60, type: !90)
+!1087 = !DILocation(line: 61, column: 28, scope: !1079)
+!1088 = !{!"61"}
+!1089 = !DILocation(line: 61, column: 34, scope: !1079)
+!1090 = !DILocation(line: 61, column: 40, scope: !1079)
+!1091 = !DILocalVariable(name: "should_match", scope: !1079, file: !88, line: 61, type: !60)
+!1092 = !DILocation(line: 63, column: 22, scope: !1079)
+!1093 = !{!"63"}
+!1094 = !DILocation(line: 63, column: 5, scope: !1079)
+!1095 = !DILocation(line: 63, column: 20, scope: !1079)
+!1096 = !DILocation(line: 64, column: 5, scope: !1079)
+!1097 = !{!"64"}
+!1098 = !DILocation(line: 64, column: 25, scope: !1079)
+!1099 = !DILocation(line: 65, column: 17, scope: !1079)
+!1100 = !{!"65"}
+!1101 = !DILocation(line: 65, column: 32, scope: !1079)
+!1102 = !{!"65,66"}
+!1103 = !DILocation(line: 65, column: 52, scope: !1079)
+!1104 = !{!"-2,65"}
+!1105 = !{!"66,-2"}
+!1106 = !DILocation(line: 65, column: 5, scope: !1079)
+!1107 = !DILocation(line: 65, column: 15, scope: !1079)
+!1108 = !DILocation(line: 67, column: 3, scope: !1079)
+!1109 = !{!"67"}
+!1110 = !DILocation(line: 58, column: 39, scope: !1076)
+!1111 = !DILocation(line: 58, column: 3, scope: !1076)
+!1112 = distinct !{!1112, !1077, !1113, !334}
+!1113 = !DILocation(line: 67, column: 3, scope: !1071)
+!1114 = !DILocation(line: 69, column: 18, scope: !1047)
+!1115 = !{!"69"}
+!1116 = !DILocalVariable(name: "repeats", scope: !1047, file: !88, line: 69, type: !1117)
+!1117 = !DIBasicType(name: "long int", size: 64, encoding: DW_ATE_signed)
+!1118 = !DILocation(line: 0, scope: !1047)
+!1119 = !DILocalVariable(name: "checksum", scope: !1047, file: !88, line: 70, type: !78)
+!1120 = !DILocation(line: 71, column: 8, scope: !1047)
+!1121 = !{!"71"}
+!1122 = !DILocalVariable(name: "i", scope: !1123, file: !88, line: 73, type: !1117)
+!1123 = distinct !DILexicalBlock(scope: !1047, file: !88, line: 73, column: 3)
+!1124 = !DILocation(line: 0, scope: !1123)
+!1125 = !DILocation(line: 73, column: 8, scope: !1123)
+!1126 = !{!"73"}
+!1127 = !DILocation(line: 73, column: 22, scope: !1128)
+!1128 = distinct !DILexicalBlock(scope: !1123, file: !88, line: 73, column: 3)
+!1129 = !DILocation(line: 73, column: 3, scope: !1123)
+!1130 = !DILocation(line: 74, column: 18, scope: !1131)
+!1131 = distinct !DILexicalBlock(scope: !1128, file: !88, line: 73, column: 38)
+!1132 = !{!"74"}
+!1133 = !DILocalVariable(name: "r", scope: !1131, file: !88, line: 74, type: !1066)
+!1134 = !DILocation(line: 0, scope: !1131)
+!1135 = !DILocation(line: 75, column: 26, scope: !1131)
+!1136 = !DILocation(line: 75, column: 24, scope: !1131)
+!1137 = !DILocalVariable(name: "corpus_id", scope: !1131, file: !88, line: 75, type: !90)
+!1138 = !DILocation(line: 76, column: 25, scope: !1131)
+!1139 = !{!"76"}
+!1140 = !DILocalVariable(name: "pattern_id", scope: !1131, file: !88, line: 76, type: !90)
+!1141 = !DILocalVariable(name: "match_length", scope: !1131, file: !88, line: 77, type: !60)
+!1142 = !DILocation(line: 77, column: 9, scope: !1131)
+!1143 = !{!"77"}
+!1144 = !DILocation(line: 78, column: 29, scope: !1131)
+!1145 = !{!"78"}
+!1146 = !DILocation(line: 78, column: 49, scope: !1131)
+!1147 = !DILocation(line: 78, column: 18, scope: !1131)
+!1148 = !DILocalVariable(name: "regex", scope: !1131, file: !88, line: 78, type: !1149)
+!1149 = !DIDerivedType(tag: DW_TAG_typedef, name: "re_t", file: !7, line: 46, baseType: !1150)
+!1150 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !1151, size: 64)
+!1151 = !DICompositeType(tag: DW_TAG_structure_type, name: "regex_t", file: !7, line: 46, flags: DIFlagFwdDecl)
+!1152 = !DILocation(line: 79, column: 38, scope: !1131)
+!1153 = !{!"79"}
+!1154 = !DILocation(line: 79, column: 21, scope: !1131)
+!1155 = !DILocalVariable(name: "match_pos", scope: !1131, file: !88, line: 79, type: !60)
+!1156 = !DILocation(line: 80, column: 29, scope: !1131)
+!1157 = !DILocalVariable(name: "matched", scope: !1131, file: !88, line: 80, type: !60)
+!1158 = !DILocation(line: 82, column: 39, scope: !1131)
+!1159 = !{!"82"}
+!1160 = !DILocation(line: 82, column: 36, scope: !1131)
+!1161 = !DILocation(line: 82, column: 17, scope: !1131)
+!1162 = !DILocation(line: 82, column: 14, scope: !1131)
+!1163 = !DILocation(line: 83, column: 28, scope: !1131)
+!1164 = !DILocation(line: 83, column: 41, scope: !1131)
+!1165 = !DILocation(line: 83, column: 17, scope: !1131)
+!1166 = !DILocation(line: 83, column: 70, scope: !1131)
+!1167 = !DILocation(line: 83, column: 46, scope: !1131)
+!1168 = !DILocation(line: 83, column: 14, scope: !1131)
+!1169 = !DILocation(line: 84, column: 3, scope: !1131)
+!1170 = !{!"84"}
+!1171 = !DILocation(line: 73, column: 33, scope: !1128)
+!1172 = !DILocation(line: 73, column: 3, scope: !1128)
+!1173 = distinct !{!1173, !1129, !1174, !334}
+!1174 = !DILocation(line: 84, column: 3, scope: !1123)
+!1175 = !DILocation(line: 86, column: 3, scope: !1047)
+!1176 = !{!"86"}
+!1177 = !DILocation(line: 87, column: 3, scope: !1047)
+!1178 = !{!"87"}
+!1179 = distinct !DISubprogram(name: "next_u32", scope: !88, file: !88, line: 29, type: !1180, scopeLine: 29, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !75, retainedNodes: !68)
+!1180 = !DISubroutineType(types: !1181)
+!1181 = !{!1066, !1182}
+!1182 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !1066, size: 64)
+!1183 = !DILocalVariable(name: "state", arg: 1, scope: !1179, file: !88, line: 29, type: !1182)
+!1184 = !DILocation(line: 0, scope: !1179)
+!1185 = !DILocation(line: 30, column: 16, scope: !1179)
+!1186 = !{!"30"}
+!1187 = !DILocalVariable(name: "x", scope: !1179, file: !88, line: 30, type: !1066)
+!1188 = !DILocation(line: 31, column: 10, scope: !1179)
+!1189 = !{!"31"}
+!1190 = !DILocation(line: 31, column: 5, scope: !1179)
+!1191 = !DILocation(line: 32, column: 10, scope: !1179)
+!1192 = !{!"32"}
+!1193 = !DILocation(line: 32, column: 5, scope: !1179)
+!1194 = !DILocation(line: 33, column: 10, scope: !1179)
+!1195 = !{!"33"}
+!1196 = !DILocation(line: 33, column: 5, scope: !1179)
+!1197 = !DILocation(line: 34, column: 10, scope: !1179)
+!1198 = !{!"34"}
+!1199 = !DILocation(line: 35, column: 3, scope: !1179)
+!1200 = !{!"35"}
+!1201 = distinct !DISubprogram(name: "read_repeats", scope: !88, file: !88, line: 38, type: !1202, scopeLine: 38, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !75, retainedNodes: !68)
+!1202 = !DISubroutineType(types: !1203)
+!1203 = !{!1117}
+!1204 = !DILocation(line: 39, column: 21, scope: !1201)
+!1205 = !{!"39"}
+!1206 = !DILocalVariable(name: "raw", scope: !1201, file: !88, line: 39, type: !19)
+!1207 = !DILocation(line: 0, scope: !1201)
+!1208 = !DILocation(line: 40, column: 11, scope: !1209)
+!1209 = distinct !DILexicalBlock(scope: !1201, file: !88, line: 40, column: 7)
+!1210 = !{!"40"}
+!1211 = !DILocation(line: 40, column: 19, scope: !1209)
+!1212 = !DILocation(line: 40, column: 22, scope: !1209)
+!1213 = !DILocation(line: 40, column: 29, scope: !1209)
+!1214 = !DILocation(line: 40, column: 7, scope: !1201)
+!1215 = !DILocation(line: 41, column: 5, scope: !1216)
+!1216 = distinct !DILexicalBlock(scope: !1209, file: !88, line: 40, column: 38)
+!1217 = !{!"41"}
+!1218 = !DILocalVariable(name: "end", scope: !1201, file: !88, line: 44, type: !1219)
+!1219 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !21, size: 64)
+!1220 = !DILocation(line: 44, column: 9, scope: !1201)
+!1221 = !{!"44"}
+!1222 = !DILocation(line: 45, column: 18, scope: !1201)
+!1223 = !{!"45"}
+!1224 = !DILocalVariable(name: "repeats", scope: !1201, file: !88, line: 45, type: !1117)
+!1225 = !DILocation(line: 46, column: 7, scope: !1226)
+!1226 = distinct !DILexicalBlock(scope: !1201, file: !88, line: 46, column: 7)
+!1227 = !{!"46"}
+!1228 = !DILocation(line: 46, column: 11, scope: !1226)
+!1229 = !DILocation(line: 46, column: 18, scope: !1226)
+!1230 = !DILocation(line: 46, column: 29, scope: !1226)
+!1231 = !DILocation(line: 46, column: 7, scope: !1201)
+!1232 = !DILocation(line: 47, column: 5, scope: !1233)
+!1233 = distinct !DILexicalBlock(scope: !1226, file: !88, line: 46, column: 35)
+!1234 = !{!"47"}
+!1235 = !DILocation(line: 49, column: 3, scope: !1201)
+!1236 = !{!"49"}
+!1237 = !DILocation(line: 50, column: 1, scope: !1201)
+!1238 = !{!"50"}

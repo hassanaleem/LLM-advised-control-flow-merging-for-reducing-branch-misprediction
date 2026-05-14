@@ -1,0 +1,20 @@
+{
+  "edge_count": 3,
+  "edges": [
+    {
+      "source_address": "0x401312",
+      "target_address": "0x401401",
+      "samples": 21
+    },
+    {
+      "source_address": "0x4014aa",
+      "target_address": "0x4014b3",
+      "samples": 334
+    },
+    {
+      "source_address": "0x4014c4",
+      "target_address": "0x40150a",
+      "samples": 164
+    }
+  ]
+}

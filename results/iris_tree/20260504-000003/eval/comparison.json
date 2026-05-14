@@ -1,0 +1,274 @@
+{
+  "benchmark": "iris_tree",
+  "baseline_binary": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/static/iris_tree",
+  "merged_binary": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/merged/iris_tree.merged",
+  "naive_merged_binary": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/naive/iris_tree.naive-merged",
+  "baseline_perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/eval/baseline.perf-stat.csv",
+  "merged_perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/eval/merged.perf-stat.csv",
+  "naive_merged_perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/eval/naive-merged.perf-stat.csv",
+  "variants": {
+    "baseline": {
+      "binary": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/static/iris_tree",
+      "perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/eval/baseline.perf-stat.csv",
+      "runtime": {
+        "repetitions": 5,
+        "warmup_runs": 1,
+        "durations_sec": [
+          0.07926485000643879,
+          0.07764785992912948,
+          0.07726354198530316,
+          0.07748608395922929,
+          0.07834810705389827
+        ],
+        "min_sec": 0.07726354198530316,
+        "max_sec": 0.07926485000643879,
+        "mean_sec": 0.0780020885867998,
+        "median_sec": 0.07764785992912948
+      },
+      "perf_stat": {
+        "cycles": 739732867,
+        "instructions": 3758195687,
+        "branches": 418646827,
+        "branch-misses": 115872
+      }
+    },
+    "llm_merged": {
+      "binary": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/merged/iris_tree.merged",
+      "perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/eval/merged.perf-stat.csv",
+      "runtime": {
+        "repetitions": 5,
+        "warmup_runs": 1,
+        "durations_sec": [
+          0.07719161396380514,
+          0.07876182196196169,
+          0.07730599993374199,
+          0.07500416005495936,
+          0.07467223098501563
+        ],
+        "min_sec": 0.07467223098501563,
+        "max_sec": 0.07876182196196169,
+        "mean_sec": 0.07658716537989677,
+        "median_sec": 0.07719161396380514
+      },
+      "perf_stat": {
+        "cycles": 718689252,
+        "instructions": 3497998131,
+        "branches": 394849711,
+        "branch-misses": 76757
+      }
+    },
+    "naive_merged": {
+      "binary": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/naive/iris_tree.naive-merged",
+      "perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/eval/naive-merged.perf-stat.csv",
+      "runtime": {
+        "repetitions": 5,
+        "warmup_runs": 1,
+        "durations_sec": [
+          0.10385936498641968,
+          0.10453567991498858,
+          0.099137312034145,
+          0.10096759197767824,
+          0.09962671203538775
+        ],
+        "min_sec": 0.099137312034145,
+        "max_sec": 0.10453567991498858,
+        "mean_sec": 0.10162533218972385,
+        "median_sec": 0.10096759197767824
+      },
+      "perf_stat": {
+        "cycles": 966091712,
+        "instructions": 4601613947,
+        "branches": 376666383,
+        "branch-misses": 45284
+      }
+    }
+  },
+  "comparison": {
+    "llm_vs_baseline": {
+      "runtime": {
+        "baseline": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            0.07926485000643879,
+            0.07764785992912948,
+            0.07726354198530316,
+            0.07748608395922929,
+            0.07834810705389827
+          ],
+          "min_sec": 0.07726354198530316,
+          "max_sec": 0.07926485000643879,
+          "mean_sec": 0.0780020885867998,
+          "median_sec": 0.07764785992912948
+        },
+        "merged": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            0.07719161396380514,
+            0.07876182196196169,
+            0.07730599993374199,
+            0.07500416005495936,
+            0.07467223098501563
+          ],
+          "min_sec": 0.07467223098501563,
+          "max_sec": 0.07876182196196169,
+          "mean_sec": 0.07658716537989677,
+          "median_sec": 0.07719161396380514
+        },
+        "median_speedup": 1.005910563879883,
+        "median_runtime_delta_sec": -0.00045624596532434225,
+        "median_runtime_delta_pct": -0.0058758343854005204,
+        "median_runtime_improvement_pct": 0.0058758343854005204
+      },
+      "perf_stat": {
+        "baseline": {
+          "cycles": 739732867,
+          "instructions": 3758195687,
+          "branches": 418646827,
+          "branch-misses": 115872
+        },
+        "merged": {
+          "cycles": 718689252,
+          "instructions": 3497998131,
+          "branches": 394849711,
+          "branch-misses": 76757
+        }
+      },
+      "branch_prediction": {
+        "baseline_miss_rate": 0.00027677744706757325,
+        "merged_miss_rate": 0.00019439548228515735,
+        "branch_misses_delta": -39115,
+        "branch_misses_delta_pct": -0.3375707677437172,
+        "branch_misses_reduction_pct": 0.3375707677437172,
+        "miss_rate_delta": -8.23819647824159e-05,
+        "miss_rate_delta_pct": -0.2976469566261406,
+        "miss_rate_reduction_pct": 0.2976469566261406
+      }
+    },
+    "naive_vs_baseline": {
+      "runtime": {
+        "baseline": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            0.07926485000643879,
+            0.07764785992912948,
+            0.07726354198530316,
+            0.07748608395922929,
+            0.07834810705389827
+          ],
+          "min_sec": 0.07726354198530316,
+          "max_sec": 0.07926485000643879,
+          "mean_sec": 0.0780020885867998,
+          "median_sec": 0.07764785992912948
+        },
+        "merged": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            0.10385936498641968,
+            0.10453567991498858,
+            0.099137312034145,
+            0.10096759197767824,
+            0.09962671203538775
+          ],
+          "min_sec": 0.099137312034145,
+          "max_sec": 0.10453567991498858,
+          "mean_sec": 0.10162533218972385,
+          "median_sec": 0.10096759197767824
+        },
+        "median_speedup": 0.7690374545754816,
+        "median_runtime_delta_sec": 0.023319732048548758,
+        "median_runtime_delta_pct": 0.3003267838911861,
+        "median_runtime_improvement_pct": -0.3003267838911861
+      },
+      "perf_stat": {
+        "baseline": {
+          "cycles": 739732867,
+          "instructions": 3758195687,
+          "branches": 418646827,
+          "branch-misses": 115872
+        },
+        "merged": {
+          "cycles": 966091712,
+          "instructions": 4601613947,
+          "branches": 376666383,
+          "branch-misses": 45284
+        }
+      },
+      "branch_prediction": {
+        "baseline_miss_rate": 0.00027677744706757325,
+        "merged_miss_rate": 0.0001202230993892545,
+        "branch_misses_delta": -70588,
+        "branch_misses_delta_pct": -0.6091894504280585,
+        "branch_misses_reduction_pct": 0.6091894504280585,
+        "miss_rate_delta": -0.00015655434767831874,
+        "miss_rate_delta_pct": -0.5656326024283947,
+        "miss_rate_reduction_pct": 0.5656326024283947
+      }
+    },
+    "llm_vs_naive": {
+      "runtime": {
+        "baseline": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            0.10385936498641968,
+            0.10453567991498858,
+            0.099137312034145,
+            0.10096759197767824,
+            0.09962671203538775
+          ],
+          "min_sec": 0.099137312034145,
+          "max_sec": 0.10453567991498858,
+          "mean_sec": 0.10162533218972385,
+          "median_sec": 0.10096759197767824
+        },
+        "merged": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            0.07719161396380514,
+            0.07876182196196169,
+            0.07730599993374199,
+            0.07500416005495936,
+            0.07467223098501563
+          ],
+          "min_sec": 0.07467223098501563,
+          "max_sec": 0.07876182196196169,
+          "mean_sec": 0.07658716537989677,
+          "median_sec": 0.07719161396380514
+        },
+        "median_speedup": 1.3080124484120979,
+        "median_runtime_delta_sec": -0.0237759780138731,
+        "median_runtime_delta_pct": -0.23548128214377398,
+        "median_runtime_improvement_pct": 0.23548128214377398
+      },
+      "perf_stat": {
+        "baseline": {
+          "cycles": 966091712,
+          "instructions": 4601613947,
+          "branches": 376666383,
+          "branch-misses": 45284
+        },
+        "merged": {
+          "cycles": 718689252,
+          "instructions": 3497998131,
+          "branches": 394849711,
+          "branch-misses": 76757
+        }
+      },
+      "branch_prediction": {
+        "baseline_miss_rate": 0.0001202230993892545,
+        "merged_miss_rate": 0.00019439548228515735,
+        "branch_misses_delta": 31473,
+        "branch_misses_delta_pct": 0.6950136913700203,
+        "branch_misses_reduction_pct": -0.6950136913700203,
+        "miss_rate_delta": 7.417238289590286e-05,
+        "miss_rate_delta_pct": 0.6169561695939139,
+        "miss_rate_reduction_pct": -0.6169561695939139
+      }
+    }
+  }
+}

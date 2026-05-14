@@ -1,0 +1,61 @@
+{
+  "benchmark": "branch",
+  "baseline_binary": "/home/hassan/Desktop/systems-proj/artifacts/branch/static/branch",
+  "merged_binary": "/home/hassan/Desktop/systems-proj/artifacts/branch/merged/branch.merged",
+  "baseline_perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/branch/eval/baseline.perf-stat.csv",
+  "merged_perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/branch/eval/merged.perf-stat.csv",
+  "comparison": {
+    "runtime": {
+      "baseline": {
+        "repetitions": 1,
+        "warmup_runs": 0,
+        "durations_sec": [
+          1.5153013489907607
+        ],
+        "min_sec": 1.5153013489907607,
+        "max_sec": 1.5153013489907607,
+        "mean_sec": 1.5153013489907607,
+        "median_sec": 1.5153013489907607
+      },
+      "merged": {
+        "repetitions": 1,
+        "warmup_runs": 0,
+        "durations_sec": [
+          1.3747073550475761
+        ],
+        "min_sec": 1.3747073550475761,
+        "max_sec": 1.3747073550475761,
+        "mean_sec": 1.3747073550475761,
+        "median_sec": 1.3747073550475761
+      },
+      "median_speedup": 1.1022719442264997,
+      "median_runtime_delta_sec": -0.14059399394318461,
+      "median_runtime_delta_pct": -0.09278286067442935,
+      "median_runtime_improvement_pct": 0.09278286067442935
+    },
+    "perf_stat": {
+      "baseline": {
+        "cycles": 14629956757,
+        "instructions": 20061499878,
+        "branches": 4743652887,
+        "branch-misses": 204020055
+      },
+      "merged": {
+        "cycles": 13222943774,
+        "instructions": 20261389900,
+        "branches": 4623253038,
+        "branch-misses": 161165178
+      }
+    },
+    "branch_prediction": {
+      "baseline_miss_rate": 0.0430090607091252,
+      "merged_miss_rate": 0.0348596922286822,
+      "branch_misses_delta": -42854877,
+      "branch_misses_delta_pct": -0.21005227647840796,
+      "branch_misses_reduction_pct": 0.21005227647840796,
+      "miss_rate_delta": -0.008149368480442995,
+      "miss_rate_delta_pct": -0.1894802710423748,
+      "miss_rate_reduction_pct": 0.1894802710423748
+    }
+  }
+}

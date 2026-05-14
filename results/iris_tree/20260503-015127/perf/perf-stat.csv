@@ -1,0 +1,10 @@
+# started on Sun May  3 01:51:24 2026
+
+329284837,,cpu_atom/cycles/,31762854,43.00,,
+374709232,,cpu_core/cycles/,41830272,56.00,,
+1520186808,,cpu_atom/instructions/,31762854,43.00,4.62,insn per cycle
+2044770617,,cpu_core/instructions/,41830272,56.00,5.46,insn per cycle
+171655574,,cpu_atom/branches/,31762854,43.00,,
+230737372,,cpu_core/branches/,41830272,56.00,,
+65284,,cpu_atom/branch-misses/,31762854,43.00,0.04,of all branches
+24620,,cpu_core/branch-misses/,41830272,56.00,0.01,of all branches

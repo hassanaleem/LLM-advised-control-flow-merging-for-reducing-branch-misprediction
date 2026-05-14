@@ -1,0 +1,21 @@
+{
+  "branch_count": 1,
+  "decision_summary": {
+    "merge": 0,
+    "unmerge": 1,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "classify",
+      "branch_count": 1,
+      "branches": [
+        {
+          "site_id": "11685191779640699317:1",
+          "branch_id": "classify::if.else6::if.then8::if.else9::return",
+          "merge": "unmerge"
+        }
+      ]
+    }
+  ]
+}

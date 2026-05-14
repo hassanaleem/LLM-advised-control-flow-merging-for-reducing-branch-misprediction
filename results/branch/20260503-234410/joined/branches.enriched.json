@@ -1,0 +1,1750 @@
+{
+  "branch_count": 9,
+  "functions": [
+    {
+      "branch_count": 8,
+      "branches": [
+        {
+          "block": "entry",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 3,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 16
+                },
+                "opcode": "and",
+                "text": "  %and = and i32 %x, 1, !dbg !25"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 16
+                },
+                "opcode": "icmp",
+                "text": "  %tobool = icmp ne i32 %and, 0, !dbg !25"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 16
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool, label %if.then, label %if.else, !dbg !27"
+              }
+            ],
+            "name": "entry"
+          },
+          "branch_id": "classify::entry::if.then::if.else::if.end",
+          "column": 9,
+          "condition": "  %tobool = icmp ne i32 %and, 0, !dbg !25",
+          "control_branch_depth": 0,
+          "debug_loc": {
+            "column": 9,
+            "file": "branch.c",
+            "line": 16
+          },
+          "file": "branch.c",
+          "function": "classify",
+          "function_file": "branch.c",
+          "function_guid": 11685191779640699317,
+          "in_loop": false,
+          "instruction": "  br i1 %tobool, label %if.then, label %if.else, !dbg !27",
+          "is_diamond": true,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 17
+                },
+                "opcode": "add",
+                "text": "  %add = add nsw i32 0, 3, !dbg !28"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 17
+                },
+                "opcode": "br",
+                "text": "  br label %if.end, !dbg !29"
+              }
+            ],
+            "name": "if.then"
+          },
+          "line": 16,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "if.end",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %score.0 = phi i32 [ %add, %if.then ], [ %add1, %if.else ], !dbg !31"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 21
+                },
+                "opcode": "and",
+                "text": "  %and2 = and i32 %x, 4, !dbg !32"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 21
+                },
+                "opcode": "icmp",
+                "text": "  %tobool3 = icmp ne i32 %and2, 0, !dbg !32"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 21
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool3, label %if.then4, label %if.else6, !dbg !34"
+              }
+            ],
+            "name": "if.end"
+          },
+          "parent_control_block": null,
+          "parent_control_site_id": null,
+          "probe_index": 1,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 19
+                },
+                "opcode": "add",
+                "text": "  %add1 = add nsw i32 0, 11, !dbg !30"
+              },
+              {
+                "debug_loc": null,
+                "opcode": "br",
+                "text": "  br label %if.end"
+              }
+            ],
+            "name": "if.else"
+          },
+          "site_id": "11685191779640699317:1",
+          "successors": [
+            "if.then",
+            "if.else"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x40113d",
+          "lbr_branch_target_address": "0x40114c",
+          "lbr_fallthrough_address": "0x40113f",
+          "execution_samples": 3383,
+          "execution_sample_share": 0.13367842889319162,
+          "branch_miss_samples": 344,
+          "miss_rate_estimate": 0.10168489506355306,
+          "taken_samples": 3383,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x40114c",
+              "execution_samples": 3383,
+              "branch_miss_samples": 344
+            }
+          ]
+        },
+        {
+          "block": "if.end",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %score.0 = phi i32 [ %add, %if.then ], [ %add1, %if.else ], !dbg !31"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 21
+                },
+                "opcode": "and",
+                "text": "  %and2 = and i32 %x, 4, !dbg !32"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 21
+                },
+                "opcode": "icmp",
+                "text": "  %tobool3 = icmp ne i32 %and2, 0, !dbg !32"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 21
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool3, label %if.then4, label %if.else6, !dbg !34"
+              }
+            ],
+            "name": "if.end"
+          },
+          "branch_id": "classify::if.end::if.then4::if.else6::if.end8",
+          "column": 9,
+          "condition": "  %tobool3 = icmp ne i32 %and2, 0, !dbg !32",
+          "control_branch_depth": 1,
+          "debug_loc": {
+            "column": 9,
+            "file": "branch.c",
+            "line": 21
+          },
+          "file": "branch.c",
+          "function": "classify",
+          "function_file": "branch.c",
+          "function_guid": 11685191779640699317,
+          "in_loop": false,
+          "instruction": "  br i1 %tobool3, label %if.then4, label %if.else6, !dbg !34",
+          "is_diamond": true,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 22
+                },
+                "opcode": "add",
+                "text": "  %add5 = add nsw i32 %score.0, 5, !dbg !35"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 22
+                },
+                "opcode": "br",
+                "text": "  br label %if.end8, !dbg !36"
+              }
+            ],
+            "name": "if.then4"
+          },
+          "line": 21,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "if.end8",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %score.1 = phi i32 [ %add5, %if.then4 ], [ %add7, %if.else6 ], !dbg !38"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 26
+                },
+                "opcode": "and",
+                "text": "  %and9 = and i32 %x, 16, !dbg !39"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 26
+                },
+                "opcode": "icmp",
+                "text": "  %tobool10 = icmp ne i32 %and9, 0, !dbg !39"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 26
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool10, label %if.then11, label %if.else13, !dbg !41"
+              }
+            ],
+            "name": "if.end8"
+          },
+          "parent_control_block": "entry",
+          "parent_control_site_id": "11685191779640699317:1",
+          "probe_index": 2,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 24
+                },
+                "opcode": "add",
+                "text": "  %add7 = add nsw i32 %score.0, 13, !dbg !37"
+              },
+              {
+                "debug_loc": null,
+                "opcode": "br",
+                "text": "  br label %if.end8"
+              }
+            ],
+            "name": "if.else6"
+          },
+          "site_id": "11685191779640699317:2",
+          "successors": [
+            "if.then4",
+            "if.else6"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x401166",
+          "lbr_branch_target_address": "0x401173",
+          "lbr_fallthrough_address": "0x401168",
+          "execution_samples": 3416,
+          "execution_sample_share": 0.13498241593235075,
+          "branch_miss_samples": 355,
+          "miss_rate_estimate": 0.10392271662763466,
+          "taken_samples": 3416,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x401173",
+              "execution_samples": 3416,
+              "branch_miss_samples": 355
+            }
+          ]
+        },
+        {
+          "block": "if.end8",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %score.1 = phi i32 [ %add5, %if.then4 ], [ %add7, %if.else6 ], !dbg !38"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 26
+                },
+                "opcode": "and",
+                "text": "  %and9 = and i32 %x, 16, !dbg !39"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 26
+                },
+                "opcode": "icmp",
+                "text": "  %tobool10 = icmp ne i32 %and9, 0, !dbg !39"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 26
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool10, label %if.then11, label %if.else13, !dbg !41"
+              }
+            ],
+            "name": "if.end8"
+          },
+          "branch_id": "classify::if.end8::if.then11::if.else13::if.end15",
+          "column": 9,
+          "condition": "  %tobool10 = icmp ne i32 %and9, 0, !dbg !39",
+          "control_branch_depth": 2,
+          "debug_loc": {
+            "column": 9,
+            "file": "branch.c",
+            "line": 26
+          },
+          "file": "branch.c",
+          "function": "classify",
+          "function_file": "branch.c",
+          "function_guid": 11685191779640699317,
+          "in_loop": false,
+          "instruction": "  br i1 %tobool10, label %if.then11, label %if.else13, !dbg !41",
+          "is_diamond": true,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 27
+                },
+                "opcode": "add",
+                "text": "  %add12 = add nsw i32 %score.1, 7, !dbg !42"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 27
+                },
+                "opcode": "br",
+                "text": "  br label %if.end15, !dbg !43"
+              }
+            ],
+            "name": "if.then11"
+          },
+          "line": 26,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "if.end15",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %score.2 = phi i32 [ %add12, %if.then11 ], [ %add14, %if.else13 ], !dbg !45"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 31
+                },
+                "opcode": "and",
+                "text": "  %and16 = and i32 %x, 64, !dbg !46"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 31
+                },
+                "opcode": "icmp",
+                "text": "  %tobool17 = icmp ne i32 %and16, 0, !dbg !46"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 31
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool17, label %if.then18, label %if.else20, !dbg !48"
+              }
+            ],
+            "name": "if.end15"
+          },
+          "parent_control_block": "if.end",
+          "parent_control_site_id": "11685191779640699317:2",
+          "probe_index": 3,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 29
+                },
+                "opcode": "add",
+                "text": "  %add14 = add nsw i32 %score.1, 17, !dbg !44"
+              },
+              {
+                "debug_loc": null,
+                "opcode": "br",
+                "text": "  br label %if.end15"
+              }
+            ],
+            "name": "if.else13"
+          },
+          "site_id": "11685191779640699317:3",
+          "successors": [
+            "if.then11",
+            "if.else13"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x40118b",
+          "lbr_branch_target_address": "0x401198",
+          "lbr_fallthrough_address": "0x40118d",
+          "execution_samples": 3329,
+          "execution_sample_share": 0.13154463192002214,
+          "branch_miss_samples": 345,
+          "miss_rate_estimate": 0.10363472514268549,
+          "taken_samples": 3329,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x401198",
+              "execution_samples": 3329,
+              "branch_miss_samples": 345
+            }
+          ]
+        },
+        {
+          "block": "if.end15",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %score.2 = phi i32 [ %add12, %if.then11 ], [ %add14, %if.else13 ], !dbg !45"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 31
+                },
+                "opcode": "and",
+                "text": "  %and16 = and i32 %x, 64, !dbg !46"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 31
+                },
+                "opcode": "icmp",
+                "text": "  %tobool17 = icmp ne i32 %and16, 0, !dbg !46"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 31
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool17, label %if.then18, label %if.else20, !dbg !48"
+              }
+            ],
+            "name": "if.end15"
+          },
+          "branch_id": "classify::if.end15::if.then18::if.else20::if.end22",
+          "column": 9,
+          "condition": "  %tobool17 = icmp ne i32 %and16, 0, !dbg !46",
+          "control_branch_depth": 3,
+          "debug_loc": {
+            "column": 9,
+            "file": "branch.c",
+            "line": 31
+          },
+          "file": "branch.c",
+          "function": "classify",
+          "function_file": "branch.c",
+          "function_guid": 11685191779640699317,
+          "in_loop": false,
+          "instruction": "  br i1 %tobool17, label %if.then18, label %if.else20, !dbg !48",
+          "is_diamond": true,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 32
+                },
+                "opcode": "add",
+                "text": "  %add19 = add nsw i32 %score.2, 19, !dbg !49"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 32
+                },
+                "opcode": "br",
+                "text": "  br label %if.end22, !dbg !50"
+              }
+            ],
+            "name": "if.then18"
+          },
+          "line": 31,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "if.end22",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %score.3 = phi i32 [ %add19, %if.then18 ], [ %add21, %if.else20 ], !dbg !52"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 36
+                },
+                "opcode": "and",
+                "text": "  %and23 = and i32 %x, 256, !dbg !53"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 36
+                },
+                "opcode": "icmp",
+                "text": "  %tobool24 = icmp ne i32 %and23, 0, !dbg !53"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 36
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool24, label %if.then25, label %if.else27, !dbg !55"
+              }
+            ],
+            "name": "if.end22"
+          },
+          "parent_control_block": "if.end8",
+          "parent_control_site_id": "11685191779640699317:3",
+          "probe_index": 4,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 34
+                },
+                "opcode": "add",
+                "text": "  %add21 = add nsw i32 %score.2, 23, !dbg !51"
+              },
+              {
+                "debug_loc": null,
+                "opcode": "br",
+                "text": "  br label %if.end22"
+              }
+            ],
+            "name": "if.else20"
+          },
+          "site_id": "11685191779640699317:4",
+          "successors": [
+            "if.then18",
+            "if.else20"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x4011b0",
+          "lbr_branch_target_address": "0x4011bd",
+          "lbr_fallthrough_address": "0x4011b2",
+          "execution_samples": 3240,
+          "execution_sample_share": 0.12802781839016872,
+          "branch_miss_samples": 307,
+          "miss_rate_estimate": 0.09475308641975308,
+          "taken_samples": 3240,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x4011bd",
+              "execution_samples": 3240,
+              "branch_miss_samples": 307
+            }
+          ]
+        },
+        {
+          "block": "if.end22",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %score.3 = phi i32 [ %add19, %if.then18 ], [ %add21, %if.else20 ], !dbg !52"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 36
+                },
+                "opcode": "and",
+                "text": "  %and23 = and i32 %x, 256, !dbg !53"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 36
+                },
+                "opcode": "icmp",
+                "text": "  %tobool24 = icmp ne i32 %and23, 0, !dbg !53"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 36
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool24, label %if.then25, label %if.else27, !dbg !55"
+              }
+            ],
+            "name": "if.end22"
+          },
+          "branch_id": "classify::if.end22::if.then25::if.else27::if.end29",
+          "column": 9,
+          "condition": "  %tobool24 = icmp ne i32 %and23, 0, !dbg !53",
+          "control_branch_depth": 4,
+          "debug_loc": {
+            "column": 9,
+            "file": "branch.c",
+            "line": 36
+          },
+          "file": "branch.c",
+          "function": "classify",
+          "function_file": "branch.c",
+          "function_guid": 11685191779640699317,
+          "in_loop": false,
+          "instruction": "  br i1 %tobool24, label %if.then25, label %if.else27, !dbg !55",
+          "is_diamond": true,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 37
+                },
+                "opcode": "add",
+                "text": "  %add26 = add nsw i32 %score.3, 29, !dbg !56"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 37
+                },
+                "opcode": "br",
+                "text": "  br label %if.end29, !dbg !57"
+              }
+            ],
+            "name": "if.then25"
+          },
+          "line": 36,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "if.end29",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %score.4 = phi i32 [ %add26, %if.then25 ], [ %add28, %if.else27 ], !dbg !59"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 41
+                },
+                "opcode": "and",
+                "text": "  %and30 = and i32 %x, 1024, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 41
+                },
+                "opcode": "icmp",
+                "text": "  %tobool31 = icmp ne i32 %and30, 0, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 41
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool31, label %if.then32, label %if.else34, !dbg !62"
+              }
+            ],
+            "name": "if.end29"
+          },
+          "parent_control_block": "if.end15",
+          "parent_control_site_id": "11685191779640699317:4",
+          "probe_index": 5,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 39
+                },
+                "opcode": "add",
+                "text": "  %add28 = add nsw i32 %score.3, 31, !dbg !58"
+              },
+              {
+                "debug_loc": null,
+                "opcode": "br",
+                "text": "  br label %if.end29"
+              }
+            ],
+            "name": "if.else27"
+          },
+          "site_id": "11685191779640699317:5",
+          "successors": [
+            "if.then25",
+            "if.else27"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x4011d7",
+          "lbr_branch_target_address": "0x4011e4",
+          "lbr_fallthrough_address": "0x4011d9",
+          "execution_samples": 3228,
+          "execution_sample_share": 0.12755364128501995,
+          "branch_miss_samples": 321,
+          "miss_rate_estimate": 0.09944237918215613,
+          "taken_samples": 3228,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x4011e4",
+              "execution_samples": 3228,
+              "branch_miss_samples": 321
+            }
+          ]
+        },
+        {
+          "block": "if.end29",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %score.4 = phi i32 [ %add26, %if.then25 ], [ %add28, %if.else27 ], !dbg !59"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 41
+                },
+                "opcode": "and",
+                "text": "  %and30 = and i32 %x, 1024, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 41
+                },
+                "opcode": "icmp",
+                "text": "  %tobool31 = icmp ne i32 %and30, 0, !dbg !60"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 41
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool31, label %if.then32, label %if.else34, !dbg !62"
+              }
+            ],
+            "name": "if.end29"
+          },
+          "branch_id": "classify::if.end29::if.then32::if.else34::if.end36",
+          "column": 9,
+          "condition": "  %tobool31 = icmp ne i32 %and30, 0, !dbg !60",
+          "control_branch_depth": 5,
+          "debug_loc": {
+            "column": 9,
+            "file": "branch.c",
+            "line": 41
+          },
+          "file": "branch.c",
+          "function": "classify",
+          "function_file": "branch.c",
+          "function_guid": 11685191779640699317,
+          "in_loop": false,
+          "instruction": "  br i1 %tobool31, label %if.then32, label %if.else34, !dbg !62",
+          "is_diamond": true,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 42
+                },
+                "opcode": "add",
+                "text": "  %add33 = add nsw i32 %score.4, 37, !dbg !63"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 42
+                },
+                "opcode": "br",
+                "text": "  br label %if.end36, !dbg !64"
+              }
+            ],
+            "name": "if.then32"
+          },
+          "line": 41,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "if.end36",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %score.5 = phi i32 [ %add33, %if.then32 ], [ %add35, %if.else34 ], !dbg !66"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 46
+                },
+                "opcode": "and",
+                "text": "  %and37 = and i32 %x, 4096, !dbg !67"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 46
+                },
+                "opcode": "icmp",
+                "text": "  %tobool38 = icmp ne i32 %and37, 0, !dbg !67"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 46
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool38, label %if.then39, label %if.else41, !dbg !69"
+              }
+            ],
+            "name": "if.end36"
+          },
+          "parent_control_block": "if.end22",
+          "parent_control_site_id": "11685191779640699317:5",
+          "probe_index": 6,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 44
+                },
+                "opcode": "add",
+                "text": "  %add35 = add nsw i32 %score.4, 41, !dbg !65"
+              },
+              {
+                "debug_loc": null,
+                "opcode": "br",
+                "text": "  br label %if.end36"
+              }
+            ],
+            "name": "if.else34"
+          },
+          "site_id": "11685191779640699317:6",
+          "successors": [
+            "if.then32",
+            "if.else34"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x4011fe",
+          "lbr_branch_target_address": "0x40120b",
+          "lbr_fallthrough_address": "0x401200",
+          "execution_samples": 3028,
+          "execution_sample_share": 0.1196506895325404,
+          "branch_miss_samples": 298,
+          "miss_rate_estimate": 0.09841479524438573,
+          "taken_samples": 3028,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x40120b",
+              "execution_samples": 3028,
+              "branch_miss_samples": 298
+            }
+          ]
+        },
+        {
+          "block": "if.end36",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %score.5 = phi i32 [ %add33, %if.then32 ], [ %add35, %if.else34 ], !dbg !66"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 46
+                },
+                "opcode": "and",
+                "text": "  %and37 = and i32 %x, 4096, !dbg !67"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 46
+                },
+                "opcode": "icmp",
+                "text": "  %tobool38 = icmp ne i32 %and37, 0, !dbg !67"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 46
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool38, label %if.then39, label %if.else41, !dbg !69"
+              }
+            ],
+            "name": "if.end36"
+          },
+          "branch_id": "classify::if.end36::if.then39::if.else41::if.end43",
+          "column": 9,
+          "condition": "  %tobool38 = icmp ne i32 %and37, 0, !dbg !67",
+          "control_branch_depth": 6,
+          "debug_loc": {
+            "column": 9,
+            "file": "branch.c",
+            "line": 46
+          },
+          "file": "branch.c",
+          "function": "classify",
+          "function_file": "branch.c",
+          "function_guid": 11685191779640699317,
+          "in_loop": false,
+          "instruction": "  br i1 %tobool38, label %if.then39, label %if.else41, !dbg !69",
+          "is_diamond": true,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 47
+                },
+                "opcode": "add",
+                "text": "  %add40 = add nsw i32 %score.5, 43, !dbg !70"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 47
+                },
+                "opcode": "br",
+                "text": "  br label %if.end43, !dbg !71"
+              }
+            ],
+            "name": "if.then39"
+          },
+          "line": 46,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "if.end43",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %score.6 = phi i32 [ %add40, %if.then39 ], [ %add42, %if.else41 ], !dbg !73"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 51
+                },
+                "opcode": "and",
+                "text": "  %and44 = and i32 %x, 16384, !dbg !74"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 51
+                },
+                "opcode": "icmp",
+                "text": "  %tobool45 = icmp ne i32 %and44, 0, !dbg !74"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 51
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool45, label %if.then46, label %if.else48, !dbg !76"
+              }
+            ],
+            "name": "if.end43"
+          },
+          "parent_control_block": "if.end29",
+          "parent_control_site_id": "11685191779640699317:6",
+          "probe_index": 7,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 49
+                },
+                "opcode": "add",
+                "text": "  %add42 = add nsw i32 %score.5, 47, !dbg !72"
+              },
+              {
+                "debug_loc": null,
+                "opcode": "br",
+                "text": "  br label %if.end43"
+              }
+            ],
+            "name": "if.else41"
+          },
+          "site_id": "11685191779640699317:7",
+          "successors": [
+            "if.then39",
+            "if.else41"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x401225",
+          "lbr_branch_target_address": "0x401232",
+          "lbr_fallthrough_address": "0x401227",
+          "execution_samples": 2876,
+          "execution_sample_share": 0.11364444620065595,
+          "branch_miss_samples": 283,
+          "miss_rate_estimate": 0.09840055632823366,
+          "taken_samples": 2876,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x401232",
+              "execution_samples": 2876,
+              "branch_miss_samples": 283
+            }
+          ]
+        },
+        {
+          "block": "if.end43",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %score.6 = phi i32 [ %add40, %if.then39 ], [ %add42, %if.else41 ], !dbg !73"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 51
+                },
+                "opcode": "and",
+                "text": "  %and44 = and i32 %x, 16384, !dbg !74"
+              },
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 51
+                },
+                "opcode": "icmp",
+                "text": "  %tobool45 = icmp ne i32 %and44, 0, !dbg !74"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 51
+                },
+                "opcode": "br",
+                "text": "  br i1 %tobool45, label %if.then46, label %if.else48, !dbg !76"
+              }
+            ],
+            "name": "if.end43"
+          },
+          "branch_id": "classify::if.end43::if.then46::if.else48::if.end50",
+          "column": 9,
+          "condition": "  %tobool45 = icmp ne i32 %and44, 0, !dbg !74",
+          "control_branch_depth": 7,
+          "debug_loc": {
+            "column": 9,
+            "file": "branch.c",
+            "line": 51
+          },
+          "file": "branch.c",
+          "function": "classify",
+          "function_file": "branch.c",
+          "function_guid": 11685191779640699317,
+          "in_loop": false,
+          "instruction": "  br i1 %tobool45, label %if.then46, label %if.else48, !dbg !76",
+          "is_diamond": true,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 52
+                },
+                "opcode": "add",
+                "text": "  %add47 = add nsw i32 %score.6, 53, !dbg !77"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 52
+                },
+                "opcode": "br",
+                "text": "  br label %if.end50, !dbg !78"
+              }
+            ],
+            "name": "if.then46"
+          },
+          "line": 51,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "if.end50",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %score.7 = phi i32 [ %add47, %if.then46 ], [ %add49, %if.else48 ], !dbg !80"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "branch.c",
+                  "line": 56
+                },
+                "opcode": "ret",
+                "text": "  ret i32 %score.7, !dbg !81"
+              }
+            ],
+            "name": "if.end50"
+          },
+          "parent_control_block": "if.end36",
+          "parent_control_site_id": "11685191779640699317:7",
+          "probe_index": 8,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 15,
+                  "file": "branch.c",
+                  "line": 54
+                },
+                "opcode": "add",
+                "text": "  %add49 = add nsw i32 %score.6, 59, !dbg !79"
+              },
+              {
+                "debug_loc": null,
+                "opcode": "br",
+                "text": "  br label %if.end50"
+              }
+            ],
+            "name": "if.else48"
+          },
+          "site_id": "11685191779640699317:8",
+          "successors": [
+            "if.then46",
+            "if.else48"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x40124c",
+          "lbr_branch_target_address": "0x401259",
+          "lbr_fallthrough_address": "0x40124e",
+          "execution_samples": 2807,
+          "execution_sample_share": 0.11091792784605049,
+          "branch_miss_samples": 294,
+          "miss_rate_estimate": 0.10473815461346633,
+          "taken_samples": 2807,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x401259",
+              "execution_samples": 2807,
+              "branch_miss_samples": 294
+            }
+          ]
+        }
+      ],
+      "name": "classify"
+    },
+    {
+      "branch_count": 1,
+      "branches": [
+        {
+          "block": "for.cond",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %sum.0 = phi i64 [ 0, %entry ], [ %add, %for.inc ], !dbg !24"
+              },
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %state.0 = phi i32 [ 305419896, %entry ], [ %call, %for.inc ], !dbg !24"
+              },
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %i.0 = phi i64 [ 0, %entry ], [ %inc, %for.inc ], !dbg !32"
+              },
+              {
+                "debug_loc": {
+                  "column": 24,
+                  "file": "branch.c",
+                  "line": 63
+                },
+                "opcode": "icmp",
+                "text": "  %cmp = icmp slt i64 %i.0, 100000000, !dbg !34"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "branch.c",
+                  "line": 63
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp, label %for.body, label %for.end, !dbg !36"
+              }
+            ],
+            "name": "for.cond"
+          },
+          "branch_id": "main::for.cond::for.body::for.end::",
+          "column": 5,
+          "condition": "  %cmp = icmp slt i64 %i.0, 100000000, !dbg !34",
+          "control_branch_depth": 0,
+          "debug_loc": {
+            "column": 5,
+            "file": "branch.c",
+            "line": 63
+          },
+          "file": "branch.c",
+          "function": "main",
+          "function_file": "branch.c",
+          "function_guid": 15822663052811949562,
+          "in_loop": true,
+          "instruction": "  br i1 %cmp, label %for.body, label %for.end, !dbg !36",
+          "is_diamond": false,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": true,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "branch.c",
+                  "line": 64
+                },
+                "opcode": "call",
+                "text": "  %call = call i32 @next_value(i32 %state.0), !dbg !37"
+              },
+              {
+                "debug_loc": {
+                  "column": 26,
+                  "file": "branch.c",
+                  "line": 65
+                },
+                "opcode": "call",
+                "text": "  %call1 = call i32 @classify(i32 %call), !dbg !39"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "branch.c",
+                  "line": 65
+                },
+                "opcode": "zext",
+                "text": "  %conv = zext i32 %call1 to i64, !dbg !40"
+              },
+              {
+                "debug_loc": {
+                  "column": 13,
+                  "file": "branch.c",
+                  "line": 65
+                },
+                "opcode": "add",
+                "text": "  %add = add i64 %sum.0, %conv, !dbg !41"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "branch.c",
+                  "line": 66
+                },
+                "opcode": "br",
+                "text": "  br label %for.inc, !dbg !42"
+              }
+            ],
+            "name": "for.body"
+          },
+          "line": 63,
+          "loop_depth": 1,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": null,
+          "parent_control_site_id": null,
+          "probe_index": 1,
+          "right_block": {
+            "has_calls": true,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 49,
+                  "file": "branch.c",
+                  "line": 68
+                },
+                "opcode": "zext",
+                "text": "  %conv2 = zext i32 %state.0 to i64, !dbg !48"
+              },
+              {
+                "debug_loc": {
+                  "column": 47,
+                  "file": "branch.c",
+                  "line": 68
+                },
+                "opcode": "add",
+                "text": "  %add3 = add i64 %sum.0, %conv2, !dbg !49"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "branch.c",
+                  "line": 68
+                },
+                "opcode": "call",
+                "text": "  %call4 = call i32 (i8*, ...) @printf(i8* getelementptr inbounds ([6 x i8], [6 x i8]* @.str, i64 0, i64 0), i64 %add3), !dbg !50"
+              },
+              {
+                "debug_loc": {
+                  "column": 1,
+                  "file": "branch.c",
+                  "line": 69
+                },
+                "opcode": "ret",
+                "text": "  ret i32 0, !dbg !51"
+              }
+            ],
+            "name": "for.end"
+          },
+          "site_id": "15822663052811949562:1",
+          "successors": [
+            "for.body",
+            "for.end"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x4012ab",
+          "lbr_branch_target_address": "0x4012ea",
+          "lbr_fallthrough_address": "0x4012ad",
+          "execution_samples": 0,
+          "execution_sample_share": 0.0,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": null,
+          "taken_samples": 0,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": null,
+          "edge_samples": []
+        }
+      ],
+      "name": "main"
+    }
+  ],
+  "module": "/home/hassan/Desktop/systems-proj/artifacts/branch/static/branch.linked.bc",
+  "options": {
+    "mark_all_loads_symbolic": false,
+    "only_in_loops": false,
+    "only_merge_diamond": false,
+    "only_symbolic_branches": false
+  },
+  "benchmark": {
+    "name": "branch",
+    "binary_path": "/home/hassan/Desktop/systems-proj/artifacts/branch/static/branch",
+    "toolchain_bin": "/home/hassan/Desktop/LLVM/safe-cfmse/build_cfmse/bin"
+  },
+  "perf_artifacts": {
+    "perf_stat": "/home/hassan/Desktop/systems-proj/artifacts/branch/perf/perf-stat.csv",
+    "execution_perf_data": "/home/hassan/Desktop/systems-proj/artifacts/branch/perf/execution.perf.data",
+    "execution_perf_script": "/home/hassan/Desktop/systems-proj/artifacts/branch/perf/execution.perf.script",
+    "branch_miss_perf_data": "/home/hassan/Desktop/systems-proj/artifacts/branch/perf/branch-miss.perf.data",
+    "branch_miss_perf_script": "/home/hassan/Desktop/systems-proj/artifacts/branch/perf/branch-miss.perf.script",
+    "branch_address_map": "/home/hassan/Desktop/systems-proj/artifacts/branch/profiles/branch-address-map.json",
+    "execution_edge_counts": "/home/hassan/Desktop/systems-proj/artifacts/branch/profiles/execution.lbr.json",
+    "branch_miss_edge_counts": "/home/hassan/Desktop/systems-proj/artifacts/branch/profiles/branch-miss.lbr.json"
+  },
+  "aggregate_perf_stat_counters": {
+    "cycles": 24150786708,
+    "instructions": 22324234028,
+    "branches": 3378487644,
+    "branch-misses": 748159795
+  },
+  "dynamic_summary": {
+    "mapped_branch_count": 9,
+    "execution_sample_total": 25307,
+    "branch_miss_sample_total": 2547
+  }
+}

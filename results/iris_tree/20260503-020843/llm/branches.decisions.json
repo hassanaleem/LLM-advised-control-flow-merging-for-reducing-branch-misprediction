@@ -1,0 +1,132 @@
+{
+  "branch_count": 13,
+  "decision_summary": {
+    "merge": 11,
+    "unmerge": 2,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "parse_repeat_count",
+      "branch_count": 6,
+      "branches": [
+        {
+          "site_id": "15136592738946558935:1",
+          "branch_id": "parse_repeat_count::entry::if.then::lor.lhs.false::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "This branch belongs to the early\u2011exit checks in parse_repeat_count and was never observed in the profile (0 samples). With no dynamic data it is treated as cold, and a branchless form adds negligible overhead for such a simple conditional.",
+          "llm_confidence": 0.7
+        },
+        {
+          "site_id": "15136592738946558935:2",
+          "branch_id": "parse_repeat_count::lor.lhs.false::if.then::if.end::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Another unmapped check in parse_repeat_count with zero executions; the static IR shows only a small comparison and a return, so merging is safe and default.",
+          "llm_confidence": 0.7
+        },
+        {
+          "site_id": "15136592738946558935:3",
+          "branch_id": "parse_repeat_count::if.end::if.then18::lor.lhs.false8::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Cold branch in the error\u2011handling path of parse_repeat_count. No profiling evidence, and the branch body is a simple call to fprintf/exit, so a branchless select would not improve performance.",
+          "llm_confidence": 0.7
+        },
+        {
+          "site_id": "15136592738946558935:4",
+          "branch_id": "parse_repeat_count::lor.lhs.false8::if.then18::lor.lhs.false11::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Unobserved branch in the same function; the code only sets errno and calls strtol, which is inexpensive compared to the cost of always executing both paths.",
+          "llm_confidence": 0.7
+        },
+        {
+          "site_id": "15136592738946558935:5",
+          "branch_id": "parse_repeat_count::lor.lhs.false11::if.then18::lor.lhs.false15::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Zero\u2011sample branch that checks the end pointer after strtol. The static pattern is a single pointer comparison, making a branchless conversion the default choice.",
+          "llm_confidence": 0.7
+        },
+        {
+          "site_id": "15136592738946558935:6",
+          "branch_id": "parse_repeat_count::lor.lhs.false15::if.then18::if.end20::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Final validation branch in parse_repeat_count, never hit in the sample set. Its body is a simple integer comparison and a return, so merging is appropriate.",
+          "llm_confidence": 0.7
+        }
+      ]
+    },
+    {
+      "name": "run_iris_dataset",
+      "branch_count": 3,
+      "branches": [
+        {
+          "site_id": "6266753254776033877:1",
+          "branch_id": "run_iris_dataset::for.cond::for.body::for.end16::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "First conditional in predict_iris (petal_length <= 2.45) has no dynamic data; the branch body is just a constant return, so a branchless select is cheap and the default action applies.",
+          "llm_confidence": 0.7
+        },
+        {
+          "site_id": "6266753254776033877:2",
+          "branch_id": "run_iris_dataset::for.cond1::for.body3::for.end::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "This branch was executed 22 times and was taken 100\u202f% of the time with zero mispredictions. The taken path only returns a constant (0), so there is no benefit in keeping the branch; merging avoids the branch instruction altogether.",
+          "llm_confidence": 0.8
+        },
+        {
+          "site_id": "6266753254776033877:3",
+          "branch_id": "run_iris_dataset::for.body3::if.then::if.end::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Unobserved branch deeper in the decision tree (petal_length <= 4.95). Its body is a simple constant return, making a branchless select the safe default.",
+          "llm_confidence": 0.7
+        }
+      ]
+    },
+    {
+      "name": "predict_iris",
+      "branch_count": 4,
+      "branches": [
+        {
+          "site_id": "9521253366190436221:1",
+          "branch_id": "predict_iris::entry::if.then::if.end::",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "This is the outer loop\u2011condition branch (repeat < repeats). It was taken 356 times with a 0\u202f% miss rate, showing a very strong bias. The loop body is large (loads, arithmetic, calls to predict_iris, updates counters), so forcing both paths would be far more expensive than the occasional misprediction.",
+          "llm_confidence": 0.85
+        },
+        {
+          "site_id": "9521253366190436221:2",
+          "branch_id": "predict_iris::if.end::if.then2::if.end9::",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Inner loop\u2011condition (i < 24) executed 168 times, also taken 100\u202f% with no mispredictions. The body contains many memory accesses and arithmetic, so keeping the branch is preferable to a branchless version that would execute the body unconditionally.",
+          "llm_confidence": 0.85
+        },
+        {
+          "site_id": "9521253366190436221:3",
+          "branch_id": "predict_iris::if.then2::if.then4::if.end8::",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Cold branch likely corresponding to the fall\u2011through of the outer loop (loop exit). With no dynamic data and a trivial body (just exiting the loop), merging is the default safe choice.",
+          "llm_confidence": 0.7
+        },
+        {
+          "site_id": "9521253366190436221:4",
+          "branch_id": "predict_iris::if.then4::if.then6::if.end7::return",
+          "merge": "merge",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Cold branch probably the inner loop exit. No profiling evidence and the branch only terminates the loop, so a branchless transformation would add unnecessary work.",
+          "llm_confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

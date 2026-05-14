@@ -1,0 +1,760 @@
+{
+  "branch_count": 5,
+  "functions": [
+    {
+      "branch_count": 4,
+      "branches": [
+        {
+          "block": "entry",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 11,
+                  "file": "branch.c",
+                  "line": 8
+                },
+                "opcode": "icmp",
+                "text": "  %cmp = icmp slt i32 %x, 200, !dbg !17"
+              },
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 8
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp, label %if.then, label %if.else, !dbg !19"
+              }
+            ],
+            "name": "entry"
+          },
+          "branch_id": "classify::entry::if.then::if.else::",
+          "column": 9,
+          "condition": "  %cmp = icmp slt i32 %x, 200, !dbg !17",
+          "control_branch_depth": 0,
+          "debug_loc": {
+            "column": 9,
+            "file": "branch.c",
+            "line": 8
+          },
+          "file": "branch.c",
+          "function": "classify",
+          "function_file": "branch.c",
+          "function_guid": 11685191779640699317,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp, label %if.then, label %if.else, !dbg !19",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 9
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !20"
+              }
+            ],
+            "name": "if.then"
+          },
+          "line": 8,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": null,
+          "parent_control_site_id": null,
+          "probe_index": 1,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "branch.c",
+                  "line": 10
+                },
+                "opcode": "icmp",
+                "text": "  %cmp1 = icmp slt i32 %x, 400, !dbg !21"
+              },
+              {
+                "debug_loc": {
+                  "column": 14,
+                  "file": "branch.c",
+                  "line": 10
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp1, label %if.then2, label %if.else3, !dbg !23"
+              }
+            ],
+            "name": "if.else"
+          },
+          "site_id": "11685191779640699317:1",
+          "successors": [
+            "if.then",
+            "if.else"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x40115d",
+          "lbr_branch_target_address": "0x401169",
+          "lbr_fallthrough_address": "0x40115f",
+          "execution_samples": 2597,
+          "execution_sample_share": 0.39480085132259046,
+          "branch_miss_samples": 12,
+          "miss_rate_estimate": 0.004620716211012707,
+          "taken_samples": 2597,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x401169",
+              "execution_samples": 2597,
+              "branch_miss_samples": 12
+            }
+          ],
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "The branch is taken 100% of the time (taken_ratio_estimate\u202f=\u202f1.0) and its miss rate is only 0.46%, well below the 2% threshold, indicating the hardware predictor already handles it efficiently. The branch body is trivial (stores a constant and returns), so keeping the conditional incurs virtually no cost. Merging would add unnecessary data\u2011flow work.",
+          "llm_confidence": 0.92
+        },
+        {
+          "block": "if.else",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "branch.c",
+                  "line": 10
+                },
+                "opcode": "icmp",
+                "text": "  %cmp1 = icmp slt i32 %x, 400, !dbg !21"
+              },
+              {
+                "debug_loc": {
+                  "column": 14,
+                  "file": "branch.c",
+                  "line": 10
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp1, label %if.then2, label %if.else3, !dbg !23"
+              }
+            ],
+            "name": "if.else"
+          },
+          "branch_id": "classify::if.else::if.then2::if.else3::",
+          "column": 14,
+          "condition": "  %cmp1 = icmp slt i32 %x, 400, !dbg !21",
+          "control_branch_depth": 1,
+          "debug_loc": {
+            "column": 14,
+            "file": "branch.c",
+            "line": 10
+          },
+          "file": "branch.c",
+          "function": "classify",
+          "function_file": "branch.c",
+          "function_guid": 11685191779640699317,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp1, label %if.then2, label %if.else3, !dbg !23",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 11
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !24"
+              }
+            ],
+            "name": "if.then2"
+          },
+          "line": 10,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "entry",
+          "parent_control_site_id": "11685191779640699317:1",
+          "probe_index": 2,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "branch.c",
+                  "line": 12
+                },
+                "opcode": "icmp",
+                "text": "  %cmp4 = icmp slt i32 %x, 600, !dbg !25"
+              },
+              {
+                "debug_loc": {
+                  "column": 14,
+                  "file": "branch.c",
+                  "line": 12
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp4, label %if.then5, label %if.else6, !dbg !27"
+              }
+            ],
+            "name": "if.else3"
+          },
+          "site_id": "11685191779640699317:2",
+          "successors": [
+            "if.then2",
+            "if.else3"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x401171",
+          "lbr_branch_target_address": "0x40117d",
+          "lbr_fallthrough_address": "0x401173",
+          "execution_samples": 1970,
+          "execution_sample_share": 0.2994831255700821,
+          "branch_miss_samples": 141,
+          "miss_rate_estimate": 0.0715736040609137,
+          "taken_samples": 1970,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x40117d",
+              "execution_samples": 1970,
+              "branch_miss_samples": 141
+            }
+          ],
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Although this branch is also always taken, its miss rate is 7.16%, far above the 2% low\u2011miss threshold, showing frequent mispredictions. Converting to a branchless select avoids those stalls, and the body is simple (store constant). The high miss rate outweighs the bias benefit.",
+          "llm_confidence": 0.85
+        },
+        {
+          "block": "if.else3",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "branch.c",
+                  "line": 12
+                },
+                "opcode": "icmp",
+                "text": "  %cmp4 = icmp slt i32 %x, 600, !dbg !25"
+              },
+              {
+                "debug_loc": {
+                  "column": 14,
+                  "file": "branch.c",
+                  "line": 12
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp4, label %if.then5, label %if.else6, !dbg !27"
+              }
+            ],
+            "name": "if.else3"
+          },
+          "branch_id": "classify::if.else3::if.then5::if.else6::",
+          "column": 14,
+          "condition": "  %cmp4 = icmp slt i32 %x, 600, !dbg !25",
+          "control_branch_depth": 2,
+          "debug_loc": {
+            "column": 14,
+            "file": "branch.c",
+            "line": 12
+          },
+          "file": "branch.c",
+          "function": "classify",
+          "function_file": "branch.c",
+          "function_guid": 11685191779640699317,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp4, label %if.then5, label %if.else6, !dbg !27",
+          "is_diamond": false,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 13
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !28"
+              }
+            ],
+            "name": "if.then5"
+          },
+          "line": 12,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": "if.else",
+          "parent_control_site_id": "11685191779640699317:2",
+          "probe_index": 3,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "branch.c",
+                  "line": 14
+                },
+                "opcode": "icmp",
+                "text": "  %cmp7 = icmp slt i32 %x, 800, !dbg !29"
+              },
+              {
+                "debug_loc": {
+                  "column": 14,
+                  "file": "branch.c",
+                  "line": 14
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp7, label %if.then8, label %if.else9, !dbg !31"
+              }
+            ],
+            "name": "if.else6"
+          },
+          "site_id": "11685191779640699317:3",
+          "successors": [
+            "if.then5",
+            "if.else6"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x401185",
+          "lbr_branch_target_address": "0x401191",
+          "lbr_fallthrough_address": "0x401187",
+          "execution_samples": 1343,
+          "execution_sample_share": 0.20416539981757373,
+          "branch_miss_samples": 189,
+          "miss_rate_estimate": 0.14072970960536113,
+          "taken_samples": 1343,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x401191",
+              "execution_samples": 1343,
+              "branch_miss_samples": 189
+            }
+          ],
+          "llm_decision": "MERGE",
+          "llm_reasoning": "The branch is taken 100% but suffers a 14.07% miss rate, indicating very poor prediction. A branchless implementation eliminates the costly misprediction, and the IR for this case is just a constant store, making the select cheap. The strong misprediction signal justifies merging.",
+          "llm_confidence": 0.9
+        },
+        {
+          "block": "if.else6",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "branch.c",
+                  "line": 14
+                },
+                "opcode": "icmp",
+                "text": "  %cmp7 = icmp slt i32 %x, 800, !dbg !29"
+              },
+              {
+                "debug_loc": {
+                  "column": 14,
+                  "file": "branch.c",
+                  "line": 14
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp7, label %if.then8, label %if.else9, !dbg !31"
+              }
+            ],
+            "name": "if.else6"
+          },
+          "branch_id": "classify::if.else6::if.then8::if.else9::return",
+          "column": 14,
+          "condition": "  %cmp7 = icmp slt i32 %x, 800, !dbg !29",
+          "control_branch_depth": 3,
+          "debug_loc": {
+            "column": 14,
+            "file": "branch.c",
+            "line": 14
+          },
+          "file": "branch.c",
+          "function": "classify",
+          "function_file": "branch.c",
+          "function_guid": 11685191779640699317,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp7, label %if.then8, label %if.else9, !dbg !31",
+          "is_diamond": true,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 15
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !32"
+              }
+            ],
+            "name": "if.then8"
+          },
+          "line": 14,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "return",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %retval.0 = phi i32 [ 1, %if.then ], [ 2, %if.then2 ], [ 3, %if.then5 ], [ 4, %if.then8 ], [ 5, %if.else9 ], !dbg !34"
+              },
+              {
+                "debug_loc": {
+                  "column": 1,
+                  "file": "branch.c",
+                  "line": 18
+                },
+                "opcode": "ret",
+                "text": "  ret i32 %retval.0, !dbg !35"
+              }
+            ],
+            "name": "return"
+          },
+          "parent_control_block": "if.else3",
+          "parent_control_site_id": "11685191779640699317:3",
+          "probe_index": 4,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 9,
+                  "file": "branch.c",
+                  "line": 17
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !33"
+              }
+            ],
+            "name": "if.else9"
+          },
+          "site_id": "11685191779640699317:4",
+          "successors": [
+            "if.then8",
+            "if.else9"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x401199",
+          "lbr_branch_target_address": "0x4011a5",
+          "lbr_fallthrough_address": "0x40119b",
+          "execution_samples": 668,
+          "execution_sample_share": 0.10155062328975373,
+          "branch_miss_samples": 68,
+          "miss_rate_estimate": 0.10179640718562874,
+          "taken_samples": 668,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": 1.0,
+          "edge_samples": [
+            {
+              "target_address": "0x4011a5",
+              "execution_samples": 668,
+              "branch_miss_samples": 68
+            }
+          ],
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Even with a 100% taken ratio, the miss rate of 10.18% shows the predictor struggles. The branch body is a single constant store, so a select incurs negligible overhead while removing the misprediction penalty. Hence merging is preferred.",
+          "llm_confidence": 0.85
+        }
+      ],
+      "name": "classify"
+    },
+    {
+      "branch_count": 1,
+      "branches": [
+        {
+          "block": "for.cond",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 4,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %sum.0 = phi i32 [ 0, %entry ], [ %add, %for.inc ], !dbg !17"
+              },
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "branch.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %i.0 = phi i64 [ 0, %entry ], [ %inc, %for.inc ], !dbg !22"
+              },
+              {
+                "debug_loc": {
+                  "column": 24,
+                  "file": "branch.c",
+                  "line": 26
+                },
+                "opcode": "icmp",
+                "text": "  %cmp = icmp slt i64 %i.0, 100000000, !dbg !24"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "branch.c",
+                  "line": 26
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp, label %for.body, label %for.end, !dbg !26"
+              }
+            ],
+            "name": "for.cond"
+          },
+          "branch_id": "main::for.cond::for.body::for.end::",
+          "column": 5,
+          "condition": "  %cmp = icmp slt i64 %i.0, 100000000, !dbg !24",
+          "control_branch_depth": 0,
+          "debug_loc": {
+            "column": 5,
+            "file": "branch.c",
+            "line": 26
+          },
+          "file": "branch.c",
+          "function": "main",
+          "function_file": "branch.c",
+          "function_guid": 15822663052811949562,
+          "in_loop": true,
+          "instruction": "  br i1 %cmp, label %for.body, label %for.end, !dbg !26",
+          "is_diamond": false,
+          "is_if_then": false,
+          "is_if_then_else": true,
+          "left_block": {
+            "has_calls": true,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 5,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "branch.c",
+                  "line": 27
+                },
+                "opcode": "call",
+                "text": "  %call = call i32 @rand() #5, !dbg !27"
+              },
+              {
+                "debug_loc": {
+                  "column": 24,
+                  "file": "branch.c",
+                  "line": 27
+                },
+                "opcode": "srem",
+                "text": "  %rem = srem i32 %call, 1000, !dbg !29"
+              },
+              {
+                "debug_loc": {
+                  "column": 16,
+                  "file": "branch.c",
+                  "line": 28
+                },
+                "opcode": "call",
+                "text": "  %call1 = call i32 @classify(i32 %rem), !dbg !32"
+              },
+              {
+                "debug_loc": {
+                  "column": 13,
+                  "file": "branch.c",
+                  "line": 28
+                },
+                "opcode": "add",
+                "text": "  %add = add nsw i32 %sum.0, %call1, !dbg !33"
+              },
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "branch.c",
+                  "line": 29
+                },
+                "opcode": "br",
+                "text": "  br label %for.inc, !dbg !34"
+              }
+            ],
+            "name": "for.body"
+          },
+          "line": 26,
+          "loop_depth": 1,
+          "merge": "indifferent",
+          "merge_block": null,
+          "merge_block_info": null,
+          "parent_control_block": null,
+          "parent_control_site_id": null,
+          "probe_index": 1,
+          "right_block": {
+            "has_calls": true,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 5,
+                  "file": "branch.c",
+                  "line": 31
+                },
+                "opcode": "call",
+                "text": "  %call2 = call i32 (i8*, ...) @printf(i8* getelementptr inbounds ([4 x i8], [4 x i8]* @.str, i64 0, i64 0), i32 %sum.0), !dbg !40"
+              },
+              {
+                "debug_loc": {
+                  "column": 1,
+                  "file": "branch.c",
+                  "line": 32
+                },
+                "opcode": "ret",
+                "text": "  ret i32 0, !dbg !41"
+              }
+            ],
+            "name": "for.end"
+          },
+          "site_id": "15822663052811949562:1",
+          "successors": [
+            "for.body",
+            "for.end"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x4011ee",
+          "lbr_branch_target_address": "0x401222",
+          "lbr_fallthrough_address": "0x4011f0",
+          "execution_samples": 0,
+          "execution_sample_share": 0.0,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": null,
+          "taken_samples": 0,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": null,
+          "edge_samples": [],
+          "llm_decision": "MERGE",
+          "llm_reasoning": "This site has no dynamic samples, making it a cold/unmapped branch. By default we merge such branches because branchless code avoids any future misprediction cost at almost no overhead for this simple pattern. No profiling data contradicts this choice.",
+          "llm_confidence": 0.7
+        }
+      ],
+      "name": "main"
+    }
+  ],
+  "module": "/home/hassan/Desktop/systems-proj/artifacts/branch/static/branch.linked.bc",
+  "options": {
+    "mark_all_loads_symbolic": false,
+    "only_in_loops": false,
+    "only_merge_diamond": false,
+    "only_symbolic_branches": false
+  },
+  "benchmark": {
+    "name": "branch",
+    "binary_path": "/home/hassan/Desktop/systems-proj/artifacts/branch/static/branch",
+    "toolchain_bin": "/home/hassan/Desktop/LLVM/safe-cfmse/build_cfmse/bin"
+  },
+  "perf_artifacts": {
+    "perf_stat": "/home/hassan/Desktop/systems-proj/artifacts/branch/perf/perf-stat.csv",
+    "execution_perf_data": "/home/hassan/Desktop/systems-proj/artifacts/branch/perf/execution.perf.data",
+    "execution_perf_script": "/home/hassan/Desktop/systems-proj/artifacts/branch/perf/execution.perf.script",
+    "branch_miss_perf_data": "/home/hassan/Desktop/systems-proj/artifacts/branch/perf/branch-miss.perf.data",
+    "branch_miss_perf_script": "/home/hassan/Desktop/systems-proj/artifacts/branch/perf/branch-miss.perf.script",
+    "branch_address_map": "/home/hassan/Desktop/systems-proj/artifacts/branch/profiles/branch-address-map.json",
+    "execution_edge_counts": "/home/hassan/Desktop/systems-proj/artifacts/branch/profiles/execution.lbr.json",
+    "branch_miss_edge_counts": "/home/hassan/Desktop/systems-proj/artifacts/branch/profiles/branch-miss.lbr.json"
+  },
+  "aggregate_perf_stat_counters": {
+    "cycles": 14623168829,
+    "instructions": 20022730078,
+    "branches": 4733594240,
+    "branch-misses": 204085509
+  },
+  "dynamic_summary": {
+    "mapped_branch_count": 5,
+    "execution_sample_total": 6578,
+    "branch_miss_sample_total": 410
+  },
+  "llm_stage": {
+    "status": "completed",
+    "model": "gpt-oss-120b",
+    "branch_count": 5,
+    "merge_count": 4,
+    "unmerge_count": 1,
+    "mean_confidence": 0.844,
+    "merge_mean_confidence": 0.825,
+    "unmerge_mean_confidence": 0.92
+  }
+}

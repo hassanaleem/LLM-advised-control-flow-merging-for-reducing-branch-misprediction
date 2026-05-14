@@ -1,0 +1,132 @@
+{
+  "branch_count": 13,
+  "decision_summary": {
+    "merge": 0,
+    "unmerge": 13,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "parse_repeat_count",
+      "branch_count": 6,
+      "branches": [
+        {
+          "site_id": "15136592738946558935:1",
+          "branch_id": "parse_repeat_count::entry::if.then::lor.lhs.false::",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No dynamic samples were collected for this site, so we lack evidence of frequent execution or misprediction. Conservative policy is to keep the branch as a regular conditional.",
+          "llm_confidence": 0.6
+        },
+        {
+          "site_id": "15136592738946558935:2",
+          "branch_id": "parse_repeat_count::lor.lhs.false::if.then::if.end::",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Zero execution samples; without profiling data we cannot justify a branchless transformation. Default to UNMERGE.",
+          "llm_confidence": 0.6
+        },
+        {
+          "site_id": "15136592738946558935:3",
+          "branch_id": "parse_repeat_count::if.end::if.then18::lor.lhs.false8::",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No runtime information; safest to retain the branch.",
+          "llm_confidence": 0.6
+        },
+        {
+          "site_id": "15136592738946558935:4",
+          "branch_id": "parse_repeat_count::lor.lhs.false8::if.then18::lor.lhs.false11::",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Unmapped execution; lack of data makes a merge risky.",
+          "llm_confidence": 0.6
+        },
+        {
+          "site_id": "15136592738946558935:5",
+          "branch_id": "parse_repeat_count::lor.lhs.false11::if.then18::lor.lhs.false15::",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No samples, so we cannot assess predictability or cost. Keep as a normal branch.",
+          "llm_confidence": 0.6
+        },
+        {
+          "site_id": "15136592738946558935:6",
+          "branch_id": "parse_repeat_count::lor.lhs.false15::if.then18::if.end20::",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Absent profiling data; default to regular branch.",
+          "llm_confidence": 0.6
+        }
+      ]
+    },
+    {
+      "name": "run_iris_dataset",
+      "branch_count": 3,
+      "branches": [
+        {
+          "site_id": "6266753254776033877:1",
+          "branch_id": "run_iris_dataset::for.cond::for.body::for.end16::",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Zero samples; without evidence of hot execution we avoid merging.",
+          "llm_confidence": 0.6
+        },
+        {
+          "site_id": "6266753254776033877:2",
+          "branch_id": "run_iris_dataset::for.cond1::for.body3::for.end::",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Branch executed 26 times (\u22485\u202f% of total samples) and was taken 100\u202f% of the time with a miss rate of 0\u202f%. This strong bias makes the CPU predict it well; a branchless form would add unnecessary instruction overhead.",
+          "llm_confidence": 0.95
+        },
+        {
+          "site_id": "6266753254776033877:3",
+          "branch_id": "run_iris_dataset::for.body3::if.then::if.end::",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No execution samples; keep the branch unchanged.",
+          "llm_confidence": 0.6
+        }
+      ]
+    },
+    {
+      "name": "predict_iris",
+      "branch_count": 4,
+      "branches": [
+        {
+          "site_id": "9521253366190436221:1",
+          "branch_id": "predict_iris::entry::if.then::if.end::",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Hot branch (335 samples, ~64\u202f% of total) but taken 100\u202f% of the time with zero mispredictions. The strong bias means the branch predictor will be accurate, so merging would not help and could increase code size.",
+          "llm_confidence": 0.97
+        },
+        {
+          "site_id": "9521253366190436221:2",
+          "branch_id": "predict_iris::if.end::if.then2::if.end9::",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Also hot (164 samples, ~31\u202f% share) and always taken with no mispredictions. Predictable branch; keep as a normal conditional.",
+          "llm_confidence": 0.97
+        },
+        {
+          "site_id": "9521253366190436221:3",
+          "branch_id": "predict_iris::if.then2::if.then4::if.end8::",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No profiling data; default to regular branch.",
+          "llm_confidence": 0.6
+        },
+        {
+          "site_id": "9521253366190436221:4",
+          "branch_id": "predict_iris::if.then4::if.then6::if.end7::return",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Zero samples; without evidence of frequent or unpredictable execution we keep the branch.",
+          "llm_confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

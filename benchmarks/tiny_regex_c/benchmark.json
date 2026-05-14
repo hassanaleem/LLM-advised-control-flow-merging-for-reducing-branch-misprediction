@@ -1,0 +1,12 @@
+{
+  "name": "tiny_regex_c",
+  "sources": [
+    "re.c",
+    "regex_workload.c"
+  ],
+  "compile_flags": ["-std=c11", "-Wall", "-Wextra"],
+  "run_args": [],
+  "env": {
+    "TINY_REGEX_REPEATS": "2000000"
+  }
+}

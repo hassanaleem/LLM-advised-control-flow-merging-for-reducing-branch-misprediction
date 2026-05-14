@@ -1,0 +1,192 @@
+{
+  "branch_count": 1,
+  "functions": [
+    {
+      "branch_count": 1,
+      "branches": [
+        {
+          "block": "if.then4",
+          "branch_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 29,
+                  "file": "iris_tree.c",
+                  "line": 54
+                },
+                "opcode": "fcmp",
+                "text": "  %cmp5 = fcmp ole double %petal_width, 1.650000e+00, !dbg !55"
+              },
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "iris_tree.c",
+                  "line": 54
+                },
+                "opcode": "br",
+                "text": "  br i1 %cmp5, label %if.then6, label %if.end7, !dbg !58"
+              }
+            ],
+            "name": "if.then4"
+          },
+          "branch_id": "predict_iris::if.then4::if.then6::if.end7::return",
+          "column": 17,
+          "condition": "  %cmp5 = fcmp ole double %petal_width, 1.650000e+00, !dbg !55",
+          "control_branch_depth": 3,
+          "debug_loc": {
+            "column": 17,
+            "file": "iris_tree.c",
+            "line": 54
+          },
+          "file": "iris_tree.c",
+          "function": "predict_iris",
+          "function_file": "iris_tree.c",
+          "function_guid": 9521253366190436221,
+          "in_loop": false,
+          "instruction": "  br i1 %cmp5, label %if.then6, label %if.end7, !dbg !58",
+          "is_diamond": true,
+          "is_if_then": true,
+          "is_if_then_else": false,
+          "left_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 17,
+                  "file": "iris_tree.c",
+                  "line": 55
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !59"
+              }
+            ],
+            "name": "if.then6"
+          },
+          "line": 54,
+          "loop_depth": 0,
+          "merge": "indifferent",
+          "merge_block": "return",
+          "merge_block_info": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 2,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 0,
+                  "file": "iris_tree.c",
+                  "line": 0
+                },
+                "opcode": "phi",
+                "text": "  %retval.0 = phi i32 [ 0, %if.then ], [ 1, %if.then6 ], [ 2, %if.end7 ], [ 2, %if.end8 ], [ 2, %if.end9 ], !dbg !39"
+              },
+              {
+                "debug_loc": {
+                  "column": 1,
+                  "file": "iris_tree.c",
+                  "line": 63
+                },
+                "opcode": "ret",
+                "text": "  ret i32 %retval.0, !dbg !64"
+              }
+            ],
+            "name": "return"
+          },
+          "parent_control_block": null,
+          "parent_control_site_id": null,
+          "probe_index": 1,
+          "right_block": {
+            "has_calls": false,
+            "has_loads": false,
+            "has_stores": false,
+            "instruction_count": 1,
+            "instructions": [
+              {
+                "debug_loc": {
+                  "column": 13,
+                  "file": "iris_tree.c",
+                  "line": 57
+                },
+                "opcode": "br",
+                "text": "  br label %return, !dbg !61"
+              }
+            ],
+            "name": "if.end7"
+          },
+          "site_id": "9521253366190436221:1",
+          "successors": [
+            "if.then6",
+            "if.end7"
+          ],
+          "dynamic_mapping_status": "mapped",
+          "lbr_source_address": "0x4014ea",
+          "lbr_branch_target_address": "0x4014f6",
+          "lbr_fallthrough_address": "0x4014ec",
+          "execution_samples": 0,
+          "execution_sample_share": 0.0,
+          "branch_miss_samples": 0,
+          "miss_rate_estimate": null,
+          "taken_samples": 0,
+          "fallthrough_samples": 0,
+          "taken_ratio_estimate": null,
+          "edge_samples": [],
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "The branch is mapped but has zero execution samples and a share of 0.0, indicating it is cold and never exercised in the profiling run. With no dynamic data to suggest misprediction cost and no evidence of frequent execution, converting it to a branchless form would add unnecessary instruction overhead. Therefore, keeping it as a regular conditional branch is the safe choice.",
+          "llm_confidence": 0.88
+        }
+      ],
+      "name": "predict_iris"
+    }
+  ],
+  "module": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/static/iris_tree.linked.bc",
+  "options": {
+    "mark_all_loads_symbolic": false,
+    "only_in_loops": false,
+    "only_merge_diamond": true,
+    "only_symbolic_branches": false
+  },
+  "benchmark": {
+    "name": "iris_tree",
+    "binary_path": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/static/iris_tree",
+    "toolchain_bin": "/home/hassan/Desktop/LLVM/safe-cfmse/build_cfmse/bin"
+  },
+  "perf_artifacts": {
+    "perf_stat": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/perf/perf-stat.csv",
+    "execution_perf_data": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/perf/execution.perf.data",
+    "execution_perf_script": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/perf/execution.perf.script",
+    "branch_miss_perf_data": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/perf/branch-miss.perf.data",
+    "branch_miss_perf_script": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/perf/branch-miss.perf.script",
+    "branch_address_map": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/profiles/branch-address-map.json",
+    "execution_edge_counts": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/profiles/execution.lbr.json",
+    "branch_miss_edge_counts": "/home/hassan/Desktop/systems-proj/artifacts/iris_tree/profiles/branch-miss.lbr.json"
+  },
+  "aggregate_perf_stat_counters": {
+    "cycles": 703994069,
+    "instructions": 3564957425,
+    "branches": 402392946,
+    "branch-misses": 89904
+  },
+  "dynamic_summary": {
+    "mapped_branch_count": 1,
+    "execution_sample_total": 541,
+    "branch_miss_sample_total": 0
+  },
+  "llm_stage": {
+    "status": "completed",
+    "model": "gpt-oss-120b",
+    "branch_count": 1,
+    "merge_count": 0,
+    "unmerge_count": 1,
+    "mean_confidence": 0.88,
+    "merge_mean_confidence": null,
+    "unmerge_mean_confidence": 0.88
+  }
+}

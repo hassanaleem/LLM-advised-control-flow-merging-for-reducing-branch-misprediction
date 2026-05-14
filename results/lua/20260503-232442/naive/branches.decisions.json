@@ -1,0 +1,239 @@
+{
+  "branch_count": 31,
+  "decision_summary": {
+    "merge": 6,
+    "unmerge": 25,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "build_program",
+      "branch_count": 1,
+      "branches": [
+        {
+          "branch_id": "build_program::for.cond::for.body::for.end::",
+          "merge": "unmerge",
+          "site_id": "13569171202232665142:1",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        }
+      ]
+    },
+    {
+      "name": "run_program",
+      "branch_count": 2,
+      "branches": [
+        {
+          "branch_id": "run_program::for.cond::for.body::for.end6::",
+          "merge": "unmerge",
+          "site_id": "6865546930027403228:1",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "run_program::for.cond1::for.body3::for.end::",
+          "merge": "unmerge",
+          "site_id": "6865546930027403228:2",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        }
+      ]
+    },
+    {
+      "name": "dispatch",
+      "branch_count": 28,
+      "branches": [
+        {
+          "branch_id": "dispatch::entry::if.then::if.else::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:1",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else::if.then7::if.else13::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:2",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else13::if.then18::if.else27::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:3",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else27::if.then32::if.else42::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:4",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else42::if.then47::if.else57::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:5",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else57::if.then62::if.else75::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:6",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.then62::cond.true::cond.false::cond.end",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:7",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "dispatch::if.else75::if.then80::if.else98::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:8",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.then80::cond.true85::cond.false92::cond.end93",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:9",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "dispatch::if.else98::if.then103::if.else113::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:10",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else113::if.then118::if.else128::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:11",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else128::if.then133::if.else143::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:12",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else143::if.then148::if.else159::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:13",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else159::if.then164::if.else175::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:14",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else175::if.then180::if.else193::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:15",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else193::if.then198::if.else211::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:16",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else211::if.then216::if.else229::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:17",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else229::if.then234::if.else247::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:18",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else247::if.then252::if.else261::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:19",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else261::if.then266::if.else274::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:20",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else274::if.then279::if.else299::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:21",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.then279::cond.true285::cond.false290::cond.end294",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:22",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "dispatch::if.else299::if.then304::if.else326::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:23",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.then304::cond.true313::cond.false317::cond.end321",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:24",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "dispatch::if.else326::if.then331::if.else353::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:25",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.then331::cond.true340::cond.false344::cond.end348",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:26",
+          "decision_source": "naive_all_merge"
+        },
+        {
+          "branch_id": "dispatch::if.else353::if.then358::if.else366::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:27",
+          "decision_source": "naive_all_merge",
+          "blocked_reason": "missing_applicable_merge_region"
+        },
+        {
+          "branch_id": "dispatch::if.else366::if.then371::replicated.bb::if.end",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:28",
+          "decision_source": "naive_all_merge"
+        }
+      ]
+    }
+  ]
+}

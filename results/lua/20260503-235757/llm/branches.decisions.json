@@ -1,0 +1,276 @@
+{
+  "branch_count": 31,
+  "decision_summary": {
+    "merge": 3,
+    "unmerge": 28,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "build_program",
+      "branch_count": 1,
+      "branches": [
+        {
+          "branch_id": "build_program::for.cond::for.body::for.end::",
+          "merge": "unmerge",
+          "site_id": "13569171202232665142:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is null and branch_miss_samples is zero, providing no evidence of misprediction.",
+          "llm_confidence": 0.95
+        }
+      ]
+    },
+    {
+      "name": "run_program",
+      "branch_count": 2,
+      "branches": [
+        {
+          "branch_id": "run_program::for.cond::for.body::for.end6::",
+          "merge": "unmerge",
+          "site_id": "6865546930027403228:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is null and branch_miss_samples is zero, so there is no misprediction signal.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "run_program::for.cond1::for.body3::for.end::",
+          "merge": "unmerge",
+          "site_id": "6865546930027403228:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "execution_samples are very low (31) and miss_rate_estimate is 0.0 with no miss samples, indicating no misprediction cost.",
+          "llm_confidence": 0.85
+        }
+      ]
+    },
+    {
+      "name": "dispatch",
+      "branch_count": 28,
+      "branches": [
+        {
+          "branch_id": "dispatch::entry::if.then::if.else::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate (0.00023) is well below 2% and only 1 branch_miss_sample was observed despite 4,276 executions.",
+          "llm_confidence": 0.85
+        },
+        {
+          "branch_id": "dispatch::if.else::if.then7::if.else13::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.0 and branch_miss_samples is zero across 4,108 executions.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "dispatch::if.else13::if.then18::if.else27::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate (0.00027) is below 2% and only 1 miss sample was recorded in 3,696 executions.",
+          "llm_confidence": 0.85
+        },
+        {
+          "branch_id": "dispatch::if.else27::if.then32::if.else42::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:4",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.0 with no miss samples over 3,536 executions.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "dispatch::if.else42::if.then47::if.else57::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:5",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate (0.0074) is under 2% even though 25 miss samples exist; the misprediction rate remains low.",
+          "llm_confidence": 0.75
+        },
+        {
+          "branch_id": "dispatch::if.else57::if.then62::if.else75::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:6",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.0 and there are no miss samples in 3,189 executions.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "dispatch::if.then62::cond.true::cond.false::cond.end",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:7",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Branch is cold (25 executions) with a miss_rate_estimate of 4% (2\u20115% range) but only 1 miss sample, so evidence is insufficient for merge.",
+          "llm_confidence": 0.6
+        },
+        {
+          "branch_id": "dispatch::if.else75::if.then80::if.else98::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:8",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.0 and branch_miss_samples is zero across 3,056 executions.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "dispatch::if.then80::cond.true85::cond.false92::cond.end93",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:9",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.0625 (>5%) indicating strong misprediction despite only 32 executions and 2 miss samples.",
+          "llm_confidence": 0.75
+        },
+        {
+          "branch_id": "dispatch::if.else98::if.then103::if.else113::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:10",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.0 with no miss samples in 2,776 executions.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "dispatch::if.else113::if.then118::if.else128::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:11",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.0 and branch_miss_samples is zero over 2,650 executions.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "dispatch::if.else128::if.then133::if.else143::",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:12",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.1796 (>5%) with 420 miss samples out of 2,339 executions, a strong misprediction signal.",
+          "llm_confidence": 0.96
+        },
+        {
+          "branch_id": "dispatch::if.else143::if.then148::if.else159::",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:13",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.1488 (>5%) and 317 miss samples were recorded in 2,131 executions, indicating frequent misprediction.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else159::if.then164::if.else175::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:14",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate (0.0097) is below 2% and only 19 miss samples were seen in 1,956 executions.",
+          "llm_confidence": 0.8
+        },
+        {
+          "branch_id": "dispatch::if.else175::if.then180::if.else193::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:15",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate (0.0079) is under 2% with 14 miss samples across 1,772 executions.",
+          "llm_confidence": 0.8
+        },
+        {
+          "branch_id": "dispatch::if.else193::if.then198::if.else211::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:16",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.0 and no miss samples in 1,701 executions.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "dispatch::if.else211::if.then216::if.else229::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:17",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate (0.0123) is below 2% despite 20 miss samples in 1,628 executions.",
+          "llm_confidence": 0.8
+        },
+        {
+          "branch_id": "dispatch::if.else229::if.then234::if.else247::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:18",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate (0.0149) is under 2% with 20 miss samples over 1,341 executions.",
+          "llm_confidence": 0.8
+        },
+        {
+          "branch_id": "dispatch::if.else247::if.then252::if.else261::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:19",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate (0.0104) is below 2% and 13 miss samples were observed in 1,248 executions.",
+          "llm_confidence": 0.8
+        },
+        {
+          "branch_id": "dispatch::if.else261::if.then266::if.else274::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:20",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate (0.0102) is under 2% with 11 miss samples in 1,082 executions.",
+          "llm_confidence": 0.8
+        },
+        {
+          "branch_id": "dispatch::if.else274::if.then279::if.else299::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:21",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate (0.0076) is below 2% and only 7 miss samples were recorded in 916 executions.",
+          "llm_confidence": 0.8
+        },
+        {
+          "branch_id": "dispatch::if.then279::cond.true285::cond.false290::cond.end294",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:22",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "cold branch (191 executions) with miss_rate_estimate 0.0 and no miss samples.",
+          "llm_confidence": 0.85
+        },
+        {
+          "branch_id": "dispatch::if.else299::if.then304::if.else326::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:23",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.0 and no miss samples across 725 executions.",
+          "llm_confidence": 0.85
+        },
+        {
+          "branch_id": "dispatch::if.then304::cond.true313::cond.false317::cond.end321",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:24",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.0 with zero miss samples in 135 executions.",
+          "llm_confidence": 0.85
+        },
+        {
+          "branch_id": "dispatch::if.else326::if.then331::if.else353::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:25",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate (0.0073) is below 2% despite 4 miss samples in 547 executions.",
+          "llm_confidence": 0.8
+        },
+        {
+          "branch_id": "dispatch::if.then331::cond.true340::cond.false344::cond.end348",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:26",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "cold branch (196 executions) with miss_rate_estimate 0.0 and no miss samples.",
+          "llm_confidence": 0.85
+        },
+        {
+          "branch_id": "dispatch::if.else353::if.then358::if.else366::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:27",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate (0.0060) is under 2% and only 2 miss samples were observed in 334 executions.",
+          "llm_confidence": 0.85
+        },
+        {
+          "branch_id": "dispatch::if.else366::if.then371::replicated.bb::if.end",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:28",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate (0.00735) is below 2% with a single miss sample in 136 executions.",
+          "llm_confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

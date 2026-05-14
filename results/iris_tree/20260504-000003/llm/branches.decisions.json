@@ -1,0 +1,132 @@
+{
+  "branch_count": 13,
+  "decision_summary": {
+    "merge": 0,
+    "unmerge": 13,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "parse_repeat_count",
+      "branch_count": 6,
+      "branches": [
+        {
+          "branch_id": "parse_repeat_count::entry::if.then::lor.lhs.false::",
+          "merge": "unmerge",
+          "site_id": "15136592738946558935:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is null and branch_miss_samples is zero with no execution samples, providing no evidence of misprediction.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "parse_repeat_count::lor.lhs.false::if.then::if.end::",
+          "merge": "unmerge",
+          "site_id": "15136592738946558935:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is null and branch_miss_samples is zero with no execution samples, providing no evidence of misprediction.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "parse_repeat_count::if.end::if.then18::lor.lhs.false8::",
+          "merge": "unmerge",
+          "site_id": "15136592738946558935:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is null and branch_miss_samples is zero with no execution samples, providing no evidence of misprediction.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "parse_repeat_count::lor.lhs.false8::if.then18::lor.lhs.false11::",
+          "merge": "unmerge",
+          "site_id": "15136592738946558935:4",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is null and branch_miss_samples is zero with no execution samples, providing no evidence of misprediction.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "parse_repeat_count::lor.lhs.false11::if.then18::lor.lhs.false15::",
+          "merge": "unmerge",
+          "site_id": "15136592738946558935:5",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is null and branch_miss_samples is zero with no execution samples, providing no evidence of misprediction.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "parse_repeat_count::lor.lhs.false15::if.then18::if.end20::",
+          "merge": "unmerge",
+          "site_id": "15136592738946558935:6",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is null and branch_miss_samples is zero with no execution samples, providing no evidence of misprediction.",
+          "llm_confidence": 0.9
+        }
+      ]
+    },
+    {
+      "name": "run_iris_dataset",
+      "branch_count": 3,
+      "branches": [
+        {
+          "branch_id": "run_iris_dataset::for.cond::for.body::for.end16::",
+          "merge": "unmerge",
+          "site_id": "6266753254776033877:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is null and branch_miss_samples is zero with no execution samples, providing no evidence of misprediction.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "run_iris_dataset::for.cond1::for.body3::for.end::",
+          "merge": "unmerge",
+          "site_id": "6266753254776033877:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.0 (<2%) and branch_miss_samples is 0 despite 21 execution samples, indicating no misprediction cost.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "run_iris_dataset::for.body3::if.then::if.end::",
+          "merge": "unmerge",
+          "site_id": "6266753254776033877:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is null and branch_miss_samples is zero with no execution samples, providing no evidence of misprediction.",
+          "llm_confidence": 0.9
+        }
+      ]
+    },
+    {
+      "name": "predict_iris",
+      "branch_count": 4,
+      "branches": [
+        {
+          "branch_id": "predict_iris::entry::if.then::if.end::",
+          "merge": "unmerge",
+          "site_id": "9521253366190436221:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate 0.00299 (<2%) and only 1 branch_miss_sample out of 334 executions, showing very low misprediction frequency.",
+          "llm_confidence": 0.85
+        },
+        {
+          "branch_id": "predict_iris::if.end::if.then2::if.end9::",
+          "merge": "unmerge",
+          "site_id": "9521253366190436221:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is 0.0 (<2%) and branch_miss_samples is 0 over 164 executions, indicating no misprediction cost.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "predict_iris::if.then2::if.then4::if.end8::",
+          "merge": "unmerge",
+          "site_id": "9521253366190436221:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is null and branch_miss_samples is zero with no execution samples, providing no evidence of misprediction.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "predict_iris::if.then4::if.then6::if.end7::return",
+          "merge": "unmerge",
+          "site_id": "9521253366190436221:4",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "miss_rate_estimate is null and branch_miss_samples is zero with no execution samples, providing no evidence of misprediction.",
+          "llm_confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "branch_count": 1,
+  "decision_summary": {
+    "merge": 0,
+    "unmerge": 1,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "classify",
+      "branch_count": 1,
+      "branches": [
+        {
+          "site_id": "11685191779640699317:1",
+          "branch_id": "classify::if.else6::if.then8::if.else9::return",
+          "merge": "unmerge",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "The branch is executed in about 10% of sampled dynamic events, but its taken ratio is 1.0, indicating a strongly biased outcome. Such a predictable branch is well\u2011served by the CPU's branch predictor, and converting it to a branchless select would add extra comparison and select instructions without reducing misprediction cost. The branch bodies are trivial (store a constant), so the overhead of a branchless form would outweigh any benefit.",
+          "llm_confidence": 0.78
+        }
+      ]
+    }
+  ]
+}

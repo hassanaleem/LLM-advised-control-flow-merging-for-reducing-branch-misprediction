@@ -1,0 +1,276 @@
+{
+  "branch_count": 31,
+  "decision_summary": {
+    "merge": 1,
+    "unmerge": 30,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "build_program",
+      "branch_count": 1,
+      "branches": [
+        {
+          "branch_id": "build_program::for.cond::for.body::for.end::",
+          "merge": "unmerge",
+          "site_id": "13569171202232665142:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "The branch has no merge block information, so it cannot be merged regardless of other metrics. It also resides in a loop with a call in the left arm, making merging undesirable. Therefore it must remain a regular conditional branch.",
+          "llm_confidence": 0.95
+        }
+      ]
+    },
+    {
+      "name": "run_program",
+      "branch_count": 2,
+      "branches": [
+        {
+          "branch_id": "run_program::for.cond::for.body::for.end6::",
+          "merge": "unmerge",
+          "site_id": "6865546930027403228:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block information is missing, which forces an UNMERGE according to the primary rule. Both arms are trivial, but without a merge region the compiler cannot generate a select.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "run_program::for.cond1::for.body3::for.end::",
+          "merge": "unmerge",
+          "site_id": "6865546930027403228:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Even though the branch is inside a loop, its merge block info is null, so it must stay unmerged. Additionally the left arm contains a call, which would be executed on every iteration if merged.",
+          "llm_confidence": 0.95
+        }
+      ]
+    },
+    {
+      "name": "dispatch",
+      "branch_count": 28,
+      "branches": [
+        {
+          "branch_id": "dispatch::entry::if.then::if.else::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block was identified, so the branch cannot be turned into a select. The miss\u2011rate is essentially zero, indicating the predictor handles it well.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else::if.then7::if.else13::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block info is absent; the branch must remain a normal conditional. Its miss\u2011rate is zero and both arms are inexpensive, so there is no benefit to merging.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else13::if.then18::if.else27::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Without a merge region the compiler cannot emit a select. Miss\u2011rate is far below the 2\u202f% threshold, so keeping the branch is the right choice.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else27::if.then32::if.else42::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:4",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block information is missing, forcing UNMERGE. The branch is perfectly predicted (miss\u2011rate\u202f=\u202f0) and both arms are cheap.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else42::if.then47::if.else57::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:5",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block was found, so the branch cannot be merged. Miss\u2011rate is negligible and the arms are inexpensive, making a regular branch optimal.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else57::if.then62::if.else75::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:6",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block info is null; the branch must stay as a conditional. Miss\u2011rate is zero and both sides are cheap, so there is no advantage to merging.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.then62::cond.true::cond.false::cond.end",
+          "merge": "merge",
+          "original_site_id": "10684185348653899165:7",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "This is a diamond\u2011shaped branch with a valid merge block. The miss\u2011rate is 40.6\u202f%, far above the 5\u202f% threshold, so eliminating mispredictions outweighs the extra work of executing both arms. The left arm is moderate (12\u202finst) but contains no calls, and the high misprediction cost makes merging worthwhile.",
+          "llm_confidence": 0.92
+        },
+        {
+          "branch_id": "dispatch::if.else75::if.then80::if.else98::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:8",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block information is absent, so the branch cannot be turned into a select. Miss\u2011rate is zero and both arms are cheap, so the regular branch is preferred.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.then80::cond.true85::cond.false92::cond.end93",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:9",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Although a merge block exists (diamond shape), the miss\u2011rate is 0\u202f% (well\u2011predicted). With such perfect prediction, the cost of executing both arms outweighs any benefit, so the branch should stay unmerged.",
+          "llm_confidence": 0.93
+        },
+        {
+          "branch_id": "dispatch::if.else98::if.then103::if.else113::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:10",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block information; the branch must remain a normal conditional. Miss\u2011rate is zero and arms are inexpensive.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else113::if.then118::if.else128::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:11",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block is missing, forcing UNMERGE. Miss\u2011rate is only 0.12\u202f%, well below the 2\u202f% threshold, so keeping the branch is optimal.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else128::if.then133::if.else143::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:12",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge region identified; the branch cannot be merged. Miss\u2011rate is negligible (0.04\u202f%) and both arms are cheap.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else143::if.then148::if.else159::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:13",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block info is null, so the branch stays unmerged. Miss\u2011rate is zero and arms are inexpensive.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else159::if.then164::if.else175::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:14",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Without a merge block the compiler cannot generate a select. Miss\u2011rate is zero; regular branching is the right choice.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else175::if.then180::if.else193::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:15",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block is absent; the branch must remain a conditional. Miss\u2011rate (0.06\u202f%) is far below the 2\u202f% cutoff, so no merge is needed.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else193::if.then198::if.else211::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:16",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block information, forcing UNMERGE. Miss\u2011rate is tiny (0.06\u202f%) and both arms are cheap, so a normal branch is best.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else211::if.then216::if.else229::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:17",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block info missing; the branch cannot be merged. Miss\u2011rate is zero and arms are inexpensive.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else229::if.then234::if.else247::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:18",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge region identified, so the branch stays unmerged. Miss\u2011rate is zero; both sides are cheap.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else247::if.then252::if.else261::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:19",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block is null; the branch must remain a regular conditional. Miss\u2011rate is zero and arms are cheap.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else261::if.then266::if.else274::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:20",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block information, so UNMERGE is required. Miss\u2011rate (0.19\u202f%) is well below 2\u202f%, making merging unnecessary.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.else274::if.then279::if.else299::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:21",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block info is absent; the branch cannot be turned into a select. Miss\u2011rate is zero and both arms are cheap.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.then279::cond.true285::cond.false290::cond.end294",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:22",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Although a merge block exists (diamond shape), the miss\u2011rate is 0\u202f% and both arms are cheap (\u22648 instructions, no calls). With perfect prediction, merging would add unnecessary work.",
+          "llm_confidence": 0.92
+        },
+        {
+          "branch_id": "dispatch::if.else299::if.then304::if.else326::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:23",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block information; the branch must stay unmerged. Miss\u2011rate is zero and arms are inexpensive.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.then304::cond.true313::cond.false317::cond.end321",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:24",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Diamond shape with a merge block, but miss\u2011rate is 0\u202f% and both arms are cheap (\u22648 instructions, no calls). Keeping the branch avoids extra work.",
+          "llm_confidence": 0.92
+        },
+        {
+          "branch_id": "dispatch::if.else326::if.then331::if.else353::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:25",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Merge block is missing, so the branch cannot be merged. Miss\u2011rate is zero; regular branching is optimal.",
+          "llm_confidence": 0.95
+        },
+        {
+          "branch_id": "dispatch::if.then331::cond.true340::cond.false344::cond.end348",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:26",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Diamond\u2011shaped with a merge block, but miss\u2011rate is 0\u202f% and both arms are cheap (\u22648 instructions, no calls). Merging would only increase work.",
+          "llm_confidence": 0.92
+        },
+        {
+          "branch_id": "dispatch::if.else353::if.then358::if.else366::",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:27",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No merge block information; the branch must remain a conditional. Miss\u2011rate is 3.125\u202f% (between 2\u202f% and 5\u202f%), but both arms are relatively expensive (12\u202finst left, stores). Without a merge region we cannot apply merging.",
+          "llm_confidence": 0.85
+        },
+        {
+          "branch_id": "dispatch::if.else366::if.then371::replicated.bb::if.end",
+          "merge": "unmerge",
+          "site_id": "10684185348653899165:28",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "A merge block exists, but there is no profiling data (miss\u2011rate null). The left arm is large (12 instructions with loads and stores), making unconditional execution costly. With no evidence of misprediction, we keep the branch unmerged.",
+          "llm_confidence": 0.78
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "branch_count": 20,
+  "decision_summary": {
+    "merge": 6,
+    "unmerge": 14,
+    "indifferent": 0
+  },
+  "functions": [
+    {
+      "name": "classify_packet",
+      "branch_count": 15,
+      "branches": [
+        {
+          "branch_id": "classify_packet::entry::land.lhs.true::if.else::",
+          "merge": "unmerge",
+          "site_id": "3686822062696123399:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Inner equality check (dst_port == 80) is only reached after the outer protocol==0 test; profile shows 0% miss rate and always taken, indicating the predictor is already accurate. Making it branchless would add work on every packet without measurable benefit.",
+          "llm_confidence": 0.62
+        },
+        {
+          "branch_id": "classify_packet::land.lhs.true::if.then::if.else::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:2",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Outer protocol==0 test is hot (\u22488% of samples) and has a miss rate of 6.4% (>5%), a strong signal that mispredictions dominate its cost. Converting to a branchless compare\u2011move can reduce pipeline stalls.",
+          "llm_confidence": 0.92
+        },
+        {
+          "branch_id": "classify_packet::if.else::land.lhs.true9::if.else15::",
+          "merge": "unmerge",
+          "site_id": "3686822062696123399:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Inner equality (dst_port == 443) is reached only when protocol==0; profiling shows no mispredictions and always taken, so the branch is already well\u2011predicted and branchless form would waste cycles.",
+          "llm_confidence": 0.61
+        },
+        {
+          "branch_id": "classify_packet::land.lhs.true9::if.then14::if.else15::",
+          "merge": "unmerge",
+          "site_id": "3686822062696123399:4",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Second protocol==0 test is almost always false (taken_ratio 1.0 for the fall\u2011through path) with 0% miss rate, indicating high predictability. Branchless code would compute the compare on every packet for little gain.",
+          "llm_confidence": 0.73
+        },
+        {
+          "branch_id": "classify_packet::if.else15::land.lhs.true20::if.else26::",
+          "merge": "unmerge",
+          "site_id": "3686822062696123399:5",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Inner check for dst_port == 53 after protocol==1 shows no mispredictions and is always taken in the sampled runs; the predictor is accurate, so keeping the branch is cheaper than always evaluating the condition.",
+          "llm_confidence": 0.6
+        },
+        {
+          "branch_id": "classify_packet::land.lhs.true20::if.then25::if.else26::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:6",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Protocol==1 test is hot (\u22489% of samples) with a miss rate of 3.3% (2\u20115% range) and 21 miss samples, indicating a worthwhile misprediction cost that can be avoided with a branchless form.",
+          "llm_confidence": 0.84
+        },
+        {
+          "branch_id": "classify_packet::if.else26::if.then29::if.else30::",
+          "merge": "unmerge",
+          "site_id": "3686822062696123399:7",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Mask test for private source IP is almost always false (\u22481/256 chance true) and has 0% miss rate, meaning the branch predictor reliably predicts the false path; branchless evaluation would add unnecessary work.",
+          "llm_confidence": 0.77
+        },
+        {
+          "branch_id": "classify_packet::if.else30::if.then34::if.else35::",
+          "merge": "unmerge",
+          "site_id": "3686822062696123399:8",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Destination\u2011IP mask check is extremely rare (\u22481/65536 true) and shows no mispredictions, so the branch is highly predictable and should stay as a branch.",
+          "llm_confidence": 0.78
+        },
+        {
+          "branch_id": "classify_packet::if.else35::if.then40::if.else41::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:9",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Flags & 0x12 == 0x12 occurs about 25% of the time; miss rate of 3.8% and 25 miss samples indicate a moderate misprediction cost that can be reduced by a branchless mask test.",
+          "llm_confidence": 0.86
+        },
+        {
+          "branch_id": "classify_packet::if.else41::if.then47::if.else48::",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:10",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Flags & 0x04 test has a high miss rate of 11.6% (>5%) on a hot branch (\u22484% of samples) with 37 miss samples, making it a clear candidate for branchless implementation.",
+          "llm_confidence": 0.91
+        },
+        {
+          "branch_id": "classify_packet::if.else48::if.then52::if.else53::",
+          "merge": "unmerge",
+          "site_id": "3686822062696123399:11",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Length < 128 is true only ~4% of the time; the branch shows 0% miss rate, indicating the predictor reliably predicts the false path. Branchless code would evaluate the comparison for every packet unnecessarily.",
+          "llm_confidence": 0.8
+        },
+        {
+          "branch_id": "classify_packet::if.else53::if.then57::if.else58::",
+          "merge": "unmerge",
+          "site_id": "3686822062696123399:12",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Source\u2011port < 1024 is true ~1.6% of the time and has no mispredictions, so the branch is highly predictable; keeping the branch avoids extra work on the common false path.",
+          "llm_confidence": 0.8
+        },
+        {
+          "branch_id": "classify_packet::if.else58::if.then63::if.else64::if.end",
+          "merge": "unmerge",
+          "site_id": "3686822062696123399:13",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Destination\u2011port > 49151 occurs ~25% of the time but miss rate is only 1.9% with 4 miss samples, suggesting the predictor handles it well enough. The modest benefit does not outweigh the cost of always executing the add.",
+          "llm_confidence": 0.66
+        },
+        {
+          "branch_id": "classify_packet::if.end73::if.then77::if.else78::if.end80",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:14",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "Final else (action = 110) is taken on the false side of the previous dst_port > 49151 test; it has a high miss rate of 13.1% on a hot branch, indicating frequent misprediction. Branchless selection between the two actions would improve performance.",
+          "llm_confidence": 0.9
+        },
+        {
+          "branch_id": "classify_packet::if.end80::if.then88::if.else90::if.end92",
+          "merge": "merge",
+          "original_site_id": "3686822062696123399:15",
+          "llm_decision": "MERGE",
+          "llm_reasoning": "The (src_ip ^ dst_ip) & 0x00010000 test shows a miss rate of 8.7% (>5%) on a hot branch, meaning mispredictions are costly. Converting this to a branchless add (using a select) will likely reduce stalls.",
+          "llm_confidence": 0.9
+        }
+      ]
+    },
+    {
+      "name": "main",
+      "branch_count": 1,
+      "branches": [
+        {
+          "branch_id": "main::for.cond::for.body::for.end::",
+          "merge": "unmerge",
+          "site_id": "15822663052811949562:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Branch in main has zero execution samples; it is either unreachable in the current workload or too rare to matter. No benefit in making it branchless.",
+          "llm_confidence": 1.0
+        }
+      ]
+    },
+    {
+      "name": "read_packet_count",
+      "branch_count": 4,
+      "branches": [
+        {
+          "branch_id": "read_packet_count::entry::if.then::lor.lhs.false::",
+          "merge": "unmerge",
+          "site_id": "2962492835188646873:1",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Branch in read_packet_count has no execution samples, indicating it is not exercised. Keeping it as a branch avoids unnecessary work.",
+          "llm_confidence": 1.0
+        },
+        {
+          "branch_id": "read_packet_count::lor.lhs.false::if.then::if.end::",
+          "merge": "unmerge",
+          "site_id": "2962492835188646873:2",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Same as above \u2013 no observed executions, so branchless transformation would add overhead for a cold path.",
+          "llm_confidence": 1.0
+        },
+        {
+          "branch_id": "read_packet_count::if.end::if.then9::lor.lhs.false6::",
+          "merge": "unmerge",
+          "site_id": "2962492835188646873:3",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "No execution evidence; the branch is effectively dead for the benchmark and should remain unchanged.",
+          "llm_confidence": 1.0
+        },
+        {
+          "branch_id": "read_packet_count::lor.lhs.false6::if.then9::if.end10::return",
+          "merge": "unmerge",
+          "site_id": "2962492835188646873:4",
+          "llm_decision": "UNMERGE",
+          "llm_reasoning": "Zero samples mean the branch is not on the critical path; making it branchless would waste cycles.",
+          "llm_confidence": 1.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "benchmark": "packet_classifier",
+  "baseline_binary": "/home/hassan/Desktop/systems-proj/artifacts/packet_classifier/static/packet_classifier",
+  "merged_binary": "/home/hassan/Desktop/systems-proj/artifacts/packet_classifier/merged/packet_classifier.merged",
+  "naive_merged_binary": "/home/hassan/Desktop/systems-proj/artifacts/packet_classifier/naive/packet_classifier.naive-merged",
+  "baseline_perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/packet_classifier/eval/baseline.perf-stat.csv",
+  "merged_perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/packet_classifier/eval/merged.perf-stat.csv",
+  "naive_merged_perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/packet_classifier/eval/naive-merged.perf-stat.csv",
+  "variants": {
+    "baseline": {
+      "binary": "/home/hassan/Desktop/systems-proj/artifacts/packet_classifier/static/packet_classifier",
+      "perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/packet_classifier/eval/baseline.perf-stat.csv",
+      "runtime": {
+        "repetitions": 5,
+        "warmup_runs": 1,
+        "durations_sec": [
+          0.6211983460234478,
+          0.6061626380542293,
+          0.6208630009787157,
+          0.6270386070245877,
+          0.6144269900396466
+        ],
+        "min_sec": 0.6061626380542293,
+        "max_sec": 0.6270386070245877,
+        "mean_sec": 0.6179379164241254,
+        "median_sec": 0.6208630009787157
+      },
+      "perf_stat": {
+        "cycles": 5961384029,
+        "instructions": 8570570509,
+        "branches": 1057245166,
+        "branch-misses": 98965154
+      }
+    },
+    "llm_merged": {
+      "binary": "/home/hassan/Desktop/systems-proj/artifacts/packet_classifier/merged/packet_classifier.merged",
+      "perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/packet_classifier/eval/merged.perf-stat.csv",
+      "runtime": {
+        "repetitions": 5,
+        "warmup_runs": 1,
+        "durations_sec": [
+          0.49318836198654026,
+          0.4905418859561905,
+          0.49517037195619196,
+          0.4906102679669857,
+          0.496537463972345
+        ],
+        "min_sec": 0.4905418859561905,
+        "max_sec": 0.496537463972345,
+        "mean_sec": 0.4932096703676507,
+        "median_sec": 0.49318836198654026
+      },
+      "perf_stat": {
+        "cycles": 4774758026,
+        "instructions": 9389185423,
+        "branches": 1045405792,
+        "branch-misses": 55358996
+      }
+    },
+    "naive_merged": {
+      "binary": "/home/hassan/Desktop/systems-proj/artifacts/packet_classifier/naive/packet_classifier.naive-merged",
+      "perf_stat_path": "/home/hassan/Desktop/systems-proj/artifacts/packet_classifier/eval/naive-merged.perf-stat.csv",
+      "runtime": {
+        "repetitions": 5,
+        "warmup_runs": 1,
+        "durations_sec": [
+          0.503028005012311,
+          0.4966071570524946,
+          0.49493461893871427,
+          0.4892376989591867,
+          0.49962197698187083
+        ],
+        "min_sec": 0.4892376989591867,
+        "max_sec": 0.503028005012311,
+        "mean_sec": 0.4966858913889155,
+        "median_sec": 0.4966071570524946
+      },
+      "perf_stat": {
+        "cycles": 4901629927,
+        "instructions": 10058190526,
+        "branches": 1202023686,
+        "branch-misses": 54535092
+      }
+    }
+  },
+  "comparison": {
+    "llm_vs_baseline": {
+      "runtime": {
+        "baseline": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            0.6211983460234478,
+            0.6061626380542293,
+            0.6208630009787157,
+            0.6270386070245877,
+            0.6144269900396466
+          ],
+          "min_sec": 0.6061626380542293,
+          "max_sec": 0.6270386070245877,
+          "mean_sec": 0.6179379164241254,
+          "median_sec": 0.6208630009787157
+        },
+        "merged": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            0.49318836198654026,
+            0.4905418859561905,
+            0.49517037195619196,
+            0.4906102679669857,
+            0.496537463972345
+          ],
+          "min_sec": 0.4905418859561905,
+          "max_sec": 0.496537463972345,
+          "mean_sec": 0.4932096703676507,
+          "median_sec": 0.49318836198654026
+        },
+        "median_speedup": 1.2588760174265017,
+        "median_runtime_delta_sec": -0.12767463899217546,
+        "median_runtime_delta_pct": -0.20564059831381767,
+        "median_runtime_improvement_pct": 0.20564059831381767
+      },
+      "perf_stat": {
+        "baseline": {
+          "cycles": 5961384029,
+          "instructions": 8570570509,
+          "branches": 1057245166,
+          "branch-misses": 98965154
+        },
+        "merged": {
+          "cycles": 4774758026,
+          "instructions": 9389185423,
+          "branches": 1045405792,
+          "branch-misses": 55358996
+        }
+      },
+      "branch_prediction": {
+        "baseline_miss_rate": 0.09360662709334157,
+        "merged_miss_rate": 0.05295455259922646,
+        "branch_misses_delta": -43606158,
+        "branch_misses_delta_pct": -0.44062133223174693,
+        "branch_misses_reduction_pct": 0.44062133223174693,
+        "miss_rate_delta": -0.040652074494115106,
+        "miss_rate_delta_pct": -0.43428628673457215,
+        "miss_rate_reduction_pct": 0.43428628673457215
+      }
+    },
+    "naive_vs_baseline": {
+      "runtime": {
+        "baseline": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            0.6211983460234478,
+            0.6061626380542293,
+            0.6208630009787157,
+            0.6270386070245877,
+            0.6144269900396466
+          ],
+          "min_sec": 0.6061626380542293,
+          "max_sec": 0.6270386070245877,
+          "mean_sec": 0.6179379164241254,
+          "median_sec": 0.6208630009787157
+        },
+        "merged": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            0.503028005012311,
+            0.4966071570524946,
+            0.49493461893871427,
+            0.4892376989591867,
+            0.49962197698187083
+          ],
+          "min_sec": 0.4892376989591867,
+          "max_sec": 0.503028005012311,
+          "mean_sec": 0.4966858913889155,
+          "median_sec": 0.4966071570524946
+        },
+        "median_speedup": 1.2502095311386874,
+        "median_runtime_delta_sec": -0.12425584392622113,
+        "median_runtime_delta_pct": -0.2001340774540386,
+        "median_runtime_improvement_pct": 0.2001340774540386
+      },
+      "perf_stat": {
+        "baseline": {
+          "cycles": 5961384029,
+          "instructions": 8570570509,
+          "branches": 1057245166,
+          "branch-misses": 98965154
+        },
+        "merged": {
+          "cycles": 4901629927,
+          "instructions": 10058190526,
+          "branches": 1202023686,
+          "branch-misses": 54535092
+        }
+      },
+      "branch_prediction": {
+        "baseline_miss_rate": 0.09360662709334157,
+        "merged_miss_rate": 0.04536939881898467,
+        "branch_misses_delta": -44430062,
+        "branch_misses_delta_pct": -0.4489465251577338,
+        "branch_misses_reduction_pct": 0.4489465251577338,
+        "miss_rate_delta": -0.0482372282743569,
+        "miss_rate_delta_pct": -0.5153185172055849,
+        "miss_rate_reduction_pct": 0.5153185172055849
+      }
+    },
+    "llm_vs_naive": {
+      "runtime": {
+        "baseline": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            0.503028005012311,
+            0.4966071570524946,
+            0.49493461893871427,
+            0.4892376989591867,
+            0.49962197698187083
+          ],
+          "min_sec": 0.4892376989591867,
+          "max_sec": 0.503028005012311,
+          "mean_sec": 0.4966858913889155,
+          "median_sec": 0.4966071570524946
+        },
+        "merged": {
+          "repetitions": 5,
+          "warmup_runs": 1,
+          "durations_sec": [
+            0.49318836198654026,
+            0.4905418859561905,
+            0.49517037195619196,
+            0.4906102679669857,
+            0.496537463972345
+          ],
+          "min_sec": 0.4905418859561905,
+          "max_sec": 0.496537463972345,
+          "mean_sec": 0.4932096703676507,
+          "median_sec": 0.49318836198654026
+        },
+        "median_speedup": 1.0069320270498345,
+        "median_runtime_delta_sec": -0.0034187950659543276,
+        "median_runtime_delta_pct": -0.006884304862309785,
+        "median_runtime_improvement_pct": 0.006884304862309785
+      },
+      "perf_stat": {
+        "baseline": {
+          "cycles": 4901629927,
+          "instructions": 10058190526,
+          "branches": 1202023686,
+          "branch-misses": 54535092
+        },
+        "merged": {
+          "cycles": 4774758026,
+          "instructions": 9389185423,
+          "branches": 1045405792,
+          "branch-misses": 55358996
+        }
+      },
+      "branch_prediction": {
+        "baseline_miss_rate": 0.04536939881898467,
+        "merged_miss_rate": 0.05295455259922646,
+        "branch_misses_delta": 823904,
+        "branch_misses_delta_pct": 0.01510777684211113,
+        "branch_misses_reduction_pct": -0.01510777684211113,
+        "miss_rate_delta": 0.007585153780241792,
+        "miss_rate_delta_pct": 0.16718656137598656,
+        "miss_rate_reduction_pct": -0.16718656137598656
+      }
+    }
+  }
+}

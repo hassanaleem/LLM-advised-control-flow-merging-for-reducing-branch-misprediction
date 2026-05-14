@@ -1,0 +1,4 @@
+PERF_RECORD_MMAP2 178607/178607: [0x401000(0x1000) @ 0x1000 103:02 3181137 2108930731]: r-xp /home/hassan/Desktop/systems-proj/artifacts/iris_tree/static/iris_tree
+PERF_RECORD_MMAP2 178607/178607: [0x7d5112799000(0x2b000) @ 0x1000 <da07864eb4c1b06504b8688d25d7e84759fe708d>]: r-xp /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+PERF_RECORD_MMAP2 178607/178607: [0x7d5112796000(0x2000) @ 0 00:00 0 0]: r-xp [vdso]
+PERF_RECORD_MMAP2 178607/178607: [0x7d5112428000(0x188000) @ 0x28000 <8e9fd827446c24067541ac5390e6f527fb5947bb>]: r-xp /usr/lib/x86_64-linux-gnu/libc.so.6

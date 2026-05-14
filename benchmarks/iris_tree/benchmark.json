@@ -1,0 +1,9 @@
+{
+  "name": "iris_tree",
+  "sources": ["iris_tree.c"],
+  "compile_flags": ["-std=c11", "-Wall", "-Wextra"],
+  "run_args": [],
+  "env": {
+    "IRIS_REPEATS": "1000000"
+  }
+}

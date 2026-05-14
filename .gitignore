@@ -1,0 +1,21 @@
+# Project outputs
+# /artifacts/
+# /results/
+
+# Build artifacts and local run outputs
+/branch
+/branch.bc
+/branch.png
+/branchless
+/branchless.bc
+/branchless.png
+/default.profraw
+/main.log
+/.classify.dot
+/.main.dot
+pycache/__pycache__/
+*.py[cod]
+__pycache__
+
+# Local Copilot/Claude workspace state
+/.claude/
